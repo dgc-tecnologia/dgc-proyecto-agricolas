@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <!-- Codificación y escalado responsive para escritorio y tablet  -->
+    <!-- Codificación y escalado responsive para móvil, tablet y escritorio -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DGC Project Portal | Enterprise Project Management</title>
@@ -41,9 +41,8 @@
         .ms-summary-bar::before { left: -4px; }
         .ms-summary-bar::after { right: -4px; }
 
-        /* Tarjeta flotante de detalle (controlada por JS y por el check global) */
+        /* Tarjeta flotante de detalle (se abre con doble clic si #tooltipToggleCheck está marcado) */
         #projectTooltip {
-            pointer-events: none;
             transition: opacity 0.12s ease-out;
             box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.7), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
         }
@@ -53,13 +52,19 @@
 
     <!-- =====================================================================
          CAPA FLOTANTE: Tooltip de resumen por tarea/fase
-         Se muestra al pasar el cursor sobre filas EDT o barras del Gantt,
-         siempre que el checkbox #tooltipToggleCheck esté marcado.
+         Se abre con DOBLE CLIC sobre filas EDT o barras del Gantt,
+         únicamente si #tooltipToggleCheck está marcado, y se cierra con X.
          ===================================================================== -->
-    <div id="projectTooltip" class="fixed z-50 hidden bg-slate-900/95 backdrop-blur-md border border-slate-600 rounded-lg p-3.5 text-xs text-slate-200 max-w-sm">
-        <div class="flex items-center justify-between border-b border-slate-700 pb-1.5 mb-2">
-            <span id="ttMode" class="text-[10px] font-semibold uppercase tracking-wider text-blue-400">Programada automáticamente</span>
-            <span id="ttWbs" class="text-[10px] font-mono bg-slate-800 px-1.5 py-0.5 rounded text-slate-300">EDT 1.1</span>
+    <div id="projectTooltip" class="fixed z-50 hidden pointer-events-auto bg-slate-900/95 backdrop-blur-md border border-slate-600 rounded-lg p-3.5 text-xs text-slate-200 w-[90vw] max-w-sm">
+        <div class="flex items-center justify-between gap-2 border-b border-slate-700 pb-1.5 mb-2">
+            <div class="flex items-center gap-2 min-w-0">
+                <span id="ttMode" class="text-[10px] font-semibold uppercase tracking-wider text-blue-400 truncate">Programada automáticamente</span>
+                <span id="ttWbs" class="text-[10px] font-mono bg-slate-800 px-1.5 py-0.5 rounded text-slate-300 shrink-0">EDT 1.1</span>
+            </div>
+            <button type="button" onclick="hideProjectTooltip()" aria-label="Cerrar ventana" title="Cerrar"
+                class="text-slate-400 hover:text-white hover:bg-slate-800 rounded px-1.5 py-0.5 text-sm leading-none transition shrink-0">
+                &times;
+            </button>
         </div>
         <p id="ttTitle" class="font-bold text-white text-sm mb-2 leading-snug">Nombre de la Tarea</p>
         <div class="space-y-1 text-[11px]">
@@ -90,28 +95,28 @@
          ENCABEZADO FIJO: Marca, estado de sincronización y carga manual XML
          ===================================================================== -->
     <header class="bg-slate-900/95 backdrop-blur border-b border-slate-800 sticky top-0 z-40">
-        <div class="max-w-[1600px] mx-auto px-4 sm:px-6">
-            <div class="flex items-center justify-between h-16">
-                <div class="flex items-center space-x-3">
-                    <div class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-xl px-3 py-1.5 rounded-lg shadow-lg tracking-wider">
+        <div class="max-w-[1600px] mx-auto px-3 sm:px-6 py-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2.5 min-h-12">
+                <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                    <div class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-base sm:text-xl px-2.5 sm:px-3 py-1.5 rounded-lg shadow-lg tracking-wider shrink-0">
                         DGC
                     </div>
-                    <div>
-                        <span class="text-base sm:text-lg font-bold tracking-tight text-white block leading-none">DGC Tecnología Global, C.A.</span>
-                        <span class="text-[11px] text-slate-400 font-medium">DGC Project Portal | Gestión Ejecutiva & MS Project</span>
+                    <div class="min-w-0">
+                        <span class="text-sm sm:text-lg font-bold tracking-tight text-white block leading-snug break-words">DGC Tecnología Global, C.A.</span>
+                        <span class="text-[11px] text-slate-400 font-medium block truncate">DGC Project Portal | Gestión Ejecutiva &amp; MS Project</span>
                     </div>
                 </div>
 
-                <div class="flex items-center space-x-3">
+                <div class="flex items-center gap-2 shrink-0">
                     <!-- Indicador del origen XML activo -->
-                    <div id="xmlStatusBadge" class="hidden sm:flex items-center bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-400">
+                    <div id="xmlStatusBadge" class="hidden xl:flex items-center bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-400">
                         <i class="fa-solid fa-circle-dot text-slate-500 mr-2"></i>
                         <span id="syncStatusText">Esperando archivo XML</span>
                     </div>
                     <!-- Botón principal: dispara el selector de archivos #xmlFileInput -->
-                    <button type="button" onclick="document.getElementById('xmlFileInput').click()" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold px-3.5 py-2 rounded-lg shadow transition flex items-center space-x-2">
+                    <button type="button" onclick="document.getElementById('xmlFileInput').click()" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold px-3 sm:px-3.5 py-2 rounded-lg shadow transition flex items-center gap-1.5 whitespace-nowrap">
                         <i class="fa-solid fa-file-import"></i>
-                        <span>Cargar XML de Project</span>
+                        <span>Cargar XML</span>
                     </button>
                 </div>
             </div>
@@ -133,7 +138,6 @@
                 <p id="emptyStateMessage" class="text-sm text-slate-400 mb-6 leading-relaxed">
                     No se encontró <code class="text-blue-300 bg-slate-900 px-1.5 py-0.5 rounded">proyecto_dgc.xml</code> en la misma carpeta de este archivo HTML. Debe buscarlo y cargarlo manualmente usando el botón de carga.
                 </p>
-                <!-- Botón secundario de carga local -->
                 <button type="button" onclick="document.getElementById('xmlFileInput').click()" class="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-semibold text-sm px-6 py-3 rounded-xl shadow-lg transition inline-flex items-center space-x-2">
                     <i class="fa-solid fa-upload"></i>
                     <span>Buscar y cargar archivo XML de MS Project</span>
@@ -164,7 +168,7 @@
                         </button>
                         <button type="button" onclick="switchView('gantt')" id="nav-gantt" class="text-slate-400 hover:text-white text-xs font-medium px-3.5 py-2 rounded-lg transition flex items-center space-x-1.5">
                             <i class="fa-solid fa-chart-gantt"></i>
-                            <span>Gantt & Detalle MS Project</span>
+                            <span>Gantt &amp; Detalle MS Project</span>
                         </button>
                         <button type="button" onclick="switchView('feedback')" id="nav-feedback" class="text-slate-400 hover:text-white text-xs font-medium px-3.5 py-2 rounded-lg transition flex items-center space-x-1.5">
                             <i class="fa-solid fa-comments"></i>
@@ -177,7 +181,6 @@
             <!-- VISTA 1: Dashboard gerencial con drill-down hacia el Gantt -->
             <section id="view-dashboard" class="space-y-6">
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <!-- KPI Avance global -> abre Gantt sin filtro -->
                     <div onclick="drillDownToGantt('all')" class="bg-slate-800/60 hover:bg-slate-800 border border-slate-700/80 rounded-xl p-5 cursor-pointer transition group">
                         <div class="flex justify-between items-start">
                             <div>
@@ -197,7 +200,6 @@
                         </p>
                     </div>
 
-                    <!-- KPI Estructura EDT -> abre Gantt completo -->
                     <div onclick="drillDownToGantt('all')" class="bg-slate-800/60 hover:bg-slate-800 border border-slate-700/80 rounded-xl p-5 cursor-pointer transition group">
                         <div class="flex justify-between items-start">
                             <div>
@@ -211,7 +213,6 @@
                         <p id="kpiTotalTasksSub" class="text-xs text-slate-400 mt-4">0 tareas operativas registradas</p>
                     </div>
 
-                    <!-- KPI Completadas -> filtra Gantt en 100% -->
                     <div onclick="drillDownToGantt('completed')" class="bg-slate-800/60 hover:bg-slate-800 border border-slate-700/80 rounded-xl p-5 cursor-pointer transition group">
                         <div class="flex justify-between items-start">
                             <div>
@@ -225,7 +226,6 @@
                         <p class="text-xs text-slate-400 mt-4">Clic para filtrar entregadas</p>
                     </div>
 
-                    <!-- KPI En ejecución -> filtra Gantt en 1%-99% -->
                     <div onclick="drillDownToGantt('inprogress')" class="bg-slate-800/60 hover:bg-slate-800 border border-slate-700/80 rounded-xl p-5 cursor-pointer transition group">
                         <div class="flex justify-between items-start">
                             <div>
@@ -240,7 +240,6 @@
                     </div>
                 </div>
 
-                <!-- Tarjetas de fases macro generadas desde el XML -->
                 <div class="bg-slate-800/50 border border-slate-700/80 rounded-xl p-6 shadow-lg">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
                         <div>
@@ -255,7 +254,6 @@
             <!-- VISTA 2: Cronograma EDT + Gantt sincronizado -->
             <section id="view-gantt" class="hidden space-y-4">
                 <div class="bg-slate-800/70 border border-slate-700 rounded-xl p-3 flex flex-wrap items-center justify-between gap-3">
-                    <!-- Controles de expansión/contracción jerárquica -->
                     <div class="flex flex-wrap items-center gap-2">
                         <button type="button" onclick="expandAllNodes()" class="bg-slate-900 hover:bg-slate-700 text-slate-200 text-xs px-3 py-1.5 rounded-lg border border-slate-700 transition flex items-center space-x-1.5">
                             <i class="fa-solid fa-angles-down text-blue-400"></i>
@@ -271,13 +269,12 @@
                         </button>
                     </div>
 
-                    <!-- Check único para habilitar/deshabilitar el tooltip de resumen -->
+                    <!-- Check único para habilitar/deshabilitar el tooltip al hacer doble clic -->
                     <div class="flex items-center space-x-2 bg-slate-900 border border-slate-700 px-3 py-1.5 rounded-lg">
                         <input type="checkbox" id="tooltipToggleCheck" checked onchange="onTooltipToggleChange()" class="w-4 h-4 text-blue-600 bg-slate-800 border-slate-600 rounded focus:ring-blue-500 cursor-pointer">
-                        <label for="tooltipToggleCheck" class="text-xs font-medium text-slate-300 cursor-pointer select-none">Mostrar Tooltip Resumen</label>
+                        <label for="tooltipToggleCheck" class="text-xs font-medium text-slate-300 cursor-pointer select-none">Tooltip (doble clic)</label>
                     </div>
 
-                    <!-- Filtros de estado y texto -->
                     <div class="flex flex-wrap items-center gap-2">
                         <select id="statusFilterSelect" onchange="renderGanttWorkspace()" class="bg-slate-900 border border-slate-700 text-xs text-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none">
                             <option value="all">Todas las tareas</option>
@@ -290,7 +287,6 @@
                 </div>
 
                 <div class="bg-slate-900 border border-slate-700/90 rounded-xl shadow-2xl overflow-hidden flex flex-col lg:flex-row">
-                    <!-- Tabla EDT izquierda -->
                     <div class="w-full lg:w-[48%] border-b lg:border-b-0 lg:border-r border-slate-700 overflow-x-auto custom-scrollbar">
                         <table class="w-full text-left border-collapse text-xs">
                             <thead>
@@ -307,14 +303,13 @@
                         </table>
                     </div>
 
-                    <!-- Escala temporal y barras derecha -->
                     <div class="w-full lg:w-[52%] overflow-x-auto custom-scrollbar bg-slate-950/60 relative" id="ganttTimelineScroll">
                         <div id="ganttTimelineCanvas" class="min-w-[800px]"></div>
                     </div>
                 </div>
             </section>
 
-            <!-- VISTA 3: Bitácora de observaciones y solicitudes (en memoria de sesión) -->
+            <!-- VISTA 3: Bitácora de observaciones y solicitudes -->
             <section id="view-feedback" class="hidden">
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                     <div class="lg:col-span-1 bg-slate-800/60 border border-slate-700/80 rounded-xl p-6 shadow-lg">
@@ -382,14 +377,11 @@
                 </div>
             </section>
         </div>
-
     </main>
 
-    <!-- Selector oculto para cargar archivos XML desde disco -->
     <input type="file" id="xmlFileInput" accept=".xml" class="hidden" onchange="handleXMLUpload(event)">
 
     <script>
-        // Estado en memoria del portal (sin datos de ejemplo hardcodeados)
         const LOCAL_XML_FILENAME = 'proyecto_dgc.xml';
         let parsedTasks = [];
         let resourceMap = {};
@@ -397,17 +389,11 @@
         let projectMeta = { title: '', startDate: null, endDate: null };
         let collapsedState = {};
 
-        /**
-         * Arranque del visor: busca el XML en el mismo directorio donde reside el HTML.
-         * Si no existe o no puede leerse (por ejemplo en file://), activa el estado vacío
-         * indicando que debe buscarse y cargarse manualmente con el botón.
-         */
         window.onload = function () {
             loadLocalDirectoryXML(LOCAL_XML_FILENAME);
         };
 
-
-function loadLocalDirectoryXML(fileName) {
+        function loadLocalDirectoryXML(fileName) {
             const sameDirUrl = new URL(fileName, window.location.href).href;
 
             const tryXhrFallback = function () {
@@ -420,23 +406,17 @@ function loadLocalDirectoryXML(fileName) {
                             processMSProjectXML(xhr.responseText, fileName + ' (directorio local)');
                         } else {
                             showMissingXMLState(
-                                'No se pudo leer "' + fileName + '" automáticamente desde el navegador (restricción de seguridad en rutas locales file://). ' +
-                                'Use el botón "Buscar y cargar archivo XML de MS Project" o abra el portal mediante un servidor local.'
+                                'No se pudo leer "' + fileName + '" automáticamente desde el navegador. ' +
+                                'Use el botón "Cargar XML" para seleccionarlo.'
                             );
                         }
                     };
                     xhr.onerror = function () {
-                        showMissingXMLState(
-                            'No se encontró o el navegador bloqueó "' + fileName + '" en el directorio local. ' +
-                            'Búsquelo y cárguelo manualmente con el botón "Buscar y cargar archivo XML de MS Project".'
-                        );
+                        showMissingXMLState('No se encontró o el navegador bloqueó "' + fileName + '" en el directorio local.');
                     };
                     xhr.send();
                 } catch (e) {
-                    showMissingXMLState(
-                        'No se encontró "' + fileName + '" en el mismo directorio que este archivo HTML. ' +
-                        'Búsquelo y cárguelo manualmente usando el botón "Buscar y cargar archivo XML de MS Project".'
-                    );
+                    showMissingXMLState('No se encontró "' + fileName + '" en el mismo directorio que este archivo HTML.');
                 }
             };
 
@@ -456,23 +436,16 @@ function loadLocalDirectoryXML(fileName) {
                 .catch(tryXhrFallback);
         }
 
-
         function showMissingXMLState(messageText) {
             const msgEl = document.getElementById('emptyStateMessage');
-            if (msgEl && messageText) {
-                msgEl.textContent = messageText;
-            }
+            if (msgEl && messageText) msgEl.textContent = messageText;
             document.getElementById('emptyStateContainer').classList.remove('hidden');
             document.getElementById('projectWorkspace').classList.add('hidden');
         }
 
-        /**
-         * Manejador del input file: lee el XML seleccionado por el usuario.
-         */
         function handleXMLUpload(event) {
             const file = event.target.files && event.target.files[0];
             if (!file) return;
-
             const reader = new FileReader();
             reader.onload = function (e) {
                 processMSProjectXML(e.target.result, file.name);
@@ -480,9 +453,6 @@ function loadLocalDirectoryXML(fileName) {
             reader.readAsText(file);
         }
 
-        /**
-         * Parsea un XML exportado desde Microsoft Project (recursos, asignaciones y tareas EDT).
-         */
         function processMSProjectXML(xmlText, sourceLabel) {
             const parser = new DOMParser();
             const xmlDoc = parser.parseFromString(xmlText, 'text/xml');
@@ -497,7 +467,6 @@ function loadLocalDirectoryXML(fileName) {
                 ? titleNode.textContent.trim()
                 : sourceLabel.replace(/\.xml.*$/i, '');
 
-            // Diccionario UID -> Nombre de recurso
             resourceMap = {};
             const resNodes = xmlDoc.getElementsByTagName('Resource');
             for (let i = 0; i < resNodes.length; i++) {
@@ -506,7 +475,6 @@ function loadLocalDirectoryXML(fileName) {
                 if (uid && name) resourceMap[uid] = name;
             }
 
-            // Diccionario TaskUID -> lista de recursos con % de asignación si difiere de 100%
             assignmentMap = {};
             const assignNodes = xmlDoc.getElementsByTagName('Assignment');
             for (let i = 0; i < assignNodes.length; i++) {
@@ -520,7 +488,6 @@ function loadLocalDirectoryXML(fileName) {
                 }
             }
 
-            // Extracción de tareas y cálculo de rango global de fechas
             const taskNodes = xmlDoc.getElementsByTagName('Task');
             parsedTasks = [];
             collapsedState = {};
@@ -557,17 +524,10 @@ function loadLocalDirectoryXML(fileName) {
                 const resourcesStr = assignmentMap[uid] ? assignmentMap[uid].join(';') : '';
 
                 parsedTasks.push({
-                    uid: uid,
-                    id: id,
-                    name: name,
-                    outlineLevel: outlineLevel,
-                    outlineNumber: outlineNumber,
-                    summary: summary,
-                    manual: manual,
-                    startDate: startDate,
-                    finishDate: finishDate,
+                    uid, id, name, outlineLevel, outlineNumber, summary, manual,
+                    startDate, finishDate,
                     durationFormatted: formatISODuration(durationStr),
-                    percentComplete: percentComplete,
+                    percentComplete,
                     resources: resourcesStr
                 });
 
@@ -586,7 +546,7 @@ function loadLocalDirectoryXML(fileName) {
             document.getElementById('projectWorkspace').classList.remove('hidden');
 
             const statusBadge = document.getElementById('xmlStatusBadge');
-            statusBadge.className = 'hidden sm:flex items-center bg-emerald-500/10 border border-emerald-500/30 rounded-lg px-3 py-1.5 text-xs text-emerald-400';
+            statusBadge.className = 'hidden xl:flex items-center bg-emerald-500/10 border border-emerald-500/30 rounded-lg px-3 py-1.5 text-xs text-emerald-400';
             document.getElementById('syncStatusText').textContent = 'Activo: ' + sourceLabel;
 
             document.getElementById('projectMainTitle').textContent = projectMeta.title;
@@ -599,7 +559,6 @@ function loadLocalDirectoryXML(fileName) {
             renderGanttWorkspace();
         }
 
-        // Helpers de lectura y formateo
         function getTagVal(parent, tagName) {
             const el = parent.getElementsByTagName(tagName)[0];
             return el ? el.textContent.trim() : '';
@@ -629,23 +588,20 @@ function loadLocalDirectoryXML(fileName) {
             return days[dateObj.getDay()] + ' ' + formatDateShort(dateObj);
         }
 
-        /**
-         * Calcula KPIs ejecutivos y dibuja las tarjetas de fases macro.
-         */
         function buildExecutiveDashboard() {
-            const phases = parsedTasks.filter(function (t) { return t.outlineLevel === 1; });
-            const reqs = parsedTasks.filter(function (t) { return t.outlineLevel === 2; });
-            const leafTasks = parsedTasks.filter(function (t) { return !t.summary; });
+            const phases = parsedTasks.filter(t => t.outlineLevel === 1);
+            const reqs = parsedTasks.filter(t => t.outlineLevel === 2);
+            const leafTasks = parsedTasks.filter(t => !t.summary);
 
-            const completedCount = leafTasks.filter(function (t) { return t.percentComplete === 100; }).length;
-            const inProgressCount = leafTasks.filter(function (t) { return t.percentComplete > 0 && t.percentComplete < 100; }).length;
-            const pendingCount = leafTasks.filter(function (t) { return t.percentComplete === 0; }).length;
+            const completedCount = leafTasks.filter(t => t.percentComplete === 100).length;
+            const inProgressCount = leafTasks.filter(t => t.percentComplete > 0 && t.percentComplete < 100).length;
+            const pendingCount = leafTasks.filter(t => t.percentComplete === 0).length;
 
             let overallPct = 0;
             if (phases.length > 0) {
-                overallPct = Math.round(phases.reduce(function (acc, p) { return acc + p.percentComplete; }, 0) / phases.length);
+                overallPct = Math.round(phases.reduce((acc, p) => acc + p.percentComplete, 0) / phases.length);
             } else if (leafTasks.length > 0) {
-                overallPct = Math.round(leafTasks.reduce(function (acc, t) { return acc + t.percentComplete; }, 0) / leafTasks.length);
+                overallPct = Math.round(leafTasks.reduce((acc, t) => acc + t.percentComplete, 0) / leafTasks.length);
             }
 
             document.getElementById('kpiOverallPct').textContent = overallPct + '%';
@@ -658,11 +614,8 @@ function loadLocalDirectoryXML(fileName) {
             const grid = document.getElementById('executivePhasesGrid');
             grid.innerHTML = '';
 
-            phases.forEach(function (phase) {
-                const subReqs = parsedTasks.filter(function (t) {
-                    return t.outlineLevel === 2 && t.outlineNumber.indexOf(phase.outlineNumber + '.') === 0;
-                });
-
+            phases.forEach(phase => {
+                const subReqs = parsedTasks.filter(t => t.outlineLevel === 2 && t.outlineNumber.indexOf(phase.outlineNumber + '.') === 0);
                 const pctClass = phase.percentComplete === 100 ? 'text-emerald-400' : 'text-blue-400';
                 grid.innerHTML +=
                     '<div onclick="drillDownToPhase(\'' + escapeAttr(phase.uid) + '\')" class="bg-slate-900/90 hover:bg-slate-800 border border-slate-700 hover:border-blue-500/60 rounded-xl p-4 cursor-pointer transition flex flex-col justify-between">' +
@@ -686,7 +639,6 @@ function loadLocalDirectoryXML(fileName) {
             });
         }
 
-        // Navegación desde Dashboard hacia Gantt
         function drillDownToGantt(filterType) {
             document.getElementById('statusFilterSelect').value = filterType;
             switchView('gantt');
@@ -695,19 +647,18 @@ function loadLocalDirectoryXML(fileName) {
 
         function drillDownToPhase(phaseUid) {
             switchView('gantt');
-            parsedTasks.forEach(function (t) {
+            parsedTasks.forEach(t => {
                 if (t.outlineLevel === 1) collapsedState[t.uid] = (t.uid !== phaseUid);
             });
             renderGanttWorkspace();
         }
 
-        // Control jerárquico de expansión/contracción
         function isTaskVisible(task) {
             const parts = task.outlineNumber.split('.');
             if (parts.length > 1) {
                 for (let len = 1; len < parts.length; len++) {
                     const ancestorOutline = parts.slice(0, len).join('.');
-                    const ancestor = parsedTasks.find(function (t) { return t.outlineNumber === ancestorOutline; });
+                    const ancestor = parsedTasks.find(t => t.outlineNumber === ancestorOutline);
                     if (ancestor && collapsedState[ancestor.uid]) return false;
                 }
             }
@@ -720,28 +671,25 @@ function loadLocalDirectoryXML(fileName) {
         }
 
         function expandAllNodes() {
-            Object.keys(collapsedState).forEach(function (k) { collapsedState[k] = false; });
+            Object.keys(collapsedState).forEach(k => collapsedState[k] = false);
             renderGanttWorkspace();
         }
 
         function collapseToPhases() {
-            parsedTasks.forEach(function (t) {
+            parsedTasks.forEach(t => {
                 if (t.outlineLevel >= 1 && t.summary) collapsedState[t.uid] = true;
             });
             renderGanttWorkspace();
         }
 
         function collapseToRequirements() {
-            parsedTasks.forEach(function (t) {
+            parsedTasks.forEach(t => {
                 if (t.outlineLevel === 1) collapsedState[t.uid] = false;
                 if (t.outlineLevel >= 2 && t.summary) collapsedState[t.uid] = true;
             });
             renderGanttWorkspace();
         }
 
-        /**
-         * Dibuja en paralelo la tabla EDT izquierda y el timeline Gantt derecho.
-         */
         function renderGanttWorkspace() {
             const tbody = document.getElementById('msProjectTableBody');
             const canvas = document.getElementById('ganttTimelineCanvas');
@@ -782,7 +730,7 @@ function loadLocalDirectoryXML(fileName) {
                     '<div class="flex h-6 items-center">' + dayHeadersHTML + '</div>' +
                 '</div>';
 
-            parsedTasks.forEach(function (task, idx) {
+            parsedTasks.forEach((task, idx) => {
                 if (!searchQuery && statusFilter === 'all') {
                     if (!isTaskVisible(task)) return;
                 } else {
@@ -811,10 +759,8 @@ function loadLocalDirectoryXML(fileName) {
                     : (task.percentComplete > 0 ? 'text-blue-400' : 'text-slate-500');
 
                 const tr = document.createElement('tr');
-                tr.className = rowBg + ' h-9 border-b border-slate-800/70 transition';
-                tr.onmouseenter = function (e) { showProjectTooltip(e, task); };
-                tr.onmousemove = function (e) { moveProjectTooltip(e); };
-                tr.onmouseleave = hideProjectTooltip;
+                tr.className = rowBg + ' h-9 border-b border-slate-800/70 transition cursor-pointer';
+                tr.ondblclick = function (e) { showProjectTooltip(e, task); };
 
                 tr.innerHTML =
                     '<td class="px-2 text-center font-mono text-[11px] text-slate-400 border-r border-slate-800/70">' + escapeHtml(task.outlineNumber) + '</td>' +
@@ -844,10 +790,8 @@ function loadLocalDirectoryXML(fileName) {
 
                 ganttRowsHTML +=
                     '<div style="width: ' + totalWidthPx + 'px" ' +
-                        'onmouseenter="showProjectTooltipByIndex(event, ' + idx + ')" ' +
-                        'onmousemove="moveProjectTooltip(event)" ' +
-                        'onmouseleave="hideProjectTooltip()" ' +
-                        'class="h-9 border-b border-slate-800/70 relative hover:bg-slate-800/30 transition">' +
+                        'ondblclick="showProjectTooltipByIndex(event, ' + idx + ')" ' +
+                        'class="h-9 border-b border-slate-800/70 relative hover:bg-slate-800/30 transition cursor-pointer">' +
                         barElementHTML +
                         resourceLabelHTML +
                     '</div>';
@@ -856,12 +800,9 @@ function loadLocalDirectoryXML(fileName) {
             canvas.innerHTML = ganttRowsHTML;
         }
 
-        // Tooltip controlado por el check único #tooltipToggleCheck
         function onTooltipToggleChange() {
             const toggleCheck = document.getElementById('tooltipToggleCheck');
-            if (!toggleCheck || !toggleCheck.checked) {
-                hideProjectTooltip();
-            }
+            if (!toggleCheck || !toggleCheck.checked) hideProjectTooltip();
         }
 
         function showProjectTooltipByIndex(event, taskIndex) {
@@ -871,7 +812,7 @@ function loadLocalDirectoryXML(fileName) {
 
         function showProjectTooltip(event, task) {
             const toggleCheck = document.getElementById('tooltipToggleCheck');
-            if (toggleCheck && !toggleCheck.checked) {
+            if (!toggleCheck || !toggleCheck.checked) {
                 hideProjectTooltip();
                 return;
             }
@@ -887,31 +828,30 @@ function loadLocalDirectoryXML(fileName) {
             document.getElementById('ttResources').textContent = task.resources || 'Sin recursos asignados';
 
             tt.classList.remove('hidden');
-            moveProjectTooltip(event);
-        }
 
-        function moveProjectTooltip(event) {
-            const toggleCheck = document.getElementById('tooltipToggleCheck');
-            if (toggleCheck && !toggleCheck.checked) return;
-
-            const tt = document.getElementById('projectTooltip');
-            let x = event.clientX + 16;
-            let y = event.clientY + 16;
-            if (x + 340 > window.innerWidth) x = event.clientX - 350;
-            if (y + 210 > window.innerHeight) y = event.clientY - 220;
-            tt.style.left = Math.max(10, x) + 'px';
-            tt.style.top = Math.max(10, y) + 'px';
+            if (window.innerWidth < 640) {
+                tt.style.left = '50%';
+                tt.style.top = '50%';
+                tt.style.transform = 'translate(-50%, -50%)';
+            } else {
+                tt.style.transform = 'none';
+                let x = event.clientX + 16;
+                let y = event.clientY + 16;
+                if (x + 360 > window.innerWidth) x = event.clientX - 370;
+                if (y + 230 > window.innerHeight) y = event.clientY - 240;
+                tt.style.left = Math.max(10, x) + 'px';
+                tt.style.top = Math.max(10, y) + 'px';
+            }
         }
 
         function hideProjectTooltip() {
             document.getElementById('projectTooltip').classList.add('hidden');
         }
 
-        // Bitácora de observaciones
         function populateFeedbackTaskDropdown() {
             const select = document.getElementById('fbTaskRef');
             select.innerHTML = '<option value="General">Observación General del Proyecto</option>';
-            parsedTasks.forEach(function (t) {
+            parsedTasks.forEach(t => {
                 const opt = document.createElement('option');
                 opt.value = '[EDT ' + t.outlineNumber + '] ' + t.name;
                 opt.textContent = '[' + t.outlineNumber + '] ' + t.name.substring(0, 65);
@@ -953,7 +893,7 @@ function loadLocalDirectoryXML(fileName) {
         }
 
         function switchView(viewName) {
-            ['dashboard', 'gantt', 'feedback'].forEach(function (v) {
+            ['dashboard', 'gantt', 'feedback'].forEach(v => {
                 document.getElementById('view-' + v).classList.add('hidden');
                 document.getElementById('nav-' + v).className =
                     'text-slate-400 hover:text-white text-xs font-medium px-3.5 py-2 rounded-lg transition flex items-center space-x-1.5';
@@ -963,7 +903,6 @@ function loadLocalDirectoryXML(fileName) {
                 'bg-blue-600 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition flex items-center space-x-1.5';
         }
 
-        // Escapado básico para evitar roturas de HTML y comillas en atributos
         function escapeHtml(str) {
             return String(str || '')
                 .replace(/&/g, '&amp;')
