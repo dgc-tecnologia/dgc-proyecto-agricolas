@@ -1,15 +1,10 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <!-- Se oculta el boton inicio en la pagina principal -->
-    <button type="button" id="headerHomeBtn" onclick="openCover()" class="hidden w-full sm:w-auto justify-center bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5 whitespace-nowrap">
-        <i class="fa-solid fa-building-columns text-blue-400"></i>
-        <span>Inicio</span>
-    </button>
     <!-- Codificación y escalado responsive para móvil, tablet y escritorio -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DGC Project Portal | DGC Tecnología Global, C.A.</title>
+    <title>DGC Portal de Proyectos | DGC Tecnología Global, C.A.</title>
 
     <!-- Dependencias externas: utilidades CSS (Tailwind) e iconografía (Font Awesome) -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -26,7 +21,7 @@
         .custom-scrollbar::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
         .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #64748B; }
 
-        /* Barra de resumen tipo MS Project con remates inferiores en los extremos */
+        /* Barra de resumen tipo cronograma con remates inferiores en los extremos */
         .ms-summary-bar {
             position: relative;
             height: 8px;
@@ -107,19 +102,19 @@
          ===================================================================== -->
     <header class="bg-slate-900/95 backdrop-blur border-b border-slate-800 sticky top-0 z-40">
         <div class="max-w-[1600px] mx-auto px-3 sm:px-6 py-2.5">
-            <div class="flex items-start sm:items-center justify-between gap-3 min-h-12">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 min-h-12">
                 <button type="button" onclick="openCover()" class="flex items-center gap-3 min-w-0 flex-1 text-left group">
                     <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-white p-1 border border-slate-700/80 shadow-md flex items-center justify-center shrink-0 overflow-hidden group-hover:border-blue-400 transition">
                         <img src="Logo%202%20DGC.jpg" alt="Logo 2 DGC Tecnología Global, C.A." class="w-full h-full object-contain">
                     </div>
                     <div class="min-w-0">
                         <span class="text-sm sm:text-lg font-bold tracking-tight text-white block leading-tight break-words">DGC Tecnología Global, C.A.</span>
-                        <span class="text-[11px] text-slate-400 font-medium block mt-0.5 truncate">DGC Project Portal | Gestión Ejecutiva &amp; MS Project</span>
+                        <span class="text-[11px] sm:text-xs text-slate-400 font-medium block mt-0.5 leading-snug">DGC Portal de Proyectos | Gestión Ejecutiva &amp; Manejo de Proyecto</span>
                     </div>
                 </button>
 
-                <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2 shrink-0 w-32 sm:w-auto">
-                    <button type="button" onclick="openCover()" class="w-full sm:w-auto justify-center bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5 whitespace-nowrap">
+                <div class="grid grid-cols-2 sm:flex sm:items-center gap-2 shrink-0 w-full sm:w-auto">
+                    <button type="button" id="headerHomeBtn" onclick="openCover()" class="hidden w-full sm:w-auto justify-center bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5 whitespace-nowrap">
                         <i class="fa-solid fa-building-columns text-blue-400"></i>
                         <span>Inicio</span>
                     </button>
@@ -129,7 +124,7 @@
                         <span id="syncStatusText">Esperando archivo XML</span>
                     </div>
 
-                    <button type="button" onclick="document.getElementById('xmlFileInput').click()" class="w-full sm:w-auto justify-center bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold px-3 sm:px-3.5 py-2 rounded-lg shadow transition flex items-center gap-1.5 whitespace-nowrap">
+                    <button type="button" onclick="document.getElementById('xmlFileInput').click()" class="col-span-2 sm:col-span-1 w-full sm:w-auto justify-center bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold px-3.5 py-2 rounded-lg shadow transition flex items-center gap-1.5 whitespace-nowrap">
                         <i class="fa-solid fa-file-import"></i>
                         <span>Cargar XML</span>
                     </button>
@@ -148,7 +143,7 @@
             <div class="lg:col-span-6 space-y-6">
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/90 border border-slate-700/80 text-[11px] font-semibold tracking-widest uppercase text-slate-300">
                     <span class="w-2 h-2 rounded-full bg-blue-400"></span>
-                    <span>Advisory &amp; Enterprise Architecture</span>
+                    <span>Consultoría &amp; Arquitectura Empresarial</span>
                 </div>
 
                 <div class="space-y-3">
@@ -156,7 +151,7 @@
                         DGC Tecnología Global, C.A.
                     </h1>
                     <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl">
-                        Consultoría estratégica, ingeniería ERP y gobierno de proyectos de escala corporativa. Portal ejecutivo para seguimiento de cronogramas MS Project y bitácora operativa.
+                        Consultoría estratégica, ingeniería ERP y gobierno de proyectos de escala corporativa. Portal ejecutivo para seguimiento de cronogramas XML y bitácora operativa.
                     </p>
                 </div>
 
@@ -235,9 +230,9 @@
                 </p>
                 <button type="button" onclick="document.getElementById('xmlFileInput').click()" class="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-semibold text-sm px-6 py-3 rounded-xl shadow-lg transition inline-flex items-center space-x-2">
                     <i class="fa-solid fa-upload"></i>
-                    <span>Buscar y cargar archivo XML de MS Project</span>
+                    <span>Buscar y cargar archivo XML de proyecto</span>
                 </button>
-                <p class="text-[11px] text-slate-500 mt-4">En Microsoft Project: Archivo &gt; Guardar como &gt; Formato XML (*.xml)</p>
+                <p class="text-[11px] text-slate-500 mt-4">Exportación estándar: Archivo &gt; Guardar como &gt; Formato XML (*.xml)</p>
             </div>
         </div>
 
@@ -263,7 +258,7 @@
                         </button>
                         <button type="button" onclick="switchView('gantt')" id="nav-gantt" class="text-slate-400 hover:text-white text-xs font-medium px-3.5 py-2 rounded-lg transition flex items-center space-x-1.5">
                             <i class="fa-solid fa-chart-gantt"></i>
-                            <span>Gantt &amp; Detalle MS Project</span>
+                            <span>Gantt &amp; Detalle Cronograma</span>
                         </button>
                         <button type="button" onclick="switchView('feedback')" id="nav-feedback" class="text-slate-400 hover:text-white text-xs font-medium px-3.5 py-2 rounded-lg transition flex items-center space-x-1.5">
                             <i class="fa-solid fa-comments"></i>
@@ -487,24 +482,25 @@
             loadLocalDirectoryXML(LOCAL_XML_FILENAME);
         };
 
-function openCover() {
-    hideProjectTooltip();
-    document.getElementById('headerHomeBtn').classList.add('hidden');
-    document.getElementById('coverPortal').classList.remove('hidden');
-    document.getElementById('portalIndexMain').classList.add('hidden');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-}
+        function openCover() {
+            hideProjectTooltip();
+            document.getElementById('headerHomeBtn').classList.add('hidden');
+            document.getElementById('coverPortal').classList.remove('hidden');
+            document.getElementById('portalIndexMain').classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
 
-function enterIndex(viewName) {
-    document.getElementById('headerHomeBtn').classList.remove('hidden');
-    document.getElementById('coverPortal').classList.add('hidden');
-    document.getElementById('portalIndexMain').classList.remove('hidden');
-    switchView(viewName || 'dashboard');
-    if (parsedTasks.length > 0 && viewName === 'gantt') {
-        renderGanttWorkspace();
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-}
+        function enterIndex(viewName) {
+            document.getElementById('headerHomeBtn').classList.remove('hidden');
+            document.getElementById('coverPortal').classList.add('hidden');
+            document.getElementById('portalIndexMain').classList.remove('hidden');
+            switchView(viewName || 'dashboard');
+            if (parsedTasks.length > 0 && viewName === 'gantt') {
+                renderGanttWorkspace();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
         function loadLocalDirectoryXML(fileName) {
             const sameDirUrl = new URL(fileName, window.location.href).href;
 
@@ -568,7 +564,7 @@ function enterIndex(viewName) {
             const xmlDoc = parser.parseFromString(xmlText, 'text/xml');
 
             if (xmlDoc.getElementsByTagName('parsererror').length > 0) {
-                alert('El archivo seleccionado no es un XML válido de Microsoft Project.');
+                alert('El archivo seleccionado no es un XML válido de proyecto.');
                 return;
             }
 
