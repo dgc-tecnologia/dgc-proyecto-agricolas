@@ -107,7 +107,7 @@
 
                     <div id="xmlStatusBadge" class="hidden xl:flex items-center bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-400">
                         <i class="fa-solid fa-circle-dot text-slate-500 mr-2"></i>
-                        <span id="syncStatusText" data-i18n="status_waiting_xml">Esperando archivo XML</span>
+                        <span id="syncStatusText">Esperando archivo XML</span>
                     </div>
 
                     <button type="button" id="headerUploadBtn" onclick="document.getElementById('xmlFileInput').click()" class="flex-1 sm:flex-initial justify-center bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold px-3.5 py-2 rounded-lg shadow transition flex items-center gap-1.5 whitespace-nowrap">
@@ -127,7 +127,7 @@
                     <span data-i18n="cover_badge">Consultoría &amp; Arquitectura Empresarial</span>
                 </div>
                 <div class="space-y-3">
-                    <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.12]">DGC Tecnología Global, C.A.</h1>
+                    <h1 class="text-2xl sm:text-4xl xl:text-[42px] font-bold tracking-tight text-white leading-[1.15] whitespace-nowrap">DGC Tecnología Global, C.A.</h1>
                     <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl" data-i18n="cover_desc">
                         Consultoría estratégica, ingeniería ERP y gobierno de proyectos de escala corporativa. Portal ejecutivo para seguimiento de cronogramas XML y bitácora operativa.
                     </p>
@@ -401,7 +401,7 @@
         let parsedTasks = [];
         let resourceMap = {};
         let assignmentMap = {};
-        let projectMeta = { title: '', startDate: null, endDate: null };
+        let projectMeta = { title: '', startDate: null, endDate: null, sourceLabel: '' };
         let collapsedState = {};
         let currentLang = 'es';
         try {
@@ -625,6 +625,23 @@
             return (I18N[currentLang] && I18N[currentLang][key]) || I18N.es[key] || key;
         }
 
+        function updateXmlStatusBadge() {
+            const statusBadge = document.getElementById('xmlStatusBadge');
+            const statusText = document.getElementById('syncStatusText');
+            if (!statusBadge || !statusText) return;
+            if (parsedTasks.length > 0 && projectMeta.sourceLabel) {
+                statusBadge.className = 'hidden xl:flex items-center bg-emerald-500/10 border border-emerald-500/30 rounded-lg px-3 py-1.5 text-xs text-emerald-400';
+                const icon = statusBadge.querySelector('i');
+                if (icon) icon.className = 'fa-solid fa-circle-dot text-emerald-400 mr-2';
+                statusText.textContent = t('active_source_fmt').replace('{src}', projectMeta.sourceLabel);
+            } else {
+                statusBadge.className = 'hidden xl:flex items-center bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-400';
+                const icon = statusBadge.querySelector('i');
+                if (icon) icon.className = 'fa-solid fa-circle-dot text-slate-500 mr-2';
+                statusText.textContent = t('status_waiting_xml');
+            }
+        }
+
         function applyLanguage(lang) {
             currentLang = (lang === 'en') ? 'en' : 'es';
             try { localStorage.setItem('dgc_portal_lang', currentLang); } catch (e) {}
@@ -646,6 +663,8 @@
                 const k = el.getAttribute('data-i18n-placeholder');
                 if (I18N[currentLang][k] !== undefined) el.placeholder = I18N[currentLang][k];
             });
+
+            updateXmlStatusBadge();
 
             if (parsedTasks.length > 0) {
                 document.getElementById('projectMainTitle').textContent = translateProjectTitle(projectMeta.title);
@@ -810,9 +829,8 @@
             document.getElementById('emptyStateContainer').classList.add('hidden');
             document.getElementById('projectWorkspace').classList.remove('hidden');
 
-            const statusBadge = document.getElementById('xmlStatusBadge');
-            statusBadge.className = 'hidden xl:flex items-center bg-emerald-500/10 border border-emerald-500/30 rounded-lg px-3 py-1.5 text-xs text-emerald-400';
-            document.getElementById('syncStatusText').textContent = t('active_source_fmt').replace('{src}', sourceLabel);
+            projectMeta.sourceLabel = sourceLabel;
+            updateXmlStatusBadge();
 
             document.getElementById('projectMainTitle').textContent = translateProjectTitle(projectMeta.title);
             document.getElementById('fbProjectName').value = translateProjectTitle(projectMeta.title);
