@@ -98,25 +98,25 @@
     </div>
 
     <!-- =====================================================================
-         ENCABEZADO FIJO: Logo 2 DGC, retorno a portada y carga XML
+         ENCABEZADO FIJO: Logo 2 DGC, retorno a Inicio y carga XML
          ===================================================================== -->
     <header class="bg-slate-900/95 backdrop-blur border-b border-slate-800 sticky top-0 z-40">
         <div class="max-w-[1600px] mx-auto px-3 sm:px-6 py-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-2.5 min-h-12">
-                <button type="button" onclick="openCover()" class="flex items-center gap-2.5 min-w-0 flex-1 text-left group">
-                    <div class="w-11 h-11 rounded-xl bg-white p-1 border border-slate-700/80 shadow-md flex items-center justify-center shrink-0 overflow-hidden group-hover:border-blue-400 transition">
+            <div class="flex items-start sm:items-center justify-between gap-3 min-h-12">
+                <button type="button" onclick="openCover()" class="flex items-center gap-3 min-w-0 flex-1 text-left group">
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-white p-1 border border-slate-700/80 shadow-md flex items-center justify-center shrink-0 overflow-hidden group-hover:border-blue-400 transition">
                         <img src="Logo%202%20DGC.jpg" alt="Logo 2 DGC Tecnología Global, C.A." class="w-full h-full object-contain">
                     </div>
                     <div class="min-w-0">
-                        <span class="text-sm sm:text-lg font-bold tracking-tight text-white block leading-snug break-words">DGC Tecnología Global, C.A.</span>
-                        <span class="text-[11px] text-slate-400 font-medium block truncate">DGC Project Portal | Gestión Ejecutiva &amp; MS Project</span>
+                        <span class="text-sm sm:text-lg font-bold tracking-tight text-white block leading-tight break-words">DGC Tecnología Global, C.A.</span>
+                        <span class="text-[11px] text-slate-400 font-medium block mt-0.5 truncate">DGC Project Portal | Gestión Ejecutiva &amp; MS Project</span>
                     </div>
                 </button>
 
-                <div class="flex items-center gap-2 shrink-0">
-                    <button type="button" onclick="openCover()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5 whitespace-nowrap">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2 shrink-0 w-32 sm:w-auto">
+                    <button type="button" onclick="openCover()" class="w-full sm:w-auto justify-center bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5 whitespace-nowrap">
                         <i class="fa-solid fa-building-columns text-blue-400"></i>
-                        <span>Portada</span>
+                        <span>Inicio</span>
                     </button>
 
                     <div id="xmlStatusBadge" class="hidden xl:flex items-center bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-400">
@@ -124,7 +124,7 @@
                         <span id="syncStatusText">Esperando archivo XML</span>
                     </div>
 
-                    <button type="button" onclick="document.getElementById('xmlFileInput').click()" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold px-3 sm:px-3.5 py-2 rounded-lg shadow transition flex items-center gap-1.5 whitespace-nowrap">
+                    <button type="button" onclick="document.getElementById('xmlFileInput').click()" class="w-full sm:w-auto justify-center bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold px-3 sm:px-3.5 py-2 rounded-lg shadow transition flex items-center gap-1.5 whitespace-nowrap">
                         <i class="fa-solid fa-file-import"></i>
                         <span>Cargar XML</span>
                     </button>
@@ -134,7 +134,7 @@
     </header>
 
     <!-- =====================================================================
-         PORTADA INSTITUCIONAL: Letras Corpóreas, sede y acceso al índice
+         PORTADA INSTITUCIONAL: Letras Corpóreas, sede y acceso al proyecto
          ===================================================================== -->
     <section id="coverPortal" class="cover-surface flex-1 flex items-center py-10 sm:py-14 px-4 sm:px-6 border-b border-slate-800/80">
         <div class="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
@@ -155,10 +155,10 @@
                     </p>
                 </div>
 
-                <!-- Botonera principal hacia el Índice / Portal -->
+                <!-- Botonera principal hacia el proyecto -->
                 <div class="flex flex-wrap items-center gap-3 pt-1">
                     <button type="button" onclick="enterIndex('dashboard')" class="group relative inline-flex items-center gap-3 bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 hover:from-blue-500 hover:to-indigo-500 text-white font-semibold text-sm px-6 py-3.5 rounded-xl shadow-xl shadow-blue-950/60 transition">
-                        <span>Ir al Índice del Portal</span>
+                        <span>Ver proyecto</span>
                         <i class="fa-solid fa-arrow-right-long group-hover:translate-x-1 transition-transform"></i>
                     </button>
                     <button type="button" onclick="enterIndex('gantt')" class="inline-flex items-center gap-2 bg-slate-900/90 hover:bg-slate-800 text-slate-100 border border-slate-700 font-medium text-sm px-5 py-3.5 rounded-xl transition">
@@ -194,17 +194,17 @@
                 </div>
             </div>
 
-            <!-- Columna derecha: Imagen Letras Corpóreas -->
+            <!-- Columna derecha: Imagen Letras Corpóreas completa -->
             <div class="lg:col-span-6">
-                <div class="relative rounded-2xl overflow-hidden border border-slate-700/80 bg-slate-900 shadow-2xl">
-                    <img src="Letras%20Corporeas.jpg" alt="Letras Corpóreas - DGC Tecnología Global, C.A." class="w-full h-[320px] sm:h-[430px] object-cover">
-                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-transparent p-5 flex items-end justify-between gap-4">
+                <div class="relative rounded-2xl overflow-hidden border border-slate-700/80 bg-slate-950 shadow-2xl">
+                    <img src="Letras%20Corporeas.jpg" alt="Letras Corpóreas - DGC Tecnología Global, C.A." class="w-full h-auto object-contain block">
+                    <div class="bg-slate-950/95 border-t border-slate-800 px-5 py-3.5 flex items-center justify-between gap-4">
                         <div>
-                            <p class="text-[11px] uppercase tracking-widest text-blue-300 font-semibold">Identidad Corporativa</p>
+                            <p class="text-[10px] uppercase tracking-widest text-blue-300 font-semibold">Identidad Corporativa</p>
                             <p class="text-sm font-semibold text-white">DGC Tecnología Global, C.A.</p>
                         </div>
                         <button type="button" onclick="enterIndex('dashboard')" class="text-xs font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/20 px-3.5 py-2 rounded-lg backdrop-blur transition shrink-0">
-                            Abrir Índice &rarr;
+                            Ver proyecto &rarr;
                         </button>
                     </div>
                 </div>
