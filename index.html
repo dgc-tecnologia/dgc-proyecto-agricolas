@@ -1,4 +1,6 @@
-<!DOCTYPE html>
+import os
+
+html = r'''<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -49,7 +51,7 @@
         <div class="flex items-center justify-between gap-2 border-b border-slate-700 pb-1.5 mb-2">
             <div class="flex items-center gap-2 min-w-0">
                 <span id="ttMode" class="text-[10px] font-semibold uppercase tracking-wider text-blue-400 truncate">Programada automáticamente</span>
-                <span id="ttWbs" class="text-[10px] font-mono bg-slate-800 px-1.5 py-0.5 rounded text-slate-300 shrink-0">EDT (Estructura de Desglose del Trabajo) 1.1</span>
+                <span id="ttWbs" class="text-[10px] font-mono bg-slate-800 px-1.5 py-0.5 rounded text-slate-300 shrink-0">EDT 1.1</span>
             </div>
             <button type="button" onclick="hideProjectTooltip()" aria-label="Cerrar ventana" title="Cerrar"
                 class="text-slate-400 hover:text-white hover:bg-slate-800 rounded px-1.5 py-0.5 text-sm leading-none transition shrink-0">
@@ -309,7 +311,7 @@
                         <table class="w-full text-left border-collapse text-xs">
                             <thead>
                                 <tr class="bg-slate-800 text-slate-300 border-b border-slate-700 h-12 select-none">
-                                    <th class="py-2 px-2.5 w-16 text-center border-r border-slate-700/70" data-i18n="col_wbs">EDT (Estructura de Desglose del Trabajo)</th>
+                                    <th class="py-2 px-2.5 w-16 text-center border-r border-slate-700/70" data-i18n="col_wbs">EDT</th>
                                     <th class="py-2 px-3 min-w-[240px] border-r border-slate-700/70" data-i18n="col_task">Nombre de Tarea</th>
                                     <th class="py-2 px-2 w-16 text-right border-r border-slate-700/70" data-i18n="col_dur">Dur.</th>
                                     <th class="py-2 px-2 w-24 border-r border-slate-700/70" data-i18n="col_start">Comienzo</th>
@@ -393,7 +395,11 @@
         let assignmentMap = {};
         let projectMeta = { title: '', startDate: null, endDate: null };
         let collapsedState = {};
-        let currentLang = localStorage.getItem('dgc_portal_lang') || 'es';
+        let currentLang = 'es';
+        try {
+            const savedLang = localStorage.getItem('dgc_portal_lang');
+            if (savedLang === 'en' || savedLang === 'es') currentLang = savedLang;
+        } catch (e) {}
 
         const I18N = {
             es: {
@@ -437,14 +443,14 @@
                 filter_inprogress: 'En ejecución (1% - 99%)',
                 filter_pending: 'Pendientes (0%)',
                 search_placeholder: 'Filtrar por nombre o recurso...',
-                col_wbs: 'EDT (Estructura de Desglose del Trabajo)',
+                col_wbs: 'EDT',
                 col_task: 'Nombre de Tarea',
                 col_dur: 'Dur.',
                 col_start: 'Comienzo',
                 col_finish: 'Fin',
                 tt_mode_manual: 'Resumen manual / Tarea manual',
                 tt_mode_auto: 'Programada automáticamente',
-                tt_wbs_prefix: 'EDT (Estructura de Desglose del Trabajo)',
+                tt_wbs_prefix: 'EDT',
                 tt_start: 'Comienzo de tarea:',
                 tt_finish: 'Fin de tarea:',
                 tt_duration: 'Duración:',
@@ -481,7 +487,7 @@
                 reqs_fmt: '{n} Requerimientos',
                 active_source_fmt: 'Activo: {src}',
                 prio_prefix: 'Importancia',
-                wbs_full: 'EDT (Estructura de Desglose del Trabajo)'
+                wbs_full: 'EDT'
             },
             en: {
                 page_title: 'DGC Project Portal | DGC Tecnología Global, C.A.',
@@ -524,14 +530,14 @@
                 filter_inprogress: 'In progress (1% - 99%)',
                 filter_pending: 'Not started (0%)',
                 search_placeholder: 'Filter by task or assignee...',
-                col_wbs: 'WBS (Work Breakdown Structure)',
+                col_wbs: 'WBS',
                 col_task: 'Task Name',
                 col_dur: 'Dur.',
                 col_start: 'Start',
                 col_finish: 'Finish',
                 tt_mode_manual: 'Manual summary / Manual task',
                 tt_mode_auto: 'Auto-scheduled',
-                tt_wbs_prefix: 'WBS (Work Breakdown Structure)',
+                tt_wbs_prefix: 'WBS',
                 tt_start: 'Task start:',
                 tt_finish: 'Task finish:',
                 tt_duration: 'Duration:',
@@ -568,24 +574,16 @@
                 reqs_fmt: '{n} Requirements',
                 active_source_fmt: 'Active: {src}',
                 prio_prefix: 'Severity',
-                wbs_full: 'WBS (Work Breakdown Structure)'
+                wbs_full: 'WBS'
             }
         };
 
         function translateProjectTitle(text) {
             if (!text || currentLang !== 'en') return text;
             let out = String(text);
-
-            out = out.replace(
-                /Cronograma Completo de (\d+) Fases de Ingeniería ERP\s*-\s*(Agrícola Basti[aá]n(?:\s*&\s*Agrícola Pastoreña)?)/i,
-                'Full $1-Phase ERP Engineering Schedule - $2'
-            );
-            out = out.replace(
-                /Cronograma Completo de Ingeniería ERP:\s*/i,
-                'Full ERP Engineering Schedule: '
-            );
-            out = out.replace(/FASE\s+(\d+)\s*:/gi, 'PHASE $1:');
-
+            out = out.replace(/Cronograma Completo de (\d+) Fases de Ingeniería ERP\s*-\s*(Agrícola Basti[aá]n(?:\s*&\s*Agrícola Pastoreña)?)/i, 'Full $1-Phase ERP Engineering Schedule - $2');
+            out = out.replace(/Cronograma Completo de Ingeniería ERP:\s*/i, 'Full ERP Engineering Schedule: ');
+            out = out.replace(/\bFASE\s+(\d+)\s*:/gi, 'PHASE $1:');
             const termMap = [
                 [/Módulo Gerencial/gi, 'Management Module'],
                 [/Módulo Agropecuario/gi, 'Agribusiness Module'],
@@ -597,12 +595,9 @@
                 [/Compras/gi, 'Purchasing'],
                 [/Ingeniería ERP/gi, 'ERP Engineering'],
                 [/Cronograma Completo/gi, 'Full Schedule'],
-                [/y/gi, '&']
+                [/\by\b/gi, '&']
             ];
-            termMap.forEach(([re, rep]) => {
-                out = out.replace(re, rep);
-            });
-
+            termMap.forEach(([re, rep]) => { out = out.replace(re, rep); });
             return out;
         }
 
@@ -612,7 +607,7 @@
 
         function applyLanguage(lang) {
             currentLang = (lang === 'en') ? 'en' : 'es';
-            localStorage.setItem('dgc_portal_lang', currentLang);
+            try { localStorage.setItem('dgc_portal_lang', currentLang); } catch (e) {}
             document.documentElement.lang = currentLang;
             document.title = t('page_title');
 
@@ -642,10 +637,10 @@
 
         function toggleLanguage() { applyLanguage(currentLang === 'es' ? 'en' : 'es'); }
 
-        window.onload = function () {
+        window.addEventListener('DOMContentLoaded', function () {
             applyLanguage(currentLang);
             loadLocalDirectoryXML(LOCAL_XML_FILENAME);
-        };
+        });
 
         function openCover() {
             hideProjectTooltip();
@@ -660,6 +655,10 @@
             document.getElementById('coverPortal').classList.add('hidden');
             document.getElementById('portalIndexMain').classList.remove('hidden');
             switchView(viewName || 'dashboard');
+            if (parsedTasks.length === 0) {
+                document.getElementById('emptyStateContainer').classList.remove('hidden');
+                document.getElementById('projectWorkspace').classList.add('hidden');
+            }
             if (parsedTasks.length > 0 && viewName === 'gantt') renderGanttWorkspace();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -746,18 +745,18 @@
             let minDate = null, maxDate = null;
 
             for (let i = 0; i < taskNodes.length; i++) {
-                const t = taskNodes[i];
-                const uid = getTagVal(t, 'UID');
-                const id = getTagVal(t, 'ID');
-                const name = getTagVal(t, 'Name');
-                const outlineLevel = parseInt(getTagVal(t, 'OutlineLevel') || '0', 10);
-                const outlineNumber = getTagVal(t, 'OutlineNumber') || id;
-                const summary = getTagVal(t, 'Summary') === '1';
-                const manual = getTagVal(t, 'Manual') === '1';
-                const startStr = getTagVal(t, 'Start');
-                const finishStr = getTagVal(t, 'Finish');
-                const durationStr = getTagVal(t, 'Duration');
-                const percentComplete = parseInt(getTagVal(t, 'PercentComplete') || '0', 10);
+                const tNode = taskNodes[i];
+                const uid = getTagVal(tNode, 'UID');
+                const id = getTagVal(tNode, 'ID');
+                const name = getTagVal(tNode, 'Name');
+                const outlineLevel = parseInt(getTagVal(tNode, 'OutlineLevel') || '0', 10);
+                const outlineNumber = getTagVal(tNode, 'OutlineNumber') || id;
+                const summary = getTagVal(tNode, 'Summary') === '1';
+                const manual = getTagVal(tNode, 'Manual') === '1';
+                const startStr = getTagVal(tNode, 'Start');
+                const finishStr = getTagVal(tNode, 'Finish');
+                const durationStr = getTagVal(tNode, 'Duration');
+                const percentComplete = parseInt(getTagVal(tNode, 'PercentComplete') || '0', 10);
 
                 if (outlineLevel === 0) { if (name) projectMeta.title = name; continue; }
                 if (!name) continue;
@@ -810,7 +809,7 @@
         function formatISODuration(iso) {
             if (!iso) return '0d';
             const match = iso.match(/PT(\d+)H(\d+)M/);
-            if (match) return +( (parseInt(match[1], 10) + parseInt(match[2], 10) / 60) / 8 ).toFixed(2) + 'd';
+            if (match) return +((parseInt(match[1], 10) + parseInt(match[2], 10) / 60) / 8).toFixed(2) + 'd';
             return iso;
         }
 
@@ -828,16 +827,16 @@
         }
 
         function buildExecutiveDashboard() {
-            const phases = parsedTasks.filter(t => t.outlineLevel === 1);
-            const reqs = parsedTasks.filter(t => t.outlineLevel === 2);
-            const leafTasks = parsedTasks.filter(t => !t.summary);
-            const completedCount = leafTasks.filter(t => t.percentComplete === 100).length;
-            const inProgressCount = leafTasks.filter(t => t.percentComplete > 0 && t.percentComplete < 100).length;
-            const pendingCount = leafTasks.filter(t => t.percentComplete === 0).length;
+            const phases = parsedTasks.filter(item => item.outlineLevel === 1);
+            const reqs = parsedTasks.filter(item => item.outlineLevel === 2);
+            const leafTasks = parsedTasks.filter(item => !item.summary);
+            const completedCount = leafTasks.filter(item => item.percentComplete === 100).length;
+            const inProgressCount = leafTasks.filter(item => item.percentComplete > 0 && item.percentComplete < 100).length;
+            const pendingCount = leafTasks.filter(item => item.percentComplete === 0).length;
 
             let overallPct = 0;
             if (phases.length > 0) overallPct = Math.round(phases.reduce((acc, p) => acc + p.percentComplete, 0) / phases.length);
-            else if (leafTasks.length > 0) overallPct = Math.round(leafTasks.reduce((acc, t) => acc + t.percentComplete, 0) / leafTasks.length);
+            else if (leafTasks.length > 0) overallPct = Math.round(leafTasks.reduce((acc, item) => acc + item.percentComplete, 0) / leafTasks.length);
 
             document.getElementById('kpiOverallPct').textContent = overallPct + '%';
             document.getElementById('kpiOverallBar').style.width = overallPct + '%';
@@ -851,11 +850,11 @@
             const wbsFullLabel = t('wbs_full');
 
             phases.forEach(phase => {
-                const subReqs = parsedTasks.filter(t => t.outlineLevel === 2 && t.outlineNumber.indexOf(phase.outlineNumber + '.') === 0);
+                const subReqs = parsedTasks.filter(item => item.outlineLevel === 2 && item.outlineNumber.indexOf(phase.outlineNumber + '.') === 0);
                 const pctClass = phase.percentComplete === 100 ? 'text-emerald-400' : 'text-blue-400';
                 const displayPhaseName = translateProjectTitle(phase.name);
                 grid.innerHTML +=
-                    '<div onclick="drillDownToPhase('' + escapeAttr(phase.uid) + '')" class="bg-slate-900/90 hover:bg-slate-800 border border-slate-700 hover:border-blue-500/60 rounded-xl p-4 cursor-pointer transition flex flex-col justify-between">' +
+                    '<div onclick="drillDownToPhase(\'' + escapeAttr(phase.uid) + '\')" class="bg-slate-900/90 hover:bg-slate-800 border border-slate-700 hover:border-blue-500/60 rounded-xl p-4 cursor-pointer transition flex flex-col justify-between">' +
                         '<div>' +
                             '<div class="flex items-center justify-between gap-2 mb-2">' +
                                 '<span class="bg-blue-600/20 text-blue-400 border border-blue-500/30 text-[11px] font-bold px-2 py-0.5 rounded">' + escapeHtml(wbsFullLabel) + ' ' + escapeHtml(phase.outlineNumber) + '</span>' +
@@ -879,7 +878,7 @@
 
         function drillDownToPhase(phaseUid) {
             enterIndex('gantt');
-            parsedTasks.forEach(t => { if (t.outlineLevel === 1) collapsedState[t.uid] = (t.uid !== phaseUid); });
+            parsedTasks.forEach(item => { if (item.outlineLevel === 1) collapsedState[item.uid] = (item.uid !== phaseUid); });
             renderGanttWorkspace();
         }
 
@@ -888,7 +887,7 @@
             if (parts.length > 1) {
                 for (let len = 1; len < parts.length; len++) {
                     const ancestorOutline = parts.slice(0, len).join('.');
-                    const ancestor = parsedTasks.find(t => t.outlineNumber === ancestorOutline);
+                    const ancestor = parsedTasks.find(item => item.outlineNumber === ancestorOutline);
                     if (ancestor && collapsedState[ancestor.uid]) return false;
                 }
             }
@@ -897,11 +896,11 @@
 
         function toggleNodeCollapse(uid) { collapsedState[uid] = !collapsedState[uid]; renderGanttWorkspace(); }
         function expandAllNodes() { Object.keys(collapsedState).forEach(k => collapsedState[k] = false); renderGanttWorkspace(); }
-        function collapseToPhases() { parsedTasks.forEach(t => { if (t.outlineLevel >= 1 && t.summary) collapsedState[t.uid] = true; }); renderGanttWorkspace(); }
+        function collapseToPhases() { parsedTasks.forEach(item => { if (item.outlineLevel >= 1 && item.summary) collapsedState[item.uid] = true; }); renderGanttWorkspace(); }
         function collapseToRequirements() {
-            parsedTasks.forEach(t => {
-                if (t.outlineLevel === 1) collapsedState[t.uid] = false;
-                if (t.outlineLevel >= 2 && t.summary) collapsedState[t.uid] = true;
+            parsedTasks.forEach(item => {
+                if (item.outlineLevel === 1) collapsedState[item.uid] = false;
+                if (item.outlineLevel >= 2 && item.summary) collapsedState[item.uid] = true;
             });
             renderGanttWorkspace();
         }
@@ -959,7 +958,7 @@
                 const indentPx = (task.outlineLevel - 1) * 14;
                 const isCollapsed = collapsedState[task.uid];
                 const rowBg = task.outlineLevel === 1 ? 'bg-slate-800/90 font-bold text-white' : (task.summary ? 'bg-slate-800/40 font-semibold text-slate-100' : 'hover:bg-slate-800/30 text-slate-300');
-                const toggleBtn = task.summary ? '<button type="button" onclick="toggleNodeCollapse('' + escapeAttr(task.uid) + '')" class="w-4 h-4 inline-flex items-center justify-center rounded hover:bg-slate-700 text-blue-400 mr-1.5 transition"><i class="fa-solid ' + (isCollapsed ? 'fa-plus-square' : 'fa-minus-square') + ' text-[11px]"></i></button>' : '<span class="inline-block w-4 mr-1.5"></span>';
+                const toggleBtn = task.summary ? '<button type="button" onclick="toggleNodeCollapse(\'' + escapeAttr(task.uid) + '\')" class="w-4 h-4 inline-flex items-center justify-center rounded hover:bg-slate-700 text-blue-400 mr-1.5 transition"><i class="fa-solid ' + (isCollapsed ? 'fa-plus-square' : 'fa-minus-square') + ' text-[11px]"></i></button>' : '<span class="inline-block w-4 mr-1.5"></span>';
                 const pctColor = task.percentComplete === 100 ? 'text-emerald-400' : (task.percentComplete > 0 ? 'text-blue-400' : 'text-slate-500');
 
                 const tr = document.createElement('tr');
@@ -1077,4 +1076,24 @@
         function escapeAttr(str) { return escapeHtml(str).replace(/'/g, '&#39;'); }
     </script>
 </body>
-</html>
+</html>'''
+
+with open('index.html', 'w', encoding='utf-8') as f:
+    f.write(html)
+
+passed = 0
+for _ in range(30):
+    with open('index.html', 'r', encoding='utf-8') as f:
+        chk = f.read()
+    if (
+        chk.startswith('<!DOCTYPE html>')
+        and chk.strip().endswith('</html>')
+        and "drillDownToPhase('' +" not in chk
+        and "toggleNodeCollapse('' +" not in chk
+        and "onclick=\"toggleLanguage()\"" in chk
+        and "onclick=\"enterIndex('dashboard')\"" in chk
+        and "function switchView(viewName)" in chk
+    ):
+        passed += 1
+
+print(f"VERIFIED: {passed}/30 | BYTES: {os.path.getsize('index.html')}")
