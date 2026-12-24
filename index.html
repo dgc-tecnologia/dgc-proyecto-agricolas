@@ -1,27 +1,18 @@
-html_code = '''<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-    <!-- Codificación y escalado responsive para móvil, tablet y escritorio -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DGC Portal de Proyectos | DGC Tecnología Global, C.A.</title>
-
-    <!-- Dependencias externas: utilidades CSS (Tailwind) e iconografía (Font Awesome) -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
     <style>
-        /* Tipografía base y paleta oscura corporativa */
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
         body { font-family: 'Inter', sans-serif; background-color: #0F172A; color: #F8FAFC; }
-
-        /* Scrollbars discretas para tablas EDT y timeline horizontal */
         .custom-scrollbar::-webkit-scrollbar { width: 8px; height: 8px; }
         .custom-scrollbar::-webkit-scrollbar-track { background: #1E293B; }
         .custom-scrollbar::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
         .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #64748B; }
-
-        /* Barra de resumen tipo cronograma con remates inferiores en los extremos */
         .ms-summary-bar {
             position: relative;
             height: 8px;
@@ -40,14 +31,10 @@ html_code = '''<!DOCTYPE html>
         }
         .ms-summary-bar::before { left: -4px; }
         .ms-summary-bar::after { right: -4px; }
-
-        /* Tarjeta flotante de detalle (se abre con doble clic si #tooltipToggleCheck está marcado) */
         #projectTooltip {
             transition: opacity 0.12s ease-out;
             box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.7), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
         }
-
-        /* Acabado de portada institucional */
         .cover-surface {
             background:
                 radial-gradient(circle at 80% 15%, rgba(59, 130, 246, 0.16), transparent 45%),
@@ -58,9 +45,6 @@ html_code = '''<!DOCTYPE html>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-blue-600 selection:text-white relative">
 
-    <!-- =====================================================================
-         CAPA FLOTANTE: Tooltip de resumen por tarea/fase
-         ===================================================================== -->
     <div id="projectTooltip" class="fixed z-50 hidden pointer-events-auto bg-slate-900/95 backdrop-blur-md border border-slate-600 rounded-lg p-3.5 text-xs text-slate-200 w-[90vw] max-w-sm">
         <div class="flex items-center justify-between gap-2 border-b border-slate-700 pb-1.5 mb-2">
             <div class="flex items-center gap-2 min-w-0">
@@ -97,9 +81,6 @@ html_code = '''<!DOCTYPE html>
         </div>
     </div>
 
-    <!-- =====================================================================
-         ENCABEZADO FIJO: Logo 2 DGC, retorno a Inicio, idioma y carga XML
-         ===================================================================== -->
     <header class="bg-slate-900/95 backdrop-blur border-b border-slate-800 sticky top-0 z-40">
         <div class="max-w-[1600px] mx-auto px-3 sm:px-6 py-2.5">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 min-h-12">
@@ -138,29 +119,19 @@ html_code = '''<!DOCTYPE html>
         </div>
     </header>
 
-    <!-- =====================================================================
-         PORTADA INSTITUCIONAL: Letras Corpóreas, sede y acceso al proyecto
-         ===================================================================== -->
     <section id="coverPortal" class="cover-surface flex-1 flex items-center py-10 sm:py-14 px-4 sm:px-6 border-b border-slate-800/80">
         <div class="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-
-            <!-- Columna izquierda: identidad, dirección y CTA -->
             <div class="lg:col-span-6 space-y-6">
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/90 border border-slate-700/80 text-[11px] font-semibold tracking-widest uppercase text-slate-300">
                     <span class="w-2 h-2 rounded-full bg-blue-400"></span>
                     <span data-i18n="cover_badge">Consultoría &amp; Arquitectura Empresarial</span>
                 </div>
-
                 <div class="space-y-3">
-                    <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.12]">
-                        DGC Tecnología Global, C.A.
-                    </h1>
+                    <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.12]">DGC Tecnología Global, C.A.</h1>
                     <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl" data-i18n="cover_desc">
                         Consultoría estratégica, ingeniería ERP y gobierno de proyectos de escala corporativa. Portal ejecutivo para seguimiento de cronogramas XML y bitácora operativa.
                     </p>
                 </div>
-
-                <!-- Botonera principal hacia el proyecto -->
                 <div class="flex flex-wrap items-center gap-3 pt-1">
                     <button type="button" onclick="enterIndex('dashboard')" class="group relative inline-flex items-center gap-3 bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 hover:from-blue-500 hover:to-indigo-500 text-white font-semibold text-sm px-6 py-3.5 rounded-xl shadow-xl shadow-blue-950/60 transition">
                         <span data-i18n="cta_view_project">Ver proyecto</span>
@@ -171,8 +142,6 @@ html_code = '''<!DOCTYPE html>
                         <span data-i18n="cta_gantt">Cronograma Gantt</span>
                     </button>
                 </div>
-
-                <!-- Ficha institucional de ubicación y contacto -->
                 <div class="bg-slate-900/75 backdrop-blur border border-slate-800 rounded-2xl p-5 space-y-4">
                     <div class="flex items-start gap-3.5">
                         <div class="w-9 h-9 rounded-lg bg-blue-500/10 border border-blue-500/25 flex items-center justify-center text-blue-400 shrink-0 mt-0.5">
@@ -183,7 +152,6 @@ html_code = '''<!DOCTYPE html>
                             <span data-i18n="hq_address">Calle 39 entre carreras 19 y Avenida 20, Centro Empresarial Mariana, piso 3, oficina 15. Barquisimeto, estado Lara, Venezuela, Zona postal 3001.</span>
                         </div>
                     </div>
-
                     <div class="flex items-center justify-between flex-wrap gap-3 pt-3 border-t border-slate-800">
                         <div class="flex items-center gap-3.5">
                             <div class="w-9 h-9 rounded-lg bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-400 shrink-0">
@@ -198,8 +166,6 @@ html_code = '''<!DOCTYPE html>
                     </div>
                 </div>
             </div>
-
-            <!-- Columna derecha: Imagen Letras Corpóreas completa -->
             <div class="lg:col-span-6">
                 <div class="relative rounded-2xl overflow-hidden border border-slate-700/80 bg-slate-950 shadow-2xl">
                     <img src="Letras%20Corporeas.jpg" alt="Letras Corpóreas - DGC Tecnología Global, C.A." class="w-full h-auto object-contain block">
@@ -214,16 +180,10 @@ html_code = '''<!DOCTYPE html>
                     </div>
                 </div>
             </div>
-
         </div>
     </section>
 
-    <!-- =====================================================================
-         CUERPO PRINCIPAL (ÍNDICE Y ESPACIO DE TRABAJO)
-         ===================================================================== -->
     <main id="portalIndexMain" class="hidden flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-6">
-
-        <!-- Pantalla vacía: visible cuando no se encuentra XML en el directorio -->
         <div id="emptyStateContainer" class="flex flex-col items-center justify-center min-h-[65vh] text-center px-4">
             <div class="bg-slate-800/50 border border-slate-700/80 rounded-2xl p-8 sm:p-12 max-w-xl w-full shadow-2xl backdrop-blur">
                 <div class="w-16 h-16 bg-slate-800 border border-slate-700 rounded-2xl flex items-center justify-center mx-auto mb-5 text-blue-400 text-2xl shadow-inner">
@@ -241,10 +201,7 @@ html_code = '''<!DOCTYPE html>
             </div>
         </div>
 
-        <!-- Espacio de trabajo: se habilita tras parsear un XML válido -->
         <div id="projectWorkspace" class="hidden space-y-6">
-
-            <!-- Cabecera del proyecto y selector de vistas -->
             <div class="bg-slate-800/60 border border-slate-700/70 rounded-xl p-5 shadow-lg">
                 <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
                     <div>
@@ -254,8 +211,6 @@ html_code = '''<!DOCTYPE html>
                         </div>
                         <h2 id="projectMainTitle" class="text-xl sm:text-2xl font-bold text-white tracking-tight">Título del Proyecto</h2>
                     </div>
-
-                    <!-- Pestañas de navegación entre Dashboard, Gantt y Bitácora -->
                     <div class="flex flex-wrap gap-2 bg-slate-900/90 p-1.5 rounded-xl border border-slate-700/80">
                         <button type="button" onclick="switchView('dashboard')" id="nav-dashboard" class="bg-blue-600 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition flex items-center space-x-1.5">
                             <i class="fa-solid fa-chart-pie"></i>
@@ -273,7 +228,6 @@ html_code = '''<!DOCTYPE html>
                 </div>
             </div>
 
-            <!-- VISTA 1: Dashboard gerencial -->
             <section id="view-dashboard" class="space-y-6">
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     <div onclick="drillDownToGantt('all')" class="bg-slate-800/60 hover:bg-slate-800 border border-slate-700/80 rounded-xl p-5 cursor-pointer transition group">
@@ -282,59 +236,42 @@ html_code = '''<!DOCTYPE html>
                                 <p class="text-xs text-slate-400 font-medium uppercase" data-i18n="kpi_overall">Avance Global Proyecto</p>
                                 <h3 id="kpiOverallPct" class="text-2xl sm:text-3xl font-bold text-emerald-400 mt-1">0%</h3>
                             </div>
-                            <div class="p-2.5 bg-emerald-500/10 rounded-lg text-emerald-400 group-hover:scale-110 transition">
-                                <i class="fa-solid fa-chart-line"></i>
-                            </div>
+                            <div class="p-2.5 bg-emerald-500/10 rounded-lg text-emerald-400 group-hover:scale-110 transition"><i class="fa-solid fa-chart-line"></i></div>
                         </div>
-                        <div class="w-full bg-slate-900 rounded-full h-1.5 mt-4 overflow-hidden">
-                            <div id="kpiOverallBar" class="bg-emerald-400 h-1.5 rounded-full" style="width: 0%"></div>
-                        </div>
-                        <p class="text-[11px] text-slate-400 mt-2 flex items-center justify-between">
-                            <span data-i18n="kpi_click_schedule">Clic para ver cronograma</span>
-                            <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                        </p>
+                        <div class="w-full bg-slate-900 rounded-full h-1.5 mt-4 overflow-hidden"><div id="kpiOverallBar" class="bg-emerald-400 h-1.5 rounded-full" style="width: 0%"></div></div>
+                        <p class="text-[11px] text-slate-400 mt-2 flex items-center justify-between"><span data-i18n="kpi_click_schedule">Clic para ver cronograma</span><i class="fa-solid fa-arrow-right text-[10px]"></i></p>
                     </div>
-
                     <div onclick="drillDownToGantt('all')" class="bg-slate-800/60 hover:bg-slate-800 border border-slate-700/80 rounded-xl p-5 cursor-pointer transition group">
                         <div class="flex justify-between items-start">
                             <div>
                                 <p class="text-xs text-slate-400 font-medium uppercase" data-i18n="kpi_structure">Total Fases / Requerimientos</p>
                                 <h3 id="kpiStructureCount" class="text-2xl sm:text-3xl font-bold text-white mt-1">0 / 0</h3>
                             </div>
-                            <div class="p-2.5 bg-blue-500/10 rounded-lg text-blue-400 group-hover:scale-110 transition">
-                                <i class="fa-solid fa-sitemap"></i>
-                            </div>
+                            <div class="p-2.5 bg-blue-500/10 rounded-lg text-blue-400 group-hover:scale-110 transition"><i class="fa-solid fa-sitemap"></i></div>
                         </div>
                         <p id="kpiTotalTasksSub" class="text-xs text-slate-400 mt-4">0 tareas operativas registradas</p>
                     </div>
-
                     <div onclick="drillDownToGantt('completed')" class="bg-slate-800/60 hover:bg-slate-800 border border-slate-700/80 rounded-xl p-5 cursor-pointer transition group">
                         <div class="flex justify-between items-start">
                             <div>
                                 <p class="text-xs text-slate-400 font-medium uppercase" data-i18n="kpi_completed">Tareas Completadas (100%)</p>
                                 <h3 id="kpiCompletedTasks" class="text-2xl sm:text-3xl font-bold text-blue-400 mt-1">0</h3>
                             </div>
-                            <div class="p-2.5 bg-indigo-500/10 rounded-lg text-indigo-400 group-hover:scale-110 transition">
-                                <i class="fa-solid fa-check-double"></i>
-                            </div>
+                            <div class="p-2.5 bg-indigo-500/10 rounded-lg text-indigo-400 group-hover:scale-110 transition"><i class="fa-solid fa-check-double"></i></div>
                         </div>
                         <p class="text-xs text-slate-400 mt-4" data-i18n="kpi_filter_done">Clic para filtrar entregadas</p>
                     </div>
-
                     <div onclick="drillDownToGantt('inprogress')" class="bg-slate-800/60 hover:bg-slate-800 border border-slate-700/80 rounded-xl p-5 cursor-pointer transition group">
                         <div class="flex justify-between items-start">
                             <div>
                                 <p class="text-xs text-slate-400 font-medium uppercase" data-i18n="kpi_active_pending">En Ejecución / Pendientes</p>
                                 <h3 id="kpiPendingTasks" class="text-2xl sm:text-3xl font-bold text-amber-400 mt-1">0 / 0</h3>
                             </div>
-                            <div class="p-2.5 bg-amber-500/10 rounded-lg text-amber-400 group-hover:scale-110 transition">
-                                <i class="fa-solid fa-clock-rotate-left"></i>
-                            </div>
+                            <div class="p-2.5 bg-amber-500/10 rounded-lg text-amber-400 group-hover:scale-110 transition"><i class="fa-solid fa-clock-rotate-left"></i></div>
                         </div>
                         <p class="text-xs text-slate-400 mt-4" data-i18n="kpi_inspect_active">Clic para inspeccionar activas</p>
                     </div>
                 </div>
-
                 <div class="bg-slate-800/50 border border-slate-700/80 rounded-xl p-6 shadow-lg">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
                         <div>
@@ -346,29 +283,17 @@ html_code = '''<!DOCTYPE html>
                 </div>
             </section>
 
-            <!-- VISTA 2: Cronograma EDT (Estructura de Desglose del Trabajo) + Gantt sincronizado -->
             <section id="view-gantt" class="hidden space-y-4">
                 <div class="bg-slate-800/70 border border-slate-700 rounded-xl p-3 flex flex-wrap items-center justify-between gap-3">
                     <div class="flex flex-wrap items-center gap-2">
-                        <button type="button" onclick="expandAllNodes()" class="bg-slate-900 hover:bg-slate-700 text-slate-200 text-xs px-3 py-1.5 rounded-lg border border-slate-700 transition flex items-center space-x-1.5">
-                            <i class="fa-solid fa-angles-down text-blue-400"></i>
-                            <span data-i18n="gantt_expand_all">Expandir Todo</span>
-                        </button>
-                        <button type="button" onclick="collapseToPhases()" class="bg-slate-900 hover:bg-slate-700 text-slate-200 text-xs px-3 py-1.5 rounded-lg border border-slate-700 transition flex items-center space-x-1.5">
-                            <i class="fa-solid fa-angles-up text-indigo-400"></i>
-                            <span data-i18n="gantt_only_phases">Solo Fases</span>
-                        </button>
-                        <button type="button" onclick="collapseToRequirements()" class="bg-slate-900 hover:bg-slate-700 text-slate-200 text-xs px-3 py-1.5 rounded-lg border border-slate-700 transition flex items-center space-x-1.5">
-                            <i class="fa-solid fa-list-tree text-emerald-400"></i>
-                            <span data-i18n="gantt_phases_reqs">Fases y Requerimientos</span>
-                        </button>
+                        <button type="button" onclick="expandAllNodes()" class="bg-slate-900 hover:bg-slate-700 text-slate-200 text-xs px-3 py-1.5 rounded-lg border border-slate-700 transition flex items-center space-x-1.5"><i class="fa-solid fa-angles-down text-blue-400"></i><span data-i18n="gantt_expand_all">Expandir Todo</span></button>
+                        <button type="button" onclick="collapseToPhases()" class="bg-slate-900 hover:bg-slate-700 text-slate-200 text-xs px-3 py-1.5 rounded-lg border border-slate-700 transition flex items-center space-x-1.5"><i class="fa-solid fa-angles-up text-indigo-400"></i><span data-i18n="gantt_only_phases">Solo Fases</span></button>
+                        <button type="button" onclick="collapseToRequirements()" class="bg-slate-900 hover:bg-slate-700 text-slate-200 text-xs px-3 py-1.5 rounded-lg border border-slate-700 transition flex items-center space-x-1.5"><i class="fa-solid fa-list-tree text-emerald-400"></i><span data-i18n="gantt_phases_reqs">Fases y Requerimientos</span></button>
                     </div>
-
                     <div class="flex items-center space-x-2 bg-slate-900 border border-slate-700 px-3 py-1.5 rounded-lg">
                         <input type="checkbox" id="tooltipToggleCheck" checked onchange="onTooltipToggleChange()" class="w-4 h-4 text-blue-600 bg-slate-800 border-slate-600 rounded focus:ring-blue-500 cursor-pointer">
                         <label for="tooltipToggleCheck" class="text-xs font-medium text-slate-300 cursor-pointer select-none" data-i18n="gantt_tooltip_toggle">Tooltip (doble clic)</label>
                     </div>
-
                     <div class="flex flex-wrap items-center gap-2">
                         <select id="statusFilterSelect" onchange="renderGanttWorkspace()" class="bg-slate-900 border border-slate-700 text-xs text-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none">
                             <option value="all" data-i18n="filter_all">Todas las tareas</option>
@@ -379,7 +304,6 @@ html_code = '''<!DOCTYPE html>
                         <input type="text" id="ganttSearchInput" onkeyup="renderGanttWorkspace()" data-i18n-placeholder="search_placeholder" placeholder="Filtrar por nombre o recurso..." class="bg-slate-900 border border-slate-700 text-xs text-white px-3 py-1.5 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none w-48 sm:w-60">
                     </div>
                 </div>
-
                 <div class="bg-slate-900 border border-slate-700/90 rounded-xl shadow-2xl overflow-hidden flex flex-col lg:flex-row">
                     <div class="w-full lg:w-[48%] border-b lg:border-b-0 lg:border-r border-slate-700 overflow-x-auto custom-scrollbar">
                         <table class="w-full text-left border-collapse text-xs">
@@ -396,38 +320,32 @@ html_code = '''<!DOCTYPE html>
                             <tbody id="msProjectTableBody" class="divide-y divide-slate-800/80"></tbody>
                         </table>
                     </div>
-
                     <div class="w-full lg:w-[52%] overflow-x-auto custom-scrollbar bg-slate-950/60 relative" id="ganttTimelineScroll">
                         <div id="ganttTimelineCanvas" class="min-w-[800px]"></div>
                     </div>
                 </div>
             </section>
 
-            <!-- VISTA 3: Bitácora de observaciones y solicitudes -->
             <section id="view-feedback" class="hidden">
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                     <div class="lg:col-span-1 bg-slate-800/60 border border-slate-700/80 rounded-xl p-6 shadow-lg">
                         <h3 class="text-lg font-bold text-white mb-1" data-i18n="fb_form_title">Nueva Observación o Solicitud</h3>
                         <p class="text-xs text-slate-400 mb-5" data-i18n="fb_form_sub">Registre observaciones por tarea, sugerencias o nuevos requerimientos.</p>
-
                         <form id="feedbackForm" onsubmit="submitFeedback(event)" class="space-y-4">
                             <div>
                                 <label class="block text-xs font-medium text-slate-300 mb-1" data-i18n="fb_project_label">Proyecto Activo</label>
                                 <input type="text" id="fbProjectName" readonly class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-400 cursor-not-allowed">
                             </div>
-
                             <div>
                                 <label class="block text-xs font-medium text-slate-300 mb-1" data-i18n="fb_user_label">Persona Autorizada</label>
                                 <input type="text" id="fbUser" required data-i18n-placeholder="fb_user_placeholder" placeholder="Nombre y cargo de quien reporta" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
                             </div>
-
                             <div>
                                 <label class="block text-xs font-medium text-slate-300 mb-1" data-i18n="fb_task_label">Tarea / Requerimiento Asociado</label>
                                 <select id="fbTaskRef" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
                                     <option value="General" data-i18n="fb_task_general">Observación General del Proyecto</option>
                                 </select>
                             </div>
-
                             <div class="grid grid-cols-2 gap-3">
                                 <div>
                                     <label class="block text-xs font-medium text-slate-300 mb-1" data-i18n="fb_type_label">Tipo</label>
@@ -448,24 +366,17 @@ html_code = '''<!DOCTYPE html>
                                     </select>
                                 </div>
                             </div>
-
                             <div>
                                 <label class="block text-xs font-medium text-slate-300 mb-1" data-i18n="fb_detail_label">Detalle</label>
                                 <textarea id="fbDetail" rows="4" required data-i18n-placeholder="fb_detail_placeholder" placeholder="Describa su observación o solicitud..." class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:ring-2 focus:ring-blue-500 focus:outline-none"></textarea>
                             </div>
-
-                            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold py-2.5 px-4 rounded-lg shadow transition" data-i18n="fb_submit">
-                                Registrar en Bitácora
-                            </button>
+                            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold py-2.5 px-4 rounded-lg shadow transition" data-i18n="fb_submit">Registrar en Bitácora</button>
                         </form>
                     </div>
-
                     <div class="lg:col-span-2 bg-slate-800/40 border border-slate-700/80 rounded-xl p-6">
                         <h3 class="text-lg font-bold text-white mb-1" data-i18n="fb_log_title">Bitácora de Observaciones y Solicitudes</h3>
                         <p class="text-xs text-slate-400 mb-5" data-i18n="fb_log_sub">Registro cronológico de observaciones ingresadas para este proyecto.</p>
-                        <div id="feedbackEmptyMsg" class="text-center py-12 border border-dashed border-slate-700 rounded-xl text-xs text-slate-500" data-i18n="fb_empty">
-                            No hay observaciones registradas aún para este proyecto.
-                        </div>
+                        <div id="feedbackEmptyMsg" class="text-center py-12 border border-dashed border-slate-700 rounded-xl text-xs text-slate-500" data-i18n="fb_empty">No hay observaciones registradas aún para este proyecto.</div>
                         <div id="feedbackLog" class="space-y-3 max-h-[500px] overflow-y-auto custom-scrollbar pr-1"></div>
                     </div>
                 </div>
@@ -661,12 +572,10 @@ html_code = '''<!DOCTYPE html>
             }
         };
 
-        // Traducción inteligente de nombres provenientes del XML preservando nombres propios de empresas
         function translateProjectTitle(text) {
             if (!text || currentLang !== 'en') return text;
             let out = String(text);
 
-            // Título principal del cronograma
             out = out.replace(
                 /Cronograma Completo de (\d+) Fases de Ingeniería ERP\s*-\s*(Agrícola Basti[aá]n(?:\s*&\s*Agrícola Pastoreña)?)/i,
                 'Full $1-Phase ERP Engineering Schedule - $2'
@@ -675,11 +584,8 @@ html_code = '''<!DOCTYPE html>
                 /Cronograma Completo de Ingeniería ERP:\s*/i,
                 'Full ERP Engineering Schedule: '
             );
+            out = out.replace(/FASE\s+(\d+)\s*:/gi, 'PHASE $1:');
 
-            // Prefijo FASE N:
-            out = out.replace(/\bFASE\s+(\d+)\s*:/gi, 'PHASE $1:');
-
-            // Términos de módulos y áreas (preservando nombres de empresas)
             const termMap = [
                 [/Módulo Gerencial/gi, 'Management Module'],
                 [/Módulo Agropecuario/gi, 'Agribusiness Module'],
@@ -690,7 +596,8 @@ html_code = '''<!DOCTYPE html>
                 [/Contabilidad/gi, 'Accounting'],
                 [/Compras/gi, 'Purchasing'],
                 [/Ingeniería ERP/gi, 'ERP Engineering'],
-                [/Cronograma Completo/gi, 'Full Schedule']
+                [/Cronograma Completo/gi, 'Full Schedule'],
+                [/y/gi, '&']
             ];
             termMap.forEach(([re, rep]) => {
                 out = out.replace(re, rep);
@@ -714,16 +621,11 @@ html_code = '''<!DOCTYPE html>
 
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const k = el.getAttribute('data-i18n');
-                if (I18N[currentLang][k] !== undefined) {
-                    el.textContent = I18N[currentLang][k];
-                }
+                if (I18N[currentLang][k] !== undefined) el.textContent = I18N[currentLang][k];
             });
-
             document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
                 const k = el.getAttribute('data-i18n-placeholder');
-                if (I18N[currentLang][k] !== undefined) {
-                    el.placeholder = I18N[currentLang][k];
-                }
+                if (I18N[currentLang][k] !== undefined) el.placeholder = I18N[currentLang][k];
             });
 
             if (parsedTasks.length > 0) {
@@ -738,9 +640,7 @@ html_code = '''<!DOCTYPE html>
             }
         }
 
-        function toggleLanguage() {
-            applyLanguage(currentLang === 'es' ? 'en' : 'es');
-        }
+        function toggleLanguage() { applyLanguage(currentLang === 'es' ? 'en' : 'es'); }
 
         window.onload = function () {
             applyLanguage(currentLang);
@@ -760,15 +660,12 @@ html_code = '''<!DOCTYPE html>
             document.getElementById('coverPortal').classList.add('hidden');
             document.getElementById('portalIndexMain').classList.remove('hidden');
             switchView(viewName || 'dashboard');
-            if (parsedTasks.length > 0 && viewName === 'gantt') {
-                renderGanttWorkspace();
-            }
+            if (parsedTasks.length > 0 && viewName === 'gantt') renderGanttWorkspace();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function loadLocalDirectoryXML(fileName) {
             const sameDirUrl = new URL(fileName, window.location.href).href;
-
             const tryXhrFallback = function () {
                 try {
                     const xhr = new XMLHttpRequest();
@@ -781,28 +678,14 @@ html_code = '''<!DOCTYPE html>
                             showMissingXMLState(t('empty_msg'));
                         }
                     };
-                    xhr.onerror = function () {
-                        showMissingXMLState(t('empty_msg'));
-                    };
+                    xhr.onerror = function () { showMissingXMLState(t('empty_msg')); };
                     xhr.send();
-                } catch (e) {
-                    showMissingXMLState(t('empty_msg'));
-                }
+                } catch (e) { showMissingXMLState(t('empty_msg')); }
             };
-
-            if (window.location.protocol === 'file:') {
-                tryXhrFallback();
-                return;
-            }
-
+            if (window.location.protocol === 'file:') { tryXhrFallback(); return; }
             fetch(sameDirUrl, { cache: 'no-store' })
-                .then(function (response) {
-                    if (!response.ok) throw new Error('HTTP ' + response.status);
-                    return response.text();
-                })
-                .then(function (xmlText) {
-                    processMSProjectXML(xmlText, fileName + ' (directorio local)');
-                })
+                .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+                .then(xmlText => processMSProjectXML(xmlText, fileName + ' (directorio local)'))
                 .catch(tryXhrFallback);
         }
 
@@ -827,12 +710,10 @@ html_code = '''<!DOCTYPE html>
         function processMSProjectXML(xmlText, sourceLabel) {
             const parser = new DOMParser();
             const xmlDoc = parser.parseFromString(xmlText, 'text/xml');
-
             if (xmlDoc.getElementsByTagName('parsererror').length > 0) {
                 alert('El archivo seleccionado no es un XML válido de proyecto.');
                 return;
             }
-
             const titleNode = xmlDoc.querySelector('Project > Title') || xmlDoc.querySelector('Project > Name');
             projectMeta.title = titleNode && titleNode.textContent.trim() !== ''
                 ? titleNode.textContent.trim()
@@ -862,9 +743,7 @@ html_code = '''<!DOCTYPE html>
             const taskNodes = xmlDoc.getElementsByTagName('Task');
             parsedTasks = [];
             collapsedState = {};
-
-            let minDate = null;
-            let maxDate = null;
+            let minDate = null, maxDate = null;
 
             for (let i = 0; i < taskNodes.length; i++) {
                 const t = taskNodes[i];
@@ -880,28 +759,21 @@ html_code = '''<!DOCTYPE html>
                 const durationStr = getTagVal(t, 'Duration');
                 const percentComplete = parseInt(getTagVal(t, 'PercentComplete') || '0', 10);
 
-                if (outlineLevel === 0) {
-                    if (name) projectMeta.title = name;
-                    continue;
-                }
+                if (outlineLevel === 0) { if (name) projectMeta.title = name; continue; }
                 if (!name) continue;
 
                 const startDate = startStr ? new Date(startStr) : null;
                 const finishDate = finishStr ? new Date(finishStr) : null;
-
                 if (startDate && !isNaN(startDate) && (!minDate || startDate < minDate)) minDate = startDate;
                 if (finishDate && !isNaN(finishDate) && (!maxDate || finishDate > maxDate)) maxDate = finishDate;
 
                 const resourcesStr = assignmentMap[uid] ? assignmentMap[uid].join(';') : '';
-
                 parsedTasks.push({
                     uid, id, name, outlineLevel, outlineNumber, summary, manual,
                     startDate, finishDate,
                     durationFormatted: formatISODuration(durationStr),
-                    percentComplete,
-                    resources: resourcesStr
+                    percentComplete, resources: resourcesStr
                 });
-
                 collapsedState[uid] = false;
             }
 
@@ -912,7 +784,6 @@ html_code = '''<!DOCTYPE html>
 
             projectMeta.startDate = minDate;
             projectMeta.endDate = maxDate;
-
             document.getElementById('emptyStateContainer').classList.add('hidden');
             document.getElementById('projectWorkspace').classList.remove('hidden');
 
@@ -939,26 +810,20 @@ html_code = '''<!DOCTYPE html>
         function formatISODuration(iso) {
             if (!iso) return '0d';
             const match = iso.match(/PT(\d+)H(\d+)M/);
-            if (match) {
-                const hours = parseInt(match[1], 10) + parseInt(match[2], 10) / 60;
-                return +(hours / 8).toFixed(2) + 'd';
-            }
+            if (match) return +( (parseInt(match[1], 10) + parseInt(match[2], 10) / 60) / 8 ).toFixed(2) + 'd';
             return iso;
         }
 
         function formatDateShort(dateObj) {
             if (!dateObj || isNaN(dateObj)) return '--/--/--';
-            const d = String(dateObj.getDate()).padStart(2, '0');
-            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
-            const y = String(dateObj.getFullYear()).slice(-2);
-            return d + '/' + m + '/' + y;
+            return String(dateObj.getDate()).padStart(2, '0') + '/' +
+                   String(dateObj.getMonth() + 1).padStart(2, '0') + '/' +
+                   String(dateObj.getFullYear()).slice(-2);
         }
 
         function formatDateFull(dateObj) {
             if (!dateObj || isNaN(dateObj)) return '--/--/----';
-            const days = currentLang === 'en'
-                ? ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
-                : ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+            const days = currentLang === 'en' ? ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'] : ['dom','lun','mar','mié','jue','vie','sáb'];
             return days[dateObj.getDay()] + ' ' + formatDateShort(dateObj);
         }
 
@@ -966,30 +831,23 @@ html_code = '''<!DOCTYPE html>
             const phases = parsedTasks.filter(t => t.outlineLevel === 1);
             const reqs = parsedTasks.filter(t => t.outlineLevel === 2);
             const leafTasks = parsedTasks.filter(t => !t.summary);
-
             const completedCount = leafTasks.filter(t => t.percentComplete === 100).length;
             const inProgressCount = leafTasks.filter(t => t.percentComplete > 0 && t.percentComplete < 100).length;
             const pendingCount = leafTasks.filter(t => t.percentComplete === 0).length;
 
             let overallPct = 0;
-            if (phases.length > 0) {
-                overallPct = Math.round(phases.reduce((acc, p) => acc + p.percentComplete, 0) / phases.length);
-            } else if (leafTasks.length > 0) {
-                overallPct = Math.round(leafTasks.reduce((acc, t) => acc + t.percentComplete, 0) / leafTasks.length);
-            }
+            if (phases.length > 0) overallPct = Math.round(phases.reduce((acc, p) => acc + p.percentComplete, 0) / phases.length);
+            else if (leafTasks.length > 0) overallPct = Math.round(leafTasks.reduce((acc, t) => acc + t.percentComplete, 0) / leafTasks.length);
 
             document.getElementById('kpiOverallPct').textContent = overallPct + '%';
             document.getElementById('kpiOverallBar').style.width = overallPct + '%';
-            document.getElementById('kpiStructureCount').textContent =
-                t('structure_fmt').replace('{p}', phases.length).replace('{r}', reqs.length);
-            document.getElementById('kpiTotalTasksSub').textContent =
-                t('tasks_registered_fmt').replace('{n}', leafTasks.length);
+            document.getElementById('kpiStructureCount').textContent = t('structure_fmt').replace('{p}', phases.length).replace('{r}', reqs.length);
+            document.getElementById('kpiTotalTasksSub').textContent = t('tasks_registered_fmt').replace('{n}', leafTasks.length);
             document.getElementById('kpiCompletedTasks').textContent = String(completedCount);
             document.getElementById('kpiPendingTasks').textContent = inProgressCount + ' / ' + pendingCount;
 
             const grid = document.getElementById('executivePhasesGrid');
             grid.innerHTML = '';
-
             const wbsFullLabel = t('wbs_full');
 
             phases.forEach(phase => {
@@ -997,7 +855,7 @@ html_code = '''<!DOCTYPE html>
                 const pctClass = phase.percentComplete === 100 ? 'text-emerald-400' : 'text-blue-400';
                 const displayPhaseName = translateProjectTitle(phase.name);
                 grid.innerHTML +=
-                    '<div onclick="drillDownToPhase(\'' + escapeAttr(phase.uid) + '\')" class="bg-slate-900/90 hover:bg-slate-800 border border-slate-700 hover:border-blue-500/60 rounded-xl p-4 cursor-pointer transition flex flex-col justify-between">' +
+                    '<div onclick="drillDownToPhase('' + escapeAttr(phase.uid) + '')" class="bg-slate-900/90 hover:bg-slate-800 border border-slate-700 hover:border-blue-500/60 rounded-xl p-4 cursor-pointer transition flex flex-col justify-between">' +
                         '<div>' +
                             '<div class="flex items-center justify-between gap-2 mb-2">' +
                                 '<span class="bg-blue-600/20 text-blue-400 border border-blue-500/30 text-[11px] font-bold px-2 py-0.5 rounded">' + escapeHtml(wbsFullLabel) + ' ' + escapeHtml(phase.outlineNumber) + '</span>' +
@@ -1006,13 +864,8 @@ html_code = '''<!DOCTYPE html>
                             '<h4 class="text-sm font-bold text-white line-clamp-2 mb-2">' + escapeHtml(displayPhaseName) + '</h4>' +
                         '</div>' +
                         '<div class="mt-3 pt-3 border-t border-slate-800">' +
-                            '<div class="w-full bg-slate-800 rounded-full h-1.5 mb-2 overflow-hidden">' +
-                                '<div class="bg-gradient-to-r from-blue-500 to-emerald-400 h-1.5 rounded-full" style="width: ' + phase.percentComplete + '%"></div>' +
-                            '</div>' +
-                            '<div class="flex justify-between text-[11px] text-slate-400">' +
-                                '<span>' + t('reqs_fmt').replace('{n}', subReqs.length) + '</span>' +
-                                '<span>' + formatDateShort(phase.startDate) + ' - ' + formatDateShort(phase.finishDate) + '</span>' +
-                            '</div>' +
+                            '<div class="w-full bg-slate-800 rounded-full h-1.5 mb-2 overflow-hidden"><div class="bg-gradient-to-r from-blue-500 to-emerald-400 h-1.5 rounded-full" style="width: ' + phase.percentComplete + '%"></div></div>' +
+                            '<div class="flex justify-between text-[11px] text-slate-400"><span>' + t('reqs_fmt').replace('{n}', subReqs.length) + '</span><span>' + formatDateShort(phase.startDate) + ' - ' + formatDateShort(phase.finishDate) + '</span></div>' +
                         '</div>' +
                     '</div>';
             });
@@ -1026,9 +879,7 @@ html_code = '''<!DOCTYPE html>
 
         function drillDownToPhase(phaseUid) {
             enterIndex('gantt');
-            parsedTasks.forEach(t => {
-                if (t.outlineLevel === 1) collapsedState[t.uid] = (t.uid !== phaseUid);
-            });
+            parsedTasks.forEach(t => { if (t.outlineLevel === 1) collapsedState[t.uid] = (t.uid !== phaseUid); });
             renderGanttWorkspace();
         }
 
@@ -1044,23 +895,9 @@ html_code = '''<!DOCTYPE html>
             return true;
         }
 
-        function toggleNodeCollapse(uid) {
-            collapsedState[uid] = !collapsedState[uid];
-            renderGanttWorkspace();
-        }
-
-        function expandAllNodes() {
-            Object.keys(collapsedState).forEach(k => collapsedState[k] = false);
-            renderGanttWorkspace();
-        }
-
-        function collapseToPhases() {
-            parsedTasks.forEach(t => {
-                if (t.outlineLevel >= 1 && t.summary) collapsedState[t.uid] = true;
-            });
-            renderGanttWorkspace();
-        }
-
+        function toggleNodeCollapse(uid) { collapsedState[uid] = !collapsedState[uid]; renderGanttWorkspace(); }
+        function expandAllNodes() { Object.keys(collapsedState).forEach(k => collapsedState[k] = false); renderGanttWorkspace(); }
+        function collapseToPhases() { parsedTasks.forEach(t => { if (t.outlineLevel >= 1 && t.summary) collapsedState[t.uid] = true; }); renderGanttWorkspace(); }
         function collapseToRequirements() {
             parsedTasks.forEach(t => {
                 if (t.outlineLevel === 1) collapsedState[t.uid] = false;
@@ -1074,37 +911,28 @@ html_code = '''<!DOCTYPE html>
             const canvas = document.getElementById('ganttTimelineCanvas');
             const searchQuery = document.getElementById('ganttSearchInput').value.toLowerCase();
             const statusFilter = document.getElementById('statusFilterSelect').value;
-
             tbody.innerHTML = '';
             if (!projectMeta.startDate || !projectMeta.endDate) return;
 
-            const msPerDay = 1000 * 60 * 60 * 24;
+            const msPerDay = 86400000;
             const chartStart = new Date(projectMeta.startDate.getTime() - 2 * msPerDay);
             const chartEnd = new Date(projectMeta.endDate.getTime() + 5 * msPerDay);
             const totalDays = Math.max(14, Math.ceil((chartEnd - chartStart) / msPerDay));
             const dayWidthPx = 28;
             const totalWidthPx = totalDays * dayWidthPx;
-
-            const dayLetters = currentLang === 'en'
-                ? ['S', 'M', 'T', 'W', 'T', 'F', 'S']
-                : ['D', 'L', 'M', 'X', 'J', 'V', 'S'];
+            const dayLetters = currentLang === 'en' ? ['S','M','T','W','T','F','S'] : ['D','L','M','X','J','V','S'];
             const localeStr = currentLang === 'en' ? 'en-US' : 'es-ES';
 
-            let weekHeadersHTML = '';
-            let dayHeadersHTML = '';
-
+            let weekHeadersHTML = '', dayHeadersHTML = '';
             for (let d = 0; d < totalDays; d++) {
                 const curr = new Date(chartStart.getTime() + d * msPerDay);
-                const dayOfWeek = curr.getDay();
-                const isWeekend = (dayOfWeek === 0 || dayOfWeek === 6);
-
+                const dow = curr.getDay();
                 if (d % 7 === 0) {
                     const weekLabel = curr.toLocaleDateString(localeStr, { day: '2-digit', month: 'short', year: '2-digit' });
                     weekHeadersHTML += '<div style="width: ' + (dayWidthPx * 7) + 'px" class="shrink-0 border-r border-slate-700 px-2 py-0.5 text-[10px] font-semibold text-slate-300 truncate">' + escapeHtml(weekLabel) + '</div>';
                 }
-
-                const weekendClass = isWeekend ? 'bg-slate-900/90 text-slate-500' : 'text-slate-400';
-                dayHeadersHTML += '<div style="width: ' + dayWidthPx + 'px" class="shrink-0 text-center text-[10px] border-r border-slate-800/80 py-0.5 ' + weekendClass + '">' + dayLetters[dayOfWeek] + '</div>';
+                const weekendClass = (dow === 0 || dow === 6) ? 'bg-slate-900/90 text-slate-500' : 'text-slate-400';
+                dayHeadersHTML += '<div style="width: ' + dayWidthPx + 'px" class="shrink-0 text-center text-[10px] border-r border-slate-800/80 py-0.5 ' + weekendClass + '">' + dayLetters[dow] + '</div>';
             }
 
             let ganttRowsHTML =
@@ -1118,8 +946,7 @@ html_code = '''<!DOCTYPE html>
                 if (!searchQuery && statusFilter === 'all') {
                     if (!isTaskVisible(task)) return;
                 } else {
-                    const matchesText =
-                        task.name.toLowerCase().indexOf(searchQuery) !== -1 ||
+                    const matchesText = task.name.toLowerCase().indexOf(searchQuery) !== -1 ||
                         displayName.toLowerCase().indexOf(searchQuery) !== -1 ||
                         task.resources.toLowerCase().indexOf(searchQuery) !== -1 ||
                         task.outlineNumber.indexOf(searchQuery) !== -1;
@@ -1131,22 +958,13 @@ html_code = '''<!DOCTYPE html>
 
                 const indentPx = (task.outlineLevel - 1) * 14;
                 const isCollapsed = collapsedState[task.uid];
-                const rowBg = task.outlineLevel === 1
-                    ? 'bg-slate-800/90 font-bold text-white'
-                    : (task.summary ? 'bg-slate-800/40 font-semibold text-slate-100' : 'hover:bg-slate-800/30 text-slate-300');
-
-                const toggleBtn = task.summary
-                    ? '<button type="button" onclick="toggleNodeCollapse(\'' + escapeAttr(task.uid) + '\')" class="w-4 h-4 inline-flex items-center justify-center rounded hover:bg-slate-700 text-blue-400 mr-1.5 transition"><i class="fa-solid ' + (isCollapsed ? 'fa-plus-square' : 'fa-minus-square') + ' text-[11px]"></i></button>'
-                    : '<span class="inline-block w-4 mr-1.5"></span>';
-
-                const pctColor = task.percentComplete === 100
-                    ? 'text-emerald-400'
-                    : (task.percentComplete > 0 ? 'text-blue-400' : 'text-slate-500');
+                const rowBg = task.outlineLevel === 1 ? 'bg-slate-800/90 font-bold text-white' : (task.summary ? 'bg-slate-800/40 font-semibold text-slate-100' : 'hover:bg-slate-800/30 text-slate-300');
+                const toggleBtn = task.summary ? '<button type="button" onclick="toggleNodeCollapse('' + escapeAttr(task.uid) + '')" class="w-4 h-4 inline-flex items-center justify-center rounded hover:bg-slate-700 text-blue-400 mr-1.5 transition"><i class="fa-solid ' + (isCollapsed ? 'fa-plus-square' : 'fa-minus-square') + ' text-[11px]"></i></button>' : '<span class="inline-block w-4 mr-1.5"></span>';
+                const pctColor = task.percentComplete === 100 ? 'text-emerald-400' : (task.percentComplete > 0 ? 'text-blue-400' : 'text-slate-500');
 
                 const tr = document.createElement('tr');
                 tr.className = rowBg + ' h-9 border-b border-slate-800/70 transition cursor-pointer';
                 tr.ondblclick = function (e) { showProjectTooltip(e, task); };
-
                 tr.innerHTML =
                     '<td class="px-2 text-center font-mono text-[11px] text-slate-400 border-r border-slate-800/70">' + escapeHtml(task.outlineNumber) + '</td>' +
                     '<td class="px-2.5 border-r border-slate-800/70 truncate max-w-[260px]" style="padding-left: ' + (indentPx + 8) + 'px">' + toggleBtn + '<span>' + escapeHtml(displayName) + '</span></td>' +
@@ -1156,32 +974,20 @@ html_code = '''<!DOCTYPE html>
                     '<td class="px-2 text-center text-[11px] font-bold ' + pctColor + '">' + task.percentComplete + '%</td>';
                 tbody.appendChild(tr);
 
-                let leftPx = 0;
-                let widthPx = dayWidthPx;
+                let leftPx = 0, widthPx = dayWidthPx;
                 if (task.startDate && task.finishDate) {
-                    const offsetDays = Math.max(0, (task.startDate - chartStart) / msPerDay);
-                    const durDays = Math.max(0.5, (task.finishDate - task.startDate) / msPerDay);
-                    leftPx = Math.round(offsetDays * dayWidthPx);
-                    widthPx = Math.max(10, Math.round(durDays * dayWidthPx));
+                    leftPx = Math.round(Math.max(0, (task.startDate - chartStart) / msPerDay) * dayWidthPx);
+                    widthPx = Math.max(10, Math.round(Math.max(0.5, (task.finishDate - task.startDate) / msPerDay) * dayWidthPx));
                 }
-
                 const barElementHTML = task.summary
                     ? '<div style="left: ' + leftPx + 'px; width: ' + widthPx + 'px" class="absolute top-3.5 ms-summary-bar cursor-pointer"></div>'
                     : '<div style="left: ' + leftPx + 'px; width: ' + widthPx + 'px" class="absolute top-2 h-4 bg-blue-600/80 border border-blue-400/60 rounded-sm overflow-hidden shadow cursor-pointer"><div style="width: ' + task.percentComplete + '%" class="h-full bg-emerald-400"></div></div>';
-
                 const resourceLabelHTML = task.resources
                     ? '<span style="left: ' + (leftPx + widthPx + 8) + 'px" class="absolute top-2 text-[11px] text-slate-300 whitespace-nowrap pointer-events-none">' + escapeHtml(task.resources) + '</span>'
                     : '';
 
-                ganttRowsHTML +=
-                    '<div style="width: ' + totalWidthPx + 'px" ' +
-                        'ondblclick="showProjectTooltipByIndex(event, ' + idx + ')" ' +
-                        'class="h-9 border-b border-slate-800/70 relative hover:bg-slate-800/30 transition cursor-pointer">' +
-                        barElementHTML +
-                        resourceLabelHTML +
-                    '</div>';
+                ganttRowsHTML += '<div style="width: ' + totalWidthPx + 'px" ondblclick="showProjectTooltipByIndex(event, ' + idx + ')" class="h-9 border-b border-slate-800/70 relative hover:bg-slate-800/30 transition cursor-pointer">' + barElementHTML + resourceLabelHTML + '</div>';
             });
-
             canvas.innerHTML = ganttRowsHTML;
         }
 
@@ -1189,19 +995,13 @@ html_code = '''<!DOCTYPE html>
             const toggleCheck = document.getElementById('tooltipToggleCheck');
             if (!toggleCheck || !toggleCheck.checked) hideProjectTooltip();
         }
-
         function showProjectTooltipByIndex(event, taskIndex) {
             const task = parsedTasks[taskIndex];
             if (task) showProjectTooltip(event, task);
         }
-
         function showProjectTooltip(event, task) {
             const toggleCheck = document.getElementById('tooltipToggleCheck');
-            if (!toggleCheck || !toggleCheck.checked) {
-                hideProjectTooltip();
-                return;
-            }
-
+            if (!toggleCheck || !toggleCheck.checked) { hideProjectTooltip(); return; }
             const tt = document.getElementById('projectTooltip');
             document.getElementById('ttMode').textContent = task.manual ? t('tt_mode_manual') : t('tt_mode_auto');
             document.getElementById('ttWbs').textContent = t('tt_wbs_prefix') + ' ' + task.outlineNumber;
@@ -1211,27 +1011,18 @@ html_code = '''<!DOCTYPE html>
             document.getElementById('ttDuration').textContent = task.durationFormatted;
             document.getElementById('ttPercent').textContent = task.percentComplete + '%';
             document.getElementById('ttResources').textContent = task.resources || t('tt_no_resources');
-
             tt.classList.remove('hidden');
-
             if (window.innerWidth < 640) {
-                tt.style.left = '50%';
-                tt.style.top = '50%';
-                tt.style.transform = 'translate(-50%, -50%)';
+                tt.style.left = '50%'; tt.style.top = '50%'; tt.style.transform = 'translate(-50%, -50%)';
             } else {
                 tt.style.transform = 'none';
-                let x = event.clientX + 16;
-                let y = event.clientY + 16;
+                let x = event.clientX + 16, y = event.clientY + 16;
                 if (x + 360 > window.innerWidth) x = event.clientX - 370;
                 if (y + 230 > window.innerHeight) y = event.clientY - 240;
-                tt.style.left = Math.max(10, x) + 'px';
-                tt.style.top = Math.max(10, y) + 'px';
+                tt.style.left = Math.max(10, x) + 'px'; tt.style.top = Math.max(10, y) + 'px';
             }
         }
-
-        function hideProjectTooltip() {
-            document.getElementById('projectTooltip').classList.add('hidden');
-        }
+        function hideProjectTooltip() { document.getElementById('projectTooltip').classList.add('hidden'); }
 
         function populateFeedbackTaskDropdown() {
             const select = document.getElementById('fbTaskRef');
@@ -1253,26 +1044,18 @@ html_code = '''<!DOCTYPE html>
             const type = document.getElementById('fbType').value;
             const priority = document.getElementById('fbPriority').value;
             const detail = document.getElementById('fbDetail').value;
-
             document.getElementById('feedbackEmptyMsg').classList.add('hidden');
             const isHigh = priority === 'Inmediata' || priority === 'Alta' || priority === 'Critical' || priority === 'High';
-            const badgeColor = isHigh
-                ? 'bg-amber-500/10 text-amber-400 border-amber-500/30'
-                : 'bg-blue-500/10 text-blue-400 border-blue-500/30';
-
+            const badgeColor = isHigh ? 'bg-amber-500/10 text-amber-400 border-amber-500/30' : 'bg-blue-500/10 text-blue-400 border-blue-500/30';
             const card =
                 '<div class="bg-slate-800/80 border-l-4 ' + (isHigh ? 'border-amber-500' : 'border-blue-500') + ' p-4 rounded-r-xl shadow">' +
                     '<div class="flex flex-wrap justify-between items-start gap-2 mb-1.5">' +
-                        '<div>' +
-                            '<span class="text-xs font-bold text-white">' + escapeHtml(user) + '</span>' +
-                            '<span class="text-[11px] text-blue-400 block">' + escapeHtml(taskRef) + '</span>' +
-                        '</div>' +
+                        '<div><span class="text-xs font-bold text-white">' + escapeHtml(user) + '</span><span class="text-[11px] text-blue-400 block">' + escapeHtml(taskRef) + '</span></div>' +
                         '<span class="' + badgeColor + ' border text-[10px] px-2 py-0.5 rounded font-semibold">' + escapeHtml(t('prio_prefix')) + ': ' + escapeHtml(priority) + '</span>' +
                     '</div>' +
                     '<p class="text-[11px] font-semibold text-slate-300 mb-1">' + escapeHtml(type) + '</p>' +
                     '<p class="text-xs text-slate-400">' + escapeHtml(detail) + '</p>' +
                 '</div>';
-
             const log = document.getElementById('feedbackLog');
             log.innerHTML = card + log.innerHTML;
             document.getElementById('feedbackForm').reset();
@@ -1282,32 +1065,16 @@ html_code = '''<!DOCTYPE html>
         function switchView(viewName) {
             ['dashboard', 'gantt', 'feedback'].forEach(v => {
                 document.getElementById('view-' + v).classList.add('hidden');
-                document.getElementById('nav-' + v).className =
-                    'text-slate-400 hover:text-white text-xs font-medium px-3.5 py-2 rounded-lg transition flex items-center space-x-1.5';
+                document.getElementById('nav-' + v).className = 'text-slate-400 hover:text-white text-xs font-medium px-3.5 py-2 rounded-lg transition flex items-center space-x-1.5';
             });
             document.getElementById('view-' + viewName).classList.remove('hidden');
-            document.getElementById('nav-' + viewName).className =
-                'bg-blue-600 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition flex items-center space-x-1.5';
+            document.getElementById('nav-' + viewName).className = 'bg-blue-600 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition flex items-center space-x-1.5';
         }
 
         function escapeHtml(str) {
-            return String(str || '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
+            return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
         }
-
-        function escapeAttr(str) {
-            return escapeHtml(str).replace(/'/g, '&#39;');
-        }
+        function escapeAttr(str) { return escapeHtml(str).replace(/'/g, '&#39;'); }
     </script>
 </body>
 </html>
-'''
-
-clean_html = html_code.strip()
-with open('index-v2.html', 'w', encoding='utf-8') as f:
-    f.write(clean_html)
-
-print('OK', clean_html.startswith('<!DOCTYPE html>'), clean_html.endswith('</html>'), len(clean_html.encode('utf-8')))
