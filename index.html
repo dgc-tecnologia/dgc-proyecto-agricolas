@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Codificación y escalado responsive para escritorio y tablet -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DGC Project Portal | Enterprise Project Management</title>
+
+    <!-- Dependencias externas: utilidades CSS (Tailwind) e iconografía (Font Awesome) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Tipografía base y paleta oscura corporativa */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #0F172A; color: #F8FAFC; }
+
+        /* Scrollbars discretas para tablas EDT y timeline horizontal */
+        .custom-scrollbar::-webkit-scrollbar { width: 8px; height: 8px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #1E293B; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #64748B; }
+
+        /* Barra de resumen tipo MS Project con remates inferiores en los extremos */
+        .ms-summary-bar {
+            position: relative;
+            height: 8px;
+            background-color: #CBD5E1;
+            border-top: 2px solid #F8FAFC;
+        }
+        .ms-summary-bar::before, .ms-summary-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-top: 7px solid #CBD5E1;
+        }
+        .ms-summary-bar::before { left: -4px; }
+        .ms-summary-bar::after { right: -4px; }
+
+        /* Tarjeta flotante de detalle (controlada por JS y por el check global) */
+        #projectTooltip {
+            pointer-events: none;
+            transition: opacity 0.12s ease-out;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.7), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-blue-600 selection:text-white relative">
+
+    <!-- =====================================================================
+         CAPA FLOTANTE: Tooltip de resumen por tarea/fase
+         Se muestra al pasar el cursor sobre filas EDT o barras del Gantt,
+         siempre que el checkbox #tooltipToggleCheck esté marcado.
+         ===================================================================== -->
+    <div id="projectTooltip" class="fixed z-50 hidden bg-slate-900/95 backdrop-blur-md border border-slate-600 rounded-lg p-3.5 text-xs text-slate-200 max-w-sm">
+        <div class="flex items-center justify-between border-b border-slate-700 pb-1.5 mb-2">
+            <span id="ttMode" class="text-[10px] font-semibold uppercase tracking-wider text-blue-400">Programada automáticamente</span>
+            <span id="ttWbs" class="text-[10px] font-mono bg-slate-800 px-1.5 py-0.5 rounded text-slate-300">EDT 1.1</span>
+        </div>
+        <p id="ttTitle" class="font-bold text-white text-sm mb-2 leading-snug">Nombre de la Tarea</p>
+        <div class="space-y-1 text-[11px]">
+            <div class="flex justify-between gap-4">
+                <span class="text-slate-400">Comienzo de tarea:</span>
+                <span id="ttStart" class="font-medium text-slate-200">--/--/----</span>
+            </div>
+            <div class="flex justify-between gap-4">
+                <span class="text-slate-400">Fin de tarea:</span>
+                <span id="ttFinish" class="font-medium text-slate-200">--/--/----</span>
+            </div>
+            <div class="flex justify-between gap-4">
+                <span class="text-slate-400">Duración:</span>
+                <span id="ttDuration" class="font-medium text-slate-200">0d</span>
+            </div>
+            <div class="flex justify-between gap-4">
+                <span class="text-slate-400">Avance completado:</span>
+                <span id="ttPercent" class="font-bold text-emerald-400">0%</span>
+            </div>
+            <div id="ttResourceRow" class="pt-1.5 mt-1.5 border-t border-slate-800 flex flex-col">
+                <span class="text-slate-400 text-[10px] uppercase">Recursos asignados:</span>
+                <span id="ttResources" class="font-medium text-amber-300 mt-0.5">Sin asignar</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         ENCABEZADO FIJO: Marca, estado de sincronización y carga manual XML
+         ===================================================================== -->
+    <header class="bg-slate-900/95 backdrop-blur border-b border-slate-800 sticky top-0 z-40">
+        <div class="max-w-[1600px] mx-auto px-4 sm:px-6">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-xl px-3 py-1.5 rounded-lg shadow-lg tracking-wider">
+                        DGC
+                    </div>
+                    <div>
+                        <span class="text-base sm:text-lg font-bold tracking-tight text-white block leading-none">DGC Tecnología Global, C.A.</span>
+                        <span class="text-[11px] text-slate-400 font-medium">DGC Project Portal | Gestión Ejecutiva & MS Project</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-3">
+                    <!-- Indicador del origen XML activo -->
+                    <div id="xmlStatusBadge" class="hidden sm:flex items-center bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-400">
+                        <i class="fa-solid fa-circle-dot text-slate-500 mr-2"></i>
+                        <span id="syncStatusText">Esperando archivo XML</span>
+                    </div>
+                    <!-- Botón principal: dispara el selector de archivos #xmlFileInput -->
+                    <button type="button" onclick="document.getElementById('xmlFileInput').click()" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold px-3.5 py-2 rounded-lg shadow transition flex items-center space-x-2">
+                        <i class="fa-solid fa-file-import"></i>
+                        <span>Cargar XML de Project</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         CUERPO PRINCIPAL
+         ===================================================================== -->
+    <main class="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-6">
+
+        <!-- Pantalla vacía: visible cuando no se encuentra XML en el directorio -->
+        <div id="emptyStateContainer" class="flex flex-col items-center justify-center min-h-[70vh] text-center px-4">
+            <div class="bg-slate-800/50 border border-slate-700/80 rounded-2xl p-8 sm:p-12 max-w-xl w-full shadow-2xl backdrop-blur">
+                <div class="w-16 h-16 bg-slate-800 border border-slate-700 rounded-2xl flex items-center justify-center mx-auto mb-5 text-blue-400 text-2xl shadow-inner">
+                    <i class="fa-solid fa-folder-open"></i>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-bold text-white mb-2">No se encontró el archivo XML en el directorio</h2>
+                <p id="emptyStateMessage" class="text-sm text-slate-400 mb-6 leading-relaxed">
+                    No se encontró <code class="text-blue-300 bg-slate-900 px-1.5 py-0.5 rounded">proyecto_dgc.xml</code> en la misma carpeta de este archivo HTML. Debe buscarlo y cargarlo manualmente usando el botón de carga.
+                </p>
+                <!-- Botón secundario de carga local -->
+                <button type="button" onclick="document.getElementById('xmlFileInput').click()" class="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-semibold text-sm px-6 py-3 rounded-xl shadow-lg transition inline-flex items-center space-x-2">
+                    <i class="fa-solid fa-upload"></i>
+                    <span>Buscar y cargar archivo XML de MS Project</span>
+                </button>
+                <p class="text-[11px] text-slate-500 mt-4">En Microsoft Project: Archivo &gt; Guardar como &gt; Formato XML (*.xml)</p>
+            </div>
+        </div>
+
+        <!-- Espacio de trabajo: se habilita tras parsear un XML válido -->
+        <div id="projectWorkspace" class="hidden space-y-6">
+
+            <!-- Cabecera del proyecto y selector de vistas -->
+            <div class="bg-slate-800/60 border border-slate-700/70 rounded-xl p-5 shadow-lg">
+                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                            <span class="bg-blue-500/10 text-blue-400 text-xs font-semibold px-2.5 py-0.5 rounded border border-blue-500/20">Cronograma Completo de Ingeniería ERP: Agrícola Bastián y Agrícola Pastoreña</span>
+                            <span id="projectDatesBadge" class="bg-slate-900 text-slate-300 text-xs font-medium px-2.5 py-0.5 rounded border border-slate-700">Inicio: -- | Fin: --</span>
+                        </div>
+                        <h1 id="projectMainTitle" class="text-xl sm:text-2xl font-bold text-white tracking-tight">Título del Proyecto</h1>
+                    </div>
+
+                    <!-- Pestañas de navegación entre Dashboard, Gantt y Bitácora -->
+                    <div class="flex flex-wrap gap-2 bg-slate-900/90 p-1.5 rounded-xl border border-slate-700/80">
+                        <button type="button" onclick="switchView('dashboard')" id="nav-dashboard" class="bg-blue-600 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition flex items-center space-x-1.5">
+                            <i class="fa-solid fa-chart-pie"></i>
+                            <span>Dashboard Gerencial</span>
+                        </button>
+                        <button type="button" onclick="switchView('gantt')" id="nav-gantt" class="text-slate-400 hover:text-white text-xs font-medium px-3.5 py-2 rounded-lg transition flex items-center space-x-1.5">
+                            <i class="fa-solid fa-chart-gantt"></i>
+                            <span>Gantt & Detalle MS Project</span>
+                        </button>
+                        <button type="button" onclick="switchView('feedback')" id="nav-feedback" class="text-slate-400 hover:text-white text-xs font-medium px-3.5 py-2 rounded-lg transition flex items-center space-x-1.5">
+                            <i class="fa-solid fa-comments"></i>
+                            <span>Observaciones y Solicitudes</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VISTA 1: Dashboard gerencial con drill-down hacia el Gantt -->
+            <section id="view-dashboard" class="space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- KPI Avance global -> abre Gantt sin filtro -->
+                    <div onclick="drillDownToGantt('all')" class="bg-slate-800/60 hover:bg-slate-800 border border-slate-700/80 rounded-xl p-5 cursor-pointer transition group">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-xs text-slate-400 font-medium uppercase">Avance Global Proyecto</p>
+                                <h3 id="kpiOverallPct" class="text-2xl sm:text-3xl font-bold text-emerald-400 mt-1">0%</h3>
+                            </div>
+                            <div class="p-2.5 bg-emerald-500/10 rounded-lg text-emerald-400 group-hover:scale-110 transition">
+                                <i class="fa-solid fa-chart-line"></i>
+                            </div>
+                        </div>
+                        <div class="w-full bg-slate-900 rounded-full h-1.5 mt-4 overflow-hidden">
+                            <div id="kpiOverallBar" class="bg-emerald-400 h-1.5 rounded-full" style="width: 0%"></div>
+                        </div>
+                        <p class="text-[11px] text-slate-400 mt-2 flex items-center justify-between">
+                            <span>Clic para ver cronograma</span>
+                            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </p>
+                    </div>
+
+                    <!-- KPI Estructura EDT -> abre Gantt completo -->
+                    <div onclick="drillDownToGantt('all')" class="bg-slate-800/60 hover:bg-slate-800 border border-slate-700/80 rounded-xl p-5 cursor-pointer transition group">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-xs text-slate-400 font-medium uppercase">Total Fases / Requerimientos</p>
+                                <h3 id="kpiStructureCount" class="text-2xl sm:text-3xl font-bold text-white mt-1">0 / 0</h3>
+                            </div>
+                            <div class="p-2.5 bg-blue-500/10 rounded-lg text-blue-400 group-hover:scale-110 transition">
+                                <i class="fa-solid fa-sitemap"></i>
+                            </div>
+                        </div>
+                        <p id="kpiTotalTasksSub" class="text-xs text-slate-400 mt-4">0 tareas operativas registradas</p>
+                    </div>
+
+                    <!-- KPI Completadas -> filtra Gantt en 100% -->
+                    <div onclick="drillDownToGantt('completed')" class="bg-slate-800/60 hover:bg-slate-800 border border-slate-700/80 rounded-xl p-5 cursor-pointer transition group">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-xs text-slate-400 font-medium uppercase">Tareas Completadas (100%)</p>
+                                <h3 id="kpiCompletedTasks" class="text-2xl sm:text-3xl font-bold text-blue-400 mt-1">0</h3>
+                            </div>
+                            <div class="p-2.5 bg-indigo-500/10 rounded-lg text-indigo-400 group-hover:scale-110 transition">
+                                <i class="fa-solid fa-check-double"></i>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-4">Clic para filtrar entregadas</p>
+                    </div>
+
+                    <!-- KPI En ejecución -> filtra Gantt en 1%-99% -->
+                    <div onclick="drillDownToGantt('inprogress')" class="bg-slate-800/60 hover:bg-slate-800 border border-slate-700/80 rounded-xl p-5 cursor-pointer transition group">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-xs text-slate-400 font-medium uppercase">En Ejecución / Pendientes</p>
+                                <h3 id="kpiPendingTasks" class="text-2xl sm:text-3xl font-bold text-amber-400 mt-1">0 / 0</h3>
+                            </div>
+                            <div class="p-2.5 bg-amber-500/10 rounded-lg text-amber-400 group-hover:scale-110 transition">
+                                <i class="fa-solid fa-clock-rotate-left"></i>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-4">Clic para inspeccionar activas</p>
+                    </div>
+                </div>
+
+                <!-- Tarjetas de fases macro generadas desde el XML -->
+                <div class="bg-slate-800/50 border border-slate-700/80 rounded-xl p-6 shadow-lg">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                        <div>
+                            <h2 class="text-lg font-bold text-white">Resumen Ejecutivo por Fases Macro</h2>
+                            <p class="text-xs text-slate-400">Haga clic sobre cualquier fase para profundizar directamente en sus requerimientos y tareas en el Diagrama de Gantt.</p>
+                        </div>
+                    </div>
+                    <div id="executivePhasesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                </div>
+            </section>
+
+            <!-- VISTA 2: Cronograma EDT + Gantt sincronizado -->
+            <section id="view-gantt" class="hidden space-y-4">
+                <div class="bg-slate-800/70 border border-slate-700 rounded-xl p-3 flex flex-wrap items-center justify-between gap-3">
+                    <!-- Controles de expansión/contracción jerárquica -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="expandAllNodes()" class="bg-slate-900 hover:bg-slate-700 text-slate-200 text-xs px-3 py-1.5 rounded-lg border border-slate-700 transition flex items-center space-x-1.5">
+                            <i class="fa-solid fa-angles-down text-blue-400"></i>
+                            <span>Expandir Todo</span>
+                        </button>
+                        <button type="button" onclick="collapseToPhases()" class="bg-slate-900 hover:bg-slate-700 text-slate-200 text-xs px-3 py-1.5 rounded-lg border border-slate-700 transition flex items-center space-x-1.5">
+                            <i class="fa-solid fa-angles-up text-indigo-400"></i>
+                            <span>Solo Fases</span>
+                        </button>
+                        <button type="button" onclick="collapseToRequirements()" class="bg-slate-900 hover:bg-slate-700 text-slate-200 text-xs px-3 py-1.5 rounded-lg border border-slate-700 transition flex items-center space-x-1.5">
+                            <i class="fa-solid fa-list-tree text-emerald-400"></i>
+                            <span>Fases y Requerimientos</span>
+                        </button>
+                    </div>
+
+                    <!-- Check único para habilitar/deshabilitar el tooltip de resumen -->
+                    <div class="flex items-center space-x-2 bg-slate-900 border border-slate-700 px-3 py-1.5 rounded-lg">
+                        <input type="checkbox" id="tooltipToggleCheck" checked onchange="onTooltipToggleChange()" class="w-4 h-4 text-blue-600 bg-slate-800 border-slate-600 rounded focus:ring-blue-500 cursor-pointer">
+                        <label for="tooltipToggleCheck" class="text-xs font-medium text-slate-300 cursor-pointer select-none">Mostrar Tooltip Resumen</label>
+                    </div>
+
+                    <!-- Filtros de estado y texto -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select id="statusFilterSelect" onchange="renderGanttWorkspace()" class="bg-slate-900 border border-slate-700 text-xs text-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none">
+                            <option value="all">Todas las tareas</option>
+                            <option value="completed">Completadas (100%)</option>
+                            <option value="inprogress">En ejecución (1% - 99%)</option>
+                            <option value="pending">Pendientes (0%)</option>
+                        </select>
+                        <input type="text" id="ganttSearchInput" onkeyup="renderGanttWorkspace()" placeholder="Filtrar por nombre o recurso..." class="bg-slate-900 border border-slate-700 text-xs text-white px-3 py-1.5 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none w-48 sm:w-60">
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 border border-slate-700/90 rounded-xl shadow-2xl overflow-hidden flex flex-col lg:flex-row">
+                    <!-- Tabla EDT izquierda -->
+                    <div class="w-full lg:w-[48%] border-b lg:border-b-0 lg:border-r border-slate-700 overflow-x-auto custom-scrollbar">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead>
+                                <tr class="bg-slate-800 text-slate-300 border-b border-slate-700 h-12 select-none">
+                                    <th class="py-2 px-2.5 w-12 text-center border-r border-slate-700/70">EDT</th>
+                                    <th class="py-2 px-3 min-w-[240px] border-r border-slate-700/70">Nombre de Tarea</th>
+                                    <th class="py-2 px-2 w-16 text-right border-r border-slate-700/70">Dur.</th>
+                                    <th class="py-2 px-2 w-24 border-r border-slate-700/70">Comienzo</th>
+                                    <th class="py-2 px-2 w-24 border-r border-slate-700/70">Fin</th>
+                                    <th class="py-2 px-2 w-14 text-center">%</th>
+                                </tr>
+                            </thead>
+                            <tbody id="msProjectTableBody" class="divide-y divide-slate-800/80"></tbody>
+                        </table>
+                    </div>
+
+                    <!-- Escala temporal y barras derecha -->
+                    <div class="w-full lg:w-[52%] overflow-x-auto custom-scrollbar bg-slate-950/60 relative" id="ganttTimelineScroll">
+                        <div id="ganttTimelineCanvas" class="min-w-[800px]"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VISTA 3: Bitácora de observaciones y solicitudes (en memoria de sesión) -->
+            <section id="view-feedback" class="hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-1 bg-slate-800/60 border border-slate-700/80 rounded-xl p-6 shadow-lg">
+                        <h2 class="text-lg font-bold text-white mb-1">Nueva Observación o Solicitud</h2>
+                        <p class="text-xs text-slate-400 mb-5">Registre observaciones por tarea, sugerencias o nuevos requerimientos.</p>
+
+                        <form id="feedbackForm" onsubmit="submitFeedback(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-1">Proyecto Activo</label>
+                                <input type="text" id="fbProjectName" readonly class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-400 cursor-not-allowed">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-1">Persona Autorizada</label>
+                                <input type="text" id="fbUser" required placeholder="Nombre y cargo de quien reporta" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-1">Tarea / Requerimiento Asociado</label>
+                                <select id="fbTaskRef" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                                    <option value="General">Observación General del Proyecto</option>
+                                </select>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-300 mb-1">Tipo</label>
+                                    <select id="fbType" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                                        <option value="Observación de Tarea">Observación de Tarea</option>
+                                        <option value="Sugerencia">Sugerencia</option>
+                                        <option value="Nuevo Requerimiento">Nuevo Requerimiento</option>
+                                        <option value="Observación General">Observación General</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-300 mb-1">Importancia</label>
+                                    <select id="fbPriority" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                                        <option value="Baja">Baja</option>
+                                        <option value="Media" selected>Media</option>
+                                        <option value="Alta">Alta</option>
+                                        <option value="Inmediata">Inmediata</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-1">Detalle</label>
+                                <textarea id="fbDetail" rows="4" required placeholder="Describa su observación o solicitud..." class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:ring-2 focus:ring-blue-500 focus:outline-none"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold py-2.5 px-4 rounded-lg shadow transition">
+                                Registrar en Bitácora
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="lg:col-span-2 bg-slate-800/40 border border-slate-700/80 rounded-xl p-6">
+                        <h2 class="text-lg font-bold text-white mb-1">Bitácora de Observaciones y Solicitudes</h2>
+                        <p class="text-xs text-slate-400 mb-5">Registro cronológico de observaciones ingresadas para este proyecto.</p>
+                        <div id="feedbackEmptyMsg" class="text-center py-12 border border-dashed border-slate-700 rounded-xl text-xs text-slate-500">
+                            No hay observaciones registradas aún para este proyecto.
+                        </div>
+                        <div id="feedbackLog" class="space-y-3 max-h-[500px] overflow-y-auto custom-scrollbar pr-1"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- Selector oculto para cargar archivos XML desde disco -->
+    <input type="file" id="xmlFileInput" accept=".xml" class="hidden" onchange="handleXMLUpload(event)">
+
+    <script>
+        // Estado en memoria del portal (sin datos de ejemplo hardcodeados)
+        const LOCAL_XML_FILENAME = 'proyecto_dgc.xml';
+        let parsedTasks = [];
+        let resourceMap = {};
+        let assignmentMap = {};
+        let projectMeta = { title: '', startDate: null, endDate: null };
+        let collapsedState = {};
+
+        /**
+         * Arranque del visor: busca el XML en el mismo directorio donde reside el HTML.
+         * Si no existe o no puede leerse (por ejemplo en file://), activa el estado vacío
+         * indicando que debe buscarse y cargarse manualmente con el botón.
+         */
+        window.onload = function () {
+            loadLocalDirectoryXML(LOCAL_XML_FILENAME);
+        };
+
+
+function loadLocalDirectoryXML(fileName) {
+            const sameDirUrl = new URL(fileName, window.location.href).href;
+
+            const tryXhrFallback = function () {
+                try {
+                    const xhr = new XMLHttpRequest();
+                    xhr.open('GET', sameDirUrl, true);
+                    xhr.overrideMimeType('text/xml');
+                    xhr.onload = function () {
+                        if ((xhr.status === 200 || xhr.status === 0) && xhr.responseText) {
+                            processMSProjectXML(xhr.responseText, fileName + ' (directorio local)');
+                        } else {
+                            showMissingXMLState(
+                                'No se pudo leer "' + fileName + '" automáticamente desde el navegador (restricción de seguridad en rutas locales file://). ' +
+                                'Use el botón "Buscar y cargar archivo XML de MS Project" o abra el portal mediante un servidor local.'
+                            );
+                        }
+                    };
+                    xhr.onerror = function () {
+                        showMissingXMLState(
+                            'No se encontró o el navegador bloqueó "' + fileName + '" en el directorio local. ' +
+                            'Búsquelo y cárguelo manualmente con el botón "Buscar y cargar archivo XML de MS Project".'
+                        );
+                    };
+                    xhr.send();
+                } catch (e) {
+                    showMissingXMLState(
+                        'No se encontró "' + fileName + '" en el mismo directorio que este archivo HTML. ' +
+                        'Búsquelo y cárguelo manualmente usando el botón "Buscar y cargar archivo XML de MS Project".'
+                    );
+                }
+            };
+
+            if (window.location.protocol === 'file:') {
+                tryXhrFallback();
+                return;
+            }
+
+            fetch(sameDirUrl, { cache: 'no-store' })
+                .then(function (response) {
+                    if (!response.ok) throw new Error('HTTP ' + response.status);
+                    return response.text();
+                })
+                .then(function (xmlText) {
+                    processMSProjectXML(xmlText, fileName + ' (directorio local)');
+                })
+                .catch(tryXhrFallback);
+        }
+
+
+        function showMissingXMLState(messageText) {
+            const msgEl = document.getElementById('emptyStateMessage');
+            if (msgEl && messageText) {
+                msgEl.textContent = messageText;
+            }
+            document.getElementById('emptyStateContainer').classList.remove('hidden');
+            document.getElementById('projectWorkspace').classList.add('hidden');
+        }
+
+        /**
+         * Manejador del input file: lee el XML seleccionado por el usuario.
+         */
+        function handleXMLUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                processMSProjectXML(e.target.result, file.name);
+            };
+            reader.readAsText(file);
+        }
+
+        /**
+         * Parsea un XML exportado desde Microsoft Project (recursos, asignaciones y tareas EDT).
+         */
+        function processMSProjectXML(xmlText, sourceLabel) {
+            const parser = new DOMParser();
+            const xmlDoc = parser.parseFromString(xmlText, 'text/xml');
+
+            if (xmlDoc.getElementsByTagName('parsererror').length > 0) {
+                alert('El archivo seleccionado no es un XML válido de Microsoft Project.');
+                return;
+            }
+
+            const titleNode = xmlDoc.querySelector('Project > Title') || xmlDoc.querySelector('Project > Name');
+            projectMeta.title = titleNode && titleNode.textContent.trim() !== ''
+                ? titleNode.textContent.trim()
+                : sourceLabel.replace(/\.xml.*$/i, '');
+
+            // Diccionario UID -> Nombre de recurso
+            resourceMap = {};
+            const resNodes = xmlDoc.getElementsByTagName('Resource');
+            for (let i = 0; i < resNodes.length; i++) {
+                const uid = getTagVal(resNodes[i], 'UID');
+                const name = getTagVal(resNodes[i], 'Name');
+                if (uid && name) resourceMap[uid] = name;
+            }
+
+            // Diccionario TaskUID -> lista de recursos con % de asignación si difiere de 100%
+            assignmentMap = {};
+            const assignNodes = xmlDoc.getElementsByTagName('Assignment');
+            for (let i = 0; i < assignNodes.length; i++) {
+                const taskUid = getTagVal(assignNodes[i], 'TaskUID');
+                const resUid = getTagVal(assignNodes[i], 'ResourceUID');
+                const units = parseFloat(getTagVal(assignNodes[i], 'Units') || '1');
+                if (taskUid && resUid && resourceMap[resUid]) {
+                    if (!assignmentMap[taskUid]) assignmentMap[taskUid] = [];
+                    const pctLabel = units !== 1 ? '[' + Math.round(units * 100) + '%]' : '';
+                    assignmentMap[taskUid].push(resourceMap[resUid] + pctLabel);
+                }
+            }
+
+            // Extracción de tareas y cálculo de rango global de fechas
+            const taskNodes = xmlDoc.getElementsByTagName('Task');
+            parsedTasks = [];
+            collapsedState = {};
+
+            let minDate = null;
+            let maxDate = null;
+
+            for (let i = 0; i < taskNodes.length; i++) {
+                const t = taskNodes[i];
+                const uid = getTagVal(t, 'UID');
+                const id = getTagVal(t, 'ID');
+                const name = getTagVal(t, 'Name');
+                const outlineLevel = parseInt(getTagVal(t, 'OutlineLevel') || '0', 10);
+                const outlineNumber = getTagVal(t, 'OutlineNumber') || id;
+                const summary = getTagVal(t, 'Summary') === '1';
+                const manual = getTagVal(t, 'Manual') === '1';
+                const startStr = getTagVal(t, 'Start');
+                const finishStr = getTagVal(t, 'Finish');
+                const durationStr = getTagVal(t, 'Duration');
+                const percentComplete = parseInt(getTagVal(t, 'PercentComplete') || '0', 10);
+
+                if (outlineLevel === 0) {
+                    if (name) projectMeta.title = name;
+                    continue;
+                }
+                if (!name) continue;
+
+                const startDate = startStr ? new Date(startStr) : null;
+                const finishDate = finishStr ? new Date(finishStr) : null;
+
+                if (startDate && !isNaN(startDate) && (!minDate || startDate < minDate)) minDate = startDate;
+                if (finishDate && !isNaN(finishDate) && (!maxDate || finishDate > maxDate)) maxDate = finishDate;
+
+                const resourcesStr = assignmentMap[uid] ? assignmentMap[uid].join(';') : '';
+
+                parsedTasks.push({
+                    uid: uid,
+                    id: id,
+                    name: name,
+                    outlineLevel: outlineLevel,
+                    outlineNumber: outlineNumber,
+                    summary: summary,
+                    manual: manual,
+                    startDate: startDate,
+                    finishDate: finishDate,
+                    durationFormatted: formatISODuration(durationStr),
+                    percentComplete: percentComplete,
+                    resources: resourcesStr
+                });
+
+                collapsedState[uid] = false;
+            }
+
+            if (parsedTasks.length === 0) {
+                showMissingXMLState('El archivo XML no contiene tareas válidas para mostrar.');
+                return;
+            }
+
+            projectMeta.startDate = minDate;
+            projectMeta.endDate = maxDate;
+
+            document.getElementById('emptyStateContainer').classList.add('hidden');
+            document.getElementById('projectWorkspace').classList.remove('hidden');
+
+            const statusBadge = document.getElementById('xmlStatusBadge');
+            statusBadge.className = 'hidden sm:flex items-center bg-emerald-500/10 border border-emerald-500/30 rounded-lg px-3 py-1.5 text-xs text-emerald-400';
+            document.getElementById('syncStatusText').textContent = 'Activo: ' + sourceLabel;
+
+            document.getElementById('projectMainTitle').textContent = projectMeta.title;
+            document.getElementById('fbProjectName').value = projectMeta.title;
+            document.getElementById('projectDatesBadge').textContent =
+                'Inicio: ' + formatDateShort(minDate) + ' | Fin: ' + formatDateShort(maxDate);
+
+            populateFeedbackTaskDropdown();
+            buildExecutiveDashboard();
+            renderGanttWorkspace();
+        }
+
+        // Helpers de lectura y formateo
+        function getTagVal(parent, tagName) {
+            const el = parent.getElementsByTagName(tagName)[0];
+            return el ? el.textContent.trim() : '';
+        }
+
+        function formatISODuration(iso) {
+            if (!iso) return '0d';
+            const match = iso.match(/PT(\d+)H(\d+)M/);
+            if (match) {
+                const hours = parseInt(match[1], 10) + parseInt(match[2], 10) / 60;
+                return +(hours / 8).toFixed(2) + 'd';
+            }
+            return iso;
+        }
+
+        function formatDateShort(dateObj) {
+            if (!dateObj || isNaN(dateObj)) return '--/--/--';
+            const d = String(dateObj.getDate()).padStart(2, '0');
+            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const y = String(dateObj.getFullYear()).slice(-2);
+            return d + '/' + m + '/' + y;
+        }
+
+        function formatDateFull(dateObj) {
+            if (!dateObj || isNaN(dateObj)) return '--/--/----';
+            const days = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+            return days[dateObj.getDay()] + ' ' + formatDateShort(dateObj);
+        }
+
+        /**
+         * Calcula KPIs ejecutivos y dibuja las tarjetas de fases macro.
+         */
+        function buildExecutiveDashboard() {
+            const phases = parsedTasks.filter(function (t) { return t.outlineLevel === 1; });
+            const reqs = parsedTasks.filter(function (t) { return t.outlineLevel === 2; });
+            const leafTasks = parsedTasks.filter(function (t) { return !t.summary; });
+
+            const completedCount = leafTasks.filter(function (t) { return t.percentComplete === 100; }).length;
+            const inProgressCount = leafTasks.filter(function (t) { return t.percentComplete > 0 && t.percentComplete < 100; }).length;
+            const pendingCount = leafTasks.filter(function (t) { return t.percentComplete === 0; }).length;
+
+            let overallPct = 0;
+            if (phases.length > 0) {
+                overallPct = Math.round(phases.reduce(function (acc, p) { return acc + p.percentComplete; }, 0) / phases.length);
+            } else if (leafTasks.length > 0) {
+                overallPct = Math.round(leafTasks.reduce(function (acc, t) { return acc + t.percentComplete; }, 0) / leafTasks.length);
+            }
+
+            document.getElementById('kpiOverallPct').textContent = overallPct + '%';
+            document.getElementById('kpiOverallBar').style.width = overallPct + '%';
+            document.getElementById('kpiStructureCount').textContent = phases.length + ' Fases / ' + reqs.length + ' Reqs';
+            document.getElementById('kpiTotalTasksSub').textContent = leafTasks.length + ' tareas ejecutables en total';
+            document.getElementById('kpiCompletedTasks').textContent = String(completedCount);
+            document.getElementById('kpiPendingTasks').textContent = inProgressCount + ' / ' + pendingCount;
+
+            const grid = document.getElementById('executivePhasesGrid');
+            grid.innerHTML = '';
+
+            phases.forEach(function (phase) {
+                const subReqs = parsedTasks.filter(function (t) {
+                    return t.outlineLevel === 2 && t.outlineNumber.indexOf(phase.outlineNumber + '.') === 0;
+                });
+
+                const pctClass = phase.percentComplete === 100 ? 'text-emerald-400' : 'text-blue-400';
+                grid.innerHTML +=
+                    '<div onclick="drillDownToPhase(\'' + escapeAttr(phase.uid) + '\')" class="bg-slate-900/90 hover:bg-slate-800 border border-slate-700 hover:border-blue-500/60 rounded-xl p-4 cursor-pointer transition flex flex-col justify-between">' +
+                        '<div>' +
+                            '<div class="flex items-center justify-between gap-2 mb-2">' +
+                                '<span class="bg-blue-600/20 text-blue-400 border border-blue-500/30 text-[11px] font-bold px-2 py-0.5 rounded">EDT ' + escapeHtml(phase.outlineNumber) + '</span>' +
+                                '<span class="text-xs font-bold ' + pctClass + '">' + phase.percentComplete + '%</span>' +
+                            '</div>' +
+                            '<h3 class="text-sm font-bold text-white line-clamp-2 mb-2">' + escapeHtml(phase.name) + '</h3>' +
+                        '</div>' +
+                        '<div class="mt-3 pt-3 border-t border-slate-800">' +
+                            '<div class="w-full bg-slate-800 rounded-full h-1.5 mb-2 overflow-hidden">' +
+                                '<div class="bg-gradient-to-r from-blue-500 to-emerald-400 h-1.5 rounded-full" style="width: ' + phase.percentComplete + '%"></div>' +
+                            '</div>' +
+                            '<div class="flex justify-between text-[11px] text-slate-400">' +
+                                '<span>' + subReqs.length + ' Requerimientos</span>' +
+                                '<span>' + formatDateShort(phase.startDate) + ' - ' + formatDateShort(phase.finishDate) + '</span>' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>';
+            });
+        }
+
+        // Navegación desde Dashboard hacia Gantt
+        function drillDownToGantt(filterType) {
+            document.getElementById('statusFilterSelect').value = filterType;
+            switchView('gantt');
+            renderGanttWorkspace();
+        }
+
+        function drillDownToPhase(phaseUid) {
+            switchView('gantt');
+            parsedTasks.forEach(function (t) {
+                if (t.outlineLevel === 1) collapsedState[t.uid] = (t.uid !== phaseUid);
+            });
+            renderGanttWorkspace();
+        }
+
+        // Control jerárquico de expansión/contracción
+        function isTaskVisible(task) {
+            const parts = task.outlineNumber.split('.');
+            if (parts.length > 1) {
+                for (let len = 1; len < parts.length; len++) {
+                    const ancestorOutline = parts.slice(0, len).join('.');
+                    const ancestor = parsedTasks.find(function (t) { return t.outlineNumber === ancestorOutline; });
+                    if (ancestor && collapsedState[ancestor.uid]) return false;
+                }
+            }
+            return true;
+        }
+
+        function toggleNodeCollapse(uid) {
+            collapsedState[uid] = !collapsedState[uid];
+            renderGanttWorkspace();
+        }
+
+        function expandAllNodes() {
+            Object.keys(collapsedState).forEach(function (k) { collapsedState[k] = false; });
+            renderGanttWorkspace();
+        }
+
+        function collapseToPhases() {
+            parsedTasks.forEach(function (t) {
+                if (t.outlineLevel >= 1 && t.summary) collapsedState[t.uid] = true;
+            });
+            renderGanttWorkspace();
+        }
+
+        function collapseToRequirements() {
+            parsedTasks.forEach(function (t) {
+                if (t.outlineLevel === 1) collapsedState[t.uid] = false;
+                if (t.outlineLevel >= 2 && t.summary) collapsedState[t.uid] = true;
+            });
+            renderGanttWorkspace();
+        }
+
+        /**
+         * Dibuja en paralelo la tabla EDT izquierda y el timeline Gantt derecho.
+         */
+        function renderGanttWorkspace() {
+            const tbody = document.getElementById('msProjectTableBody');
+            const canvas = document.getElementById('ganttTimelineCanvas');
+            const searchQuery = document.getElementById('ganttSearchInput').value.toLowerCase();
+            const statusFilter = document.getElementById('statusFilterSelect').value;
+
+            tbody.innerHTML = '';
+            if (!projectMeta.startDate || !projectMeta.endDate) return;
+
+            const msPerDay = 1000 * 60 * 60 * 24;
+            const chartStart = new Date(projectMeta.startDate.getTime() - 2 * msPerDay);
+            const chartEnd = new Date(projectMeta.endDate.getTime() + 5 * msPerDay);
+            const totalDays = Math.max(14, Math.ceil((chartEnd - chartStart) / msPerDay));
+            const dayWidthPx = 28;
+            const totalWidthPx = totalDays * dayWidthPx;
+
+            const dayLetters = ['D', 'L', 'M', 'X', 'J', 'V', 'S'];
+            let weekHeadersHTML = '';
+            let dayHeadersHTML = '';
+
+            for (let d = 0; d < totalDays; d++) {
+                const curr = new Date(chartStart.getTime() + d * msPerDay);
+                const dayOfWeek = curr.getDay();
+                const isWeekend = (dayOfWeek === 0 || dayOfWeek === 6);
+
+                if (d % 7 === 0) {
+                    const weekLabel = curr.toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: '2-digit' });
+                    weekHeadersHTML += '<div style="width: ' + (dayWidthPx * 7) + 'px" class="shrink-0 border-r border-slate-700 px-2 py-0.5 text-[10px] font-semibold text-slate-300 truncate">' + escapeHtml(weekLabel) + '</div>';
+                }
+
+                const weekendClass = isWeekend ? 'bg-slate-900/90 text-slate-500' : 'text-slate-400';
+                dayHeadersHTML += '<div style="width: ' + dayWidthPx + 'px" class="shrink-0 text-center text-[10px] border-r border-slate-800/80 py-0.5 ' + weekendClass + '">' + dayLetters[dayOfWeek] + '</div>';
+            }
+
+            let ganttRowsHTML =
+                '<div style="width: ' + totalWidthPx + 'px" class="sticky top-0 z-20 bg-slate-800 border-b border-slate-700 h-12 flex flex-col justify-between select-none">' +
+                    '<div class="flex border-b border-slate-700/70 h-6 items-center">' + weekHeadersHTML + '</div>' +
+                    '<div class="flex h-6 items-center">' + dayHeadersHTML + '</div>' +
+                '</div>';
+
+            parsedTasks.forEach(function (task, idx) {
+                if (!searchQuery && statusFilter === 'all') {
+                    if (!isTaskVisible(task)) return;
+                } else {
+                    const matchesText =
+                        task.name.toLowerCase().indexOf(searchQuery) !== -1 ||
+                        task.resources.toLowerCase().indexOf(searchQuery) !== -1 ||
+                        task.outlineNumber.indexOf(searchQuery) !== -1;
+                    if (!matchesText) return;
+                    if (statusFilter === 'completed' && task.percentComplete !== 100) return;
+                    if (statusFilter === 'inprogress' && (task.percentComplete === 0 || task.percentComplete === 100)) return;
+                    if (statusFilter === 'pending' && task.percentComplete !== 0) return;
+                }
+
+                const indentPx = (task.outlineLevel - 1) * 14;
+                const isCollapsed = collapsedState[task.uid];
+                const rowBg = task.outlineLevel === 1
+                    ? 'bg-slate-800/90 font-bold text-white'
+                    : (task.summary ? 'bg-slate-800/40 font-semibold text-slate-100' : 'hover:bg-slate-800/30 text-slate-300');
+
+                const toggleBtn = task.summary
+                    ? '<button type="button" onclick="toggleNodeCollapse(\'' + escapeAttr(task.uid) + '\')" class="w-4 h-4 inline-flex items-center justify-center rounded hover:bg-slate-700 text-blue-400 mr-1.5 transition"><i class="fa-solid ' + (isCollapsed ? 'fa-plus-square' : 'fa-minus-square') + ' text-[11px]"></i></button>'
+                    : '<span class="inline-block w-4 mr-1.5"></span>';
+
+                const pctColor = task.percentComplete === 100
+                    ? 'text-emerald-400'
+                    : (task.percentComplete > 0 ? 'text-blue-400' : 'text-slate-500');
+
+                const tr = document.createElement('tr');
+                tr.className = rowBg + ' h-9 border-b border-slate-800/70 transition';
+                tr.onmouseenter = function (e) { showProjectTooltip(e, task); };
+                tr.onmousemove = function (e) { moveProjectTooltip(e); };
+                tr.onmouseleave = hideProjectTooltip;
+
+                tr.innerHTML =
+                    '<td class="px-2 text-center font-mono text-[11px] text-slate-400 border-r border-slate-800/70">' + escapeHtml(task.outlineNumber) + '</td>' +
+                    '<td class="px-2.5 border-r border-slate-800/70 truncate max-w-[260px]" style="padding-left: ' + (indentPx + 8) + 'px">' + toggleBtn + '<span>' + escapeHtml(task.name) + '</span></td>' +
+                    '<td class="px-2 text-right text-[11px] text-slate-400 border-r border-slate-800/70">' + escapeHtml(task.durationFormatted) + '</td>' +
+                    '<td class="px-2 text-[11px] text-slate-400 border-r border-slate-800/70">' + formatDateShort(task.startDate) + '</td>' +
+                    '<td class="px-2 text-[11px] text-slate-400 border-r border-slate-800/70">' + formatDateShort(task.finishDate) + '</td>' +
+                    '<td class="px-2 text-center text-[11px] font-bold ' + pctColor + '">' + task.percentComplete + '%</td>';
+                tbody.appendChild(tr);
+
+                let leftPx = 0;
+                let widthPx = dayWidthPx;
+                if (task.startDate && task.finishDate) {
+                    const offsetDays = Math.max(0, (task.startDate - chartStart) / msPerDay);
+                    const durDays = Math.max(0.5, (task.finishDate - task.startDate) / msPerDay);
+                    leftPx = Math.round(offsetDays * dayWidthPx);
+                    widthPx = Math.max(10, Math.round(durDays * dayWidthPx));
+                }
+
+                const barElementHTML = task.summary
+                    ? '<div style="left: ' + leftPx + 'px; width: ' + widthPx + 'px" class="absolute top-3.5 ms-summary-bar cursor-pointer"></div>'
+                    : '<div style="left: ' + leftPx + 'px; width: ' + widthPx + 'px" class="absolute top-2 h-4 bg-blue-600/80 border border-blue-400/60 rounded-sm overflow-hidden shadow cursor-pointer"><div style="width: ' + task.percentComplete + '%" class="h-full bg-emerald-400"></div></div>';
+
+                const resourceLabelHTML = task.resources
+                    ? '<span style="left: ' + (leftPx + widthPx + 8) + 'px" class="absolute top-2 text-[11px] text-slate-300 whitespace-nowrap pointer-events-none">' + escapeHtml(task.resources) + '</span>'
+                    : '';
+
+                ganttRowsHTML +=
+                    '<div style="width: ' + totalWidthPx + 'px" ' +
+                        'onmouseenter="showProjectTooltipByIndex(event, ' + idx + ')" ' +
+                        'onmousemove="moveProjectTooltip(event)" ' +
+                        'onmouseleave="hideProjectTooltip()" ' +
+                        'class="h-9 border-b border-slate-800/70 relative hover:bg-slate-800/30 transition">' +
+                        barElementHTML +
+                        resourceLabelHTML +
+                    '</div>';
+            });
+
+            canvas.innerHTML = ganttRowsHTML;
+        }
+
+        // Tooltip controlado por el check único #tooltipToggleCheck
+        function onTooltipToggleChange() {
+            const toggleCheck = document.getElementById('tooltipToggleCheck');
+            if (!toggleCheck || !toggleCheck.checked) {
+                hideProjectTooltip();
+            }
+        }
+
+        function showProjectTooltipByIndex(event, taskIndex) {
+            const task = parsedTasks[taskIndex];
+            if (task) showProjectTooltip(event, task);
+        }
+
+        function showProjectTooltip(event, task) {
+            const toggleCheck = document.getElementById('tooltipToggleCheck');
+            if (toggleCheck && !toggleCheck.checked) {
+                hideProjectTooltip();
+                return;
+            }
+
+            const tt = document.getElementById('projectTooltip');
+            document.getElementById('ttMode').textContent = task.manual ? 'Resumen manual / Tarea manual' : 'Programada automáticamente';
+            document.getElementById('ttWbs').textContent = 'EDT ' + task.outlineNumber;
+            document.getElementById('ttTitle').textContent = task.name;
+            document.getElementById('ttStart').textContent = formatDateFull(task.startDate ? new Date(task.startDate) : null);
+            document.getElementById('ttFinish').textContent = formatDateFull(task.finishDate ? new Date(task.finishDate) : null);
+            document.getElementById('ttDuration').textContent = task.durationFormatted;
+            document.getElementById('ttPercent').textContent = task.percentComplete + '%';
+            document.getElementById('ttResources').textContent = task.resources || 'Sin recursos asignados';
+
+            tt.classList.remove('hidden');
+            moveProjectTooltip(event);
+        }
+
+        function moveProjectTooltip(event) {
+            const toggleCheck = document.getElementById('tooltipToggleCheck');
+            if (toggleCheck && !toggleCheck.checked) return;
+
+            const tt = document.getElementById('projectTooltip');
+            let x = event.clientX + 16;
+            let y = event.clientY + 16;
+            if (x + 340 > window.innerWidth) x = event.clientX - 350;
+            if (y + 210 > window.innerHeight) y = event.clientY - 220;
+            tt.style.left = Math.max(10, x) + 'px';
+            tt.style.top = Math.max(10, y) + 'px';
+        }
+
+        function hideProjectTooltip() {
+            document.getElementById('projectTooltip').classList.add('hidden');
+        }
+
+        // Bitácora de observaciones
+        function populateFeedbackTaskDropdown() {
+            const select = document.getElementById('fbTaskRef');
+            select.innerHTML = '<option value="General">Observación General del Proyecto</option>';
+            parsedTasks.forEach(function (t) {
+                const opt = document.createElement('option');
+                opt.value = '[EDT ' + t.outlineNumber + '] ' + t.name;
+                opt.textContent = '[' + t.outlineNumber + '] ' + t.name.substring(0, 65);
+                select.appendChild(opt);
+            });
+        }
+
+        function submitFeedback(e) {
+            e.preventDefault();
+            const user = document.getElementById('fbUser').value;
+            const taskRef = document.getElementById('fbTaskRef').value;
+            const type = document.getElementById('fbType').value;
+            const priority = document.getElementById('fbPriority').value;
+            const detail = document.getElementById('fbDetail').value;
+
+            document.getElementById('feedbackEmptyMsg').classList.add('hidden');
+            const isHigh = priority === 'Inmediata' || priority === 'Alta';
+            const badgeColor = isHigh
+                ? 'bg-amber-500/10 text-amber-400 border-amber-500/30'
+                : 'bg-blue-500/10 text-blue-400 border-blue-500/30';
+
+            const card =
+                '<div class="bg-slate-800/80 border-l-4 ' + (isHigh ? 'border-amber-500' : 'border-blue-500') + ' p-4 rounded-r-xl shadow">' +
+                    '<div class="flex flex-wrap justify-between items-start gap-2 mb-1.5">' +
+                        '<div>' +
+                            '<span class="text-xs font-bold text-white">' + escapeHtml(user) + '</span>' +
+                            '<span class="text-[11px] text-blue-400 block">' + escapeHtml(taskRef) + '</span>' +
+                        '</div>' +
+                        '<span class="' + badgeColor + ' border text-[10px] px-2 py-0.5 rounded font-semibold">Importancia: ' + escapeHtml(priority) + '</span>' +
+                    '</div>' +
+                    '<p class="text-[11px] font-semibold text-slate-300 mb-1">' + escapeHtml(type) + '</p>' +
+                    '<p class="text-xs text-slate-400">' + escapeHtml(detail) + '</p>' +
+                '</div>';
+
+            const log = document.getElementById('feedbackLog');
+            log.innerHTML = card + log.innerHTML;
+            document.getElementById('feedbackForm').reset();
+            document.getElementById('fbProjectName').value = projectMeta.title;
+        }
+
+        function switchView(viewName) {
+            ['dashboard', 'gantt', 'feedback'].forEach(function (v) {
+                document.getElementById('view-' + v).classList.add('hidden');
+                document.getElementById('nav-' + v).className =
+                    'text-slate-400 hover:text-white text-xs font-medium px-3.5 py-2 rounded-lg transition flex items-center space-x-1.5';
+            });
+            document.getElementById('view-' + viewName).classList.remove('hidden');
+            document.getElementById('nav-' + viewName).className =
+                'bg-blue-600 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition flex items-center space-x-1.5';
+        }
+
+        // Escapado básico para evitar roturas de HTML y comillas en atributos
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function escapeAttr(str) {
+            return escapeHtml(str).replace(/'/g, '&#39;');
+        }
+    </script>
+</body>
+</html>
