@@ -4,7 +4,7 @@
     <!-- Codificación y escalado responsive para móvil, tablet y escritorio -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DGC Project Portal | Enterprise Project Management</title>
+    <title>DGC Project Portal | DGC Tecnología Global, C.A.</title>
 
     <!-- Dependencias externas: utilidades CSS (Tailwind) e iconografía (Font Awesome) -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -46,14 +46,20 @@
             transition: opacity 0.12s ease-out;
             box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.7), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
         }
+
+        /* Acabado de portada institucional */
+        .cover-surface {
+            background:
+                radial-gradient(circle at 80% 15%, rgba(59, 130, 246, 0.16), transparent 45%),
+                radial-gradient(circle at 15% 85%, rgba(148, 163, 184, 0.10), transparent 50%),
+                linear-gradient(180deg, #0B1220 0%, #0F172A 55%, #090E1A 100%);
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-blue-600 selection:text-white relative">
 
     <!-- =====================================================================
          CAPA FLOTANTE: Tooltip de resumen por tarea/fase
-         Se abre con DOBLE CLIC sobre filas EDT o barras del Gantt,
-         únicamente si #tooltipToggleCheck está marcado, y se cierra con X.
          ===================================================================== -->
     <div id="projectTooltip" class="fixed z-50 hidden pointer-events-auto bg-slate-900/95 backdrop-blur-md border border-slate-600 rounded-lg p-3.5 text-xs text-slate-200 w-[90vw] max-w-sm">
         <div class="flex items-center justify-between gap-2 border-b border-slate-700 pb-1.5 mb-2">
@@ -92,28 +98,32 @@
     </div>
 
     <!-- =====================================================================
-         ENCABEZADO FIJO: Marca, estado de sincronización y carga manual XML
+         ENCABEZADO FIJO: Logo 2 DGC, retorno a portada y carga XML
          ===================================================================== -->
     <header class="bg-slate-900/95 backdrop-blur border-b border-slate-800 sticky top-0 z-40">
         <div class="max-w-[1600px] mx-auto px-3 sm:px-6 py-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2.5 min-h-12">
-                <div class="flex items-center gap-2.5 min-w-0 flex-1">
-                    <div class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-base sm:text-xl px-2.5 sm:px-3 py-1.5 rounded-lg shadow-lg tracking-wider shrink-0">
-                        DGC
+                <button type="button" onclick="openCover()" class="flex items-center gap-2.5 min-w-0 flex-1 text-left group">
+                    <div class="w-11 h-11 rounded-xl bg-white p-1 border border-slate-700/80 shadow-md flex items-center justify-center shrink-0 overflow-hidden group-hover:border-blue-400 transition">
+                        <img src="Logo%202%20DGC.jpg" alt="Logo 2 DGC Tecnología Global, C.A." class="w-full h-full object-contain">
                     </div>
                     <div class="min-w-0">
                         <span class="text-sm sm:text-lg font-bold tracking-tight text-white block leading-snug break-words">DGC Tecnología Global, C.A.</span>
                         <span class="text-[11px] text-slate-400 font-medium block truncate">DGC Project Portal | Gestión Ejecutiva &amp; MS Project</span>
                     </div>
-                </div>
+                </button>
 
                 <div class="flex items-center gap-2 shrink-0">
-                    <!-- Indicador del origen XML activo -->
+                    <button type="button" onclick="openCover()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5 whitespace-nowrap">
+                        <i class="fa-solid fa-building-columns text-blue-400"></i>
+                        <span>Portada</span>
+                    </button>
+
                     <div id="xmlStatusBadge" class="hidden xl:flex items-center bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-400">
                         <i class="fa-solid fa-circle-dot text-slate-500 mr-2"></i>
                         <span id="syncStatusText">Esperando archivo XML</span>
                     </div>
-                    <!-- Botón principal: dispara el selector de archivos #xmlFileInput -->
+
                     <button type="button" onclick="document.getElementById('xmlFileInput').click()" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold px-3 sm:px-3.5 py-2 rounded-lg shadow transition flex items-center gap-1.5 whitespace-nowrap">
                         <i class="fa-solid fa-file-import"></i>
                         <span>Cargar XML</span>
@@ -124,12 +134,92 @@
     </header>
 
     <!-- =====================================================================
-         CUERPO PRINCIPAL
+         PORTADA INSTITUCIONAL: Letras Corpóreas, sede y acceso al índice
          ===================================================================== -->
-    <main class="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-6">
+    <section id="coverPortal" class="cover-surface flex-1 flex items-center py-10 sm:py-14 px-4 sm:px-6 border-b border-slate-800/80">
+        <div class="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+            <!-- Columna izquierda: identidad, dirección y CTA -->
+            <div class="lg:col-span-6 space-y-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/90 border border-slate-700/80 text-[11px] font-semibold tracking-widest uppercase text-slate-300">
+                    <span class="w-2 h-2 rounded-full bg-blue-400"></span>
+                    <span>Advisory &amp; Enterprise Architecture</span>
+                </div>
+
+                <div class="space-y-3">
+                    <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.12]">
+                        DGC Tecnología Global, C.A.
+                    </h1>
+                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl">
+                        Consultoría estratégica, ingeniería ERP y gobierno de proyectos de escala corporativa. Portal ejecutivo para seguimiento de cronogramas MS Project y bitácora operativa.
+                    </p>
+                </div>
+
+                <!-- Botonera principal hacia el Índice / Portal -->
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                    <button type="button" onclick="enterIndex('dashboard')" class="group relative inline-flex items-center gap-3 bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 hover:from-blue-500 hover:to-indigo-500 text-white font-semibold text-sm px-6 py-3.5 rounded-xl shadow-xl shadow-blue-950/60 transition">
+                        <span>Ir al Índice del Portal</span>
+                        <i class="fa-solid fa-arrow-right-long group-hover:translate-x-1 transition-transform"></i>
+                    </button>
+                    <button type="button" onclick="enterIndex('gantt')" class="inline-flex items-center gap-2 bg-slate-900/90 hover:bg-slate-800 text-slate-100 border border-slate-700 font-medium text-sm px-5 py-3.5 rounded-xl transition">
+                        <i class="fa-solid fa-chart-gantt text-blue-400"></i>
+                        <span>Cronograma Gantt</span>
+                    </button>
+                </div>
+
+                <!-- Ficha institucional de ubicación y contacto -->
+                <div class="bg-slate-900/75 backdrop-blur border border-slate-800 rounded-2xl p-5 space-y-4">
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-9 h-9 rounded-lg bg-blue-500/10 border border-blue-500/25 flex items-center justify-center text-blue-400 shrink-0 mt-0.5">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-0.5">Sede Corporativa</p>
+                            Calle 39 entre carreras 19 y Avenida 20, Centro Empresarial Mariana, piso 3, oficina 15. Barquisimeto, estado Lara, Venezuela, Zona postal 3001.
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between flex-wrap gap-3 pt-3 border-t border-slate-800">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-9 h-9 rounded-lg bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-400 shrink-0">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Teléfono Celular</p>
+                                <a href="tel:+584227775919" class="text-sm font-semibold text-white hover:text-blue-400 transition">+58 422-7775919</a>
+                            </div>
+                        </div>
+                        <span class="text-[11px] text-slate-400 font-mono">CP 3001 · VE</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Columna derecha: Imagen Letras Corpóreas -->
+            <div class="lg:col-span-6">
+                <div class="relative rounded-2xl overflow-hidden border border-slate-700/80 bg-slate-900 shadow-2xl">
+                    <img src="Letras%20Corporeas.jpg" alt="Letras Corpóreas - DGC Tecnología Global, C.A." class="w-full h-[320px] sm:h-[430px] object-cover">
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-transparent p-5 flex items-end justify-between gap-4">
+                        <div>
+                            <p class="text-[11px] uppercase tracking-widest text-blue-300 font-semibold">Identidad Corporativa</p>
+                            <p class="text-sm font-semibold text-white">DGC Tecnología Global, C.A.</p>
+                        </div>
+                        <button type="button" onclick="enterIndex('dashboard')" class="text-xs font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/20 px-3.5 py-2 rounded-lg backdrop-blur transition shrink-0">
+                            Abrir Índice &rarr;
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         CUERPO PRINCIPAL (ÍNDICE Y ESPACIO DE TRABAJO)
+         ===================================================================== -->
+    <main id="portalIndexMain" class="hidden flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-6">
 
         <!-- Pantalla vacía: visible cuando no se encuentra XML en el directorio -->
-        <div id="emptyStateContainer" class="flex flex-col items-center justify-center min-h-[70vh] text-center px-4">
+        <div id="emptyStateContainer" class="flex flex-col items-center justify-center min-h-[65vh] text-center px-4">
             <div class="bg-slate-800/50 border border-slate-700/80 rounded-2xl p-8 sm:p-12 max-w-xl w-full shadow-2xl backdrop-blur">
                 <div class="w-16 h-16 bg-slate-800 border border-slate-700 rounded-2xl flex items-center justify-center mx-auto mb-5 text-blue-400 text-2xl shadow-inner">
                     <i class="fa-solid fa-folder-open"></i>
@@ -157,7 +247,7 @@
                             <span class="bg-blue-500/10 text-blue-400 text-xs font-semibold px-2.5 py-0.5 rounded border border-blue-500/20">Cronograma Completo de Ingeniería ERP: Agrícola Bastián y Agrícola Pastoreña</span>
                             <span id="projectDatesBadge" class="bg-slate-900 text-slate-300 text-xs font-medium px-2.5 py-0.5 rounded border border-slate-700">Inicio: -- | Fin: --</span>
                         </div>
-                        <h1 id="projectMainTitle" class="text-xl sm:text-2xl font-bold text-white tracking-tight">Título del Proyecto</h1>
+                        <h2 id="projectMainTitle" class="text-xl sm:text-2xl font-bold text-white tracking-tight">Título del Proyecto</h2>
                     </div>
 
                     <!-- Pestañas de navegación entre Dashboard, Gantt y Bitácora -->
@@ -178,7 +268,7 @@
                 </div>
             </div>
 
-            <!-- VISTA 1: Dashboard gerencial con drill-down hacia el Gantt -->
+            <!-- VISTA 1: Dashboard gerencial -->
             <section id="view-dashboard" class="space-y-6">
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     <div onclick="drillDownToGantt('all')" class="bg-slate-800/60 hover:bg-slate-800 border border-slate-700/80 rounded-xl p-5 cursor-pointer transition group">
@@ -243,7 +333,7 @@
                 <div class="bg-slate-800/50 border border-slate-700/80 rounded-xl p-6 shadow-lg">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
                         <div>
-                            <h2 class="text-lg font-bold text-white">Resumen Ejecutivo por Fases Macro</h2>
+                            <h3 class="text-lg font-bold text-white">Resumen Ejecutivo por Fases Macro</h3>
                             <p class="text-xs text-slate-400">Haga clic sobre cualquier fase para profundizar directamente en sus requerimientos y tareas en el Diagrama de Gantt.</p>
                         </div>
                     </div>
@@ -269,7 +359,6 @@
                         </button>
                     </div>
 
-                    <!-- Check único para habilitar/deshabilitar el tooltip al hacer doble clic -->
                     <div class="flex items-center space-x-2 bg-slate-900 border border-slate-700 px-3 py-1.5 rounded-lg">
                         <input type="checkbox" id="tooltipToggleCheck" checked onchange="onTooltipToggleChange()" class="w-4 h-4 text-blue-600 bg-slate-800 border-slate-600 rounded focus:ring-blue-500 cursor-pointer">
                         <label for="tooltipToggleCheck" class="text-xs font-medium text-slate-300 cursor-pointer select-none">Tooltip (doble clic)</label>
@@ -313,7 +402,7 @@
             <section id="view-feedback" class="hidden">
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                     <div class="lg:col-span-1 bg-slate-800/60 border border-slate-700/80 rounded-xl p-6 shadow-lg">
-                        <h2 class="text-lg font-bold text-white mb-1">Nueva Observación o Solicitud</h2>
+                        <h3 class="text-lg font-bold text-white mb-1">Nueva Observación o Solicitud</h3>
                         <p class="text-xs text-slate-400 mb-5">Registre observaciones por tarea, sugerencias o nuevos requerimientos.</p>
 
                         <form id="feedbackForm" onsubmit="submitFeedback(event)" class="space-y-4">
@@ -367,7 +456,7 @@
                     </div>
 
                     <div class="lg:col-span-2 bg-slate-800/40 border border-slate-700/80 rounded-xl p-6">
-                        <h2 class="text-lg font-bold text-white mb-1">Bitácora de Observaciones y Solicitudes</h2>
+                        <h3 class="text-lg font-bold text-white mb-1">Bitácora de Observaciones y Solicitudes</h3>
                         <p class="text-xs text-slate-400 mb-5">Registro cronológico de observaciones ingresadas para este proyecto.</p>
                         <div id="feedbackEmptyMsg" class="text-center py-12 border border-dashed border-slate-700 rounded-xl text-xs text-slate-500">
                             No hay observaciones registradas aún para este proyecto.
@@ -393,6 +482,23 @@
             loadLocalDirectoryXML(LOCAL_XML_FILENAME);
         };
 
+        function openCover() {
+            hideProjectTooltip();
+            document.getElementById('coverPortal').classList.remove('hidden');
+            document.getElementById('portalIndexMain').classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function enterIndex(viewName) {
+            document.getElementById('coverPortal').classList.add('hidden');
+            document.getElementById('portalIndexMain').classList.remove('hidden');
+            switchView(viewName || 'dashboard');
+            if (parsedTasks.length > 0 && viewName === 'gantt') {
+                renderGanttWorkspace();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
         function loadLocalDirectoryXML(fileName) {
             const sameDirUrl = new URL(fileName, window.location.href).href;
 
@@ -405,10 +511,7 @@
                         if ((xhr.status === 200 || xhr.status === 0) && xhr.responseText) {
                             processMSProjectXML(xhr.responseText, fileName + ' (directorio local)');
                         } else {
-                            showMissingXMLState(
-                                'No se pudo leer "' + fileName + '" automáticamente desde el navegador. ' +
-                                'Use el botón "Cargar XML" para seleccionarlo.'
-                            );
+                            showMissingXMLState('No se pudo leer "' + fileName + '" automáticamente desde el navegador.');
                         }
                     };
                     xhr.onerror = function () {
@@ -449,6 +552,7 @@
             const reader = new FileReader();
             reader.onload = function (e) {
                 processMSProjectXML(e.target.result, file.name);
+                enterIndex('dashboard');
             };
             reader.readAsText(file);
         }
@@ -624,7 +728,7 @@
                                 '<span class="bg-blue-600/20 text-blue-400 border border-blue-500/30 text-[11px] font-bold px-2 py-0.5 rounded">EDT ' + escapeHtml(phase.outlineNumber) + '</span>' +
                                 '<span class="text-xs font-bold ' + pctClass + '">' + phase.percentComplete + '%</span>' +
                             '</div>' +
-                            '<h3 class="text-sm font-bold text-white line-clamp-2 mb-2">' + escapeHtml(phase.name) + '</h3>' +
+                            '<h4 class="text-sm font-bold text-white line-clamp-2 mb-2">' + escapeHtml(phase.name) + '</h4>' +
                         '</div>' +
                         '<div class="mt-3 pt-3 border-t border-slate-800">' +
                             '<div class="w-full bg-slate-800 rounded-full h-1.5 mb-2 overflow-hidden">' +
@@ -641,12 +745,12 @@
 
         function drillDownToGantt(filterType) {
             document.getElementById('statusFilterSelect').value = filterType;
-            switchView('gantt');
+            enterIndex('gantt');
             renderGanttWorkspace();
         }
 
         function drillDownToPhase(phaseUid) {
-            switchView('gantt');
+            enterIndex('gantt');
             parsedTasks.forEach(t => {
                 if (t.outlineLevel === 1) collapsedState[t.uid] = (t.uid !== phaseUid);
             });
