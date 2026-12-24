@@ -121,7 +121,7 @@ html_code = '''<!DOCTYPE html>
 
                     <button type="button" id="langToggleBtn" onclick="toggleLanguage()" title="Switch language / Cambiar idioma" class="bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 text-xs font-bold px-2.5 py-2 rounded-lg transition flex items-center gap-1.5 whitespace-nowrap shrink-0">
                         <i class="fa-solid fa-globe text-blue-400"></i>
-                        <span id="langBadgeText">EN</span>
+                        <span id="langBadgeText">ES | EN</span>
                     </button>
 
                     <div id="xmlStatusBadge" class="hidden xl:flex items-center bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-400">
@@ -230,8 +230,8 @@ html_code = '''<!DOCTYPE html>
                     <i class="fa-solid fa-folder-open"></i>
                 </div>
                 <h2 class="text-xl sm:text-2xl font-bold text-white mb-2" data-i18n="empty_title">No se encontró el archivo XML en el directorio</h2>
-                <p id="emptyStateMessage" class="text-sm text-slate-400 mb-6 leading-relaxed">
-                    No se encontró <code class="text-blue-300 bg-slate-900 px-1.5 py-0.5 rounded">proyecto_dgc.xml</code> en la misma carpeta de este archivo HTML. Debe buscarlo y cargarlo manualmente usando el botón de carga.
+                <p id="emptyStateMessage" class="text-sm text-slate-400 mb-6 leading-relaxed" data-i18n="empty_msg">
+                    No se encontró proyecto_dgc.xml en la misma carpeta de este archivo HTML. Debe buscarlo y cargarlo manualmente usando el botón de carga.
                 </p>
                 <button type="button" onclick="document.getElementById('xmlFileInput').click()" class="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-semibold text-sm px-6 py-3 rounded-xl shadow-lg transition inline-flex items-center space-x-2">
                     <i class="fa-solid fa-upload"></i>
@@ -501,6 +501,7 @@ html_code = '''<!DOCTYPE html>
                 phone_label: 'Teléfono Celular',
                 identity_label: 'Identidad Corporativa',
                 empty_title: 'No se encontró el archivo XML en el directorio',
+                empty_msg: 'No se encontró proyecto_dgc.xml en la misma carpeta de este archivo HTML. Debe buscarlo y cargarlo manualmente usando el botón de carga.',
                 empty_cta: 'Buscar y cargar archivo XML de proyecto',
                 empty_hint: 'Exportación estándar: Archivo > Guardar como > Formato XML (*.xml)',
                 project_banner: 'Cronograma Completo de Ingeniería ERP: Agrícola Bastián y Agrícola Pastoreña',
@@ -568,7 +569,8 @@ html_code = '''<!DOCTYPE html>
                 structure_fmt: '{p} Fases / {r} Reqs',
                 reqs_fmt: '{n} Requerimientos',
                 active_source_fmt: 'Activo: {src}',
-                prio_prefix: 'Importancia'
+                prio_prefix: 'Importancia',
+                wbs_full: 'EDT (Estructura de Desglose del Trabajo)'
             },
             en: {
                 page_title: 'DGC Project Portal | DGC Tecnología Global, C.A.',
@@ -586,6 +588,7 @@ html_code = '''<!DOCTYPE html>
                 phone_label: 'Mobile Phone',
                 identity_label: 'Corporate Identity',
                 empty_title: 'XML file not found in the directory',
+                empty_msg: 'proyecto_dgc.xml was not found in the same folder as this HTML file. Please locate and load it manually using the upload button.',
                 empty_cta: 'Browse and load project XML file',
                 empty_hint: 'Standard export: File > Save As > XML Format (*.xml)',
                 project_banner: 'Full ERP Engineering Schedule: Agrícola Bastián & Agrícola Pastoreña',
@@ -653,7 +656,8 @@ html_code = '''<!DOCTYPE html>
                 structure_fmt: '{p} Phases / {r} Reqs',
                 reqs_fmt: '{n} Requirements',
                 active_source_fmt: 'Active: {src}',
-                prio_prefix: 'Severity'
+                prio_prefix: 'Severity',
+                wbs_full: 'WBS (Work Breakdown Structure)'
             }
         };
 
@@ -668,7 +672,7 @@ html_code = '''<!DOCTYPE html>
             document.title = t('page_title');
 
             const badge = document.getElementById('langBadgeText');
-            if (badge) badge.textContent = currentLang === 'es' ? 'EN' : 'ES';
+            if (badge) badge.textContent = currentLang === 'es' ? 'ES → EN' : 'EN → ES';
 
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const k = el.getAttribute('data-i18n');
@@ -690,6 +694,7 @@ html_code = '''<!DOCTYPE html>
                     ' | ' + t('date_finish_short') + ': ' + formatDateShort(projectMeta.endDate);
                 buildExecutiveDashboard();
                 renderGanttWorkspace();
+                populateFeedbackTaskDropdown();
             }
         }
 
@@ -733,15 +738,15 @@ html_code = '''<!DOCTYPE html>
                         if ((xhr.status === 200 || xhr.status === 0) && xhr.responseText) {
                             processMSProjectXML(xhr.responseText, fileName + ' (directorio local)');
                         } else {
-                            showMissingXMLState('No se pudo leer "' + fileName + '" automáticamente desde el navegador.');
+                            showMissingXMLState(t('empty_msg'));
                         }
                     };
                     xhr.onerror = function () {
-                        showMissingXMLState('No se encontró o el navegador bloqueó "' + fileName + '" en el directorio local.');
+                        showMissingXMLState(t('empty_msg'));
                     };
                     xhr.send();
                 } catch (e) {
-                    showMissingXMLState('No se encontró "' + fileName + '" en el mismo directorio que este archivo HTML.');
+                    showMissingXMLState(t('empty_msg'));
                 }
             };
 
@@ -945,7 +950,7 @@ html_code = '''<!DOCTYPE html>
             const grid = document.getElementById('executivePhasesGrid');
             grid.innerHTML = '';
 
-            const wbsTag = currentLang === 'en' ? 'WBS' : 'EDT';
+            const wbsFullLabel = t('wbs_full');
 
             phases.forEach(phase => {
                 const subReqs = parsedTasks.filter(t => t.outlineLevel === 2 && t.outlineNumber.indexOf(phase.outlineNumber + '.') === 0);
@@ -954,7 +959,7 @@ html_code = '''<!DOCTYPE html>
                     '<div onclick="drillDownToPhase(\'' + escapeAttr(phase.uid) + '\')" class="bg-slate-900/90 hover:bg-slate-800 border border-slate-700 hover:border-blue-500/60 rounded-xl p-4 cursor-pointer transition flex flex-col justify-between">' +
                         '<div>' +
                             '<div class="flex items-center justify-between gap-2 mb-2">' +
-                                '<span class="bg-blue-600/20 text-blue-400 border border-blue-500/30 text-[11px] font-bold px-2 py-0.5 rounded">' + wbsTag + ' ' + escapeHtml(phase.outlineNumber) + '</span>' +
+                                '<span class="bg-blue-600/20 text-blue-400 border border-blue-500/30 text-[11px] font-bold px-2 py-0.5 rounded">' + escapeHtml(wbsFullLabel) + ' ' + escapeHtml(phase.outlineNumber) + '</span>' +
                                 '<span class="text-xs font-bold ' + pctClass + '">' + phase.percentComplete + '%</span>' +
                             '</div>' +
                             '<h4 class="text-sm font-bold text-white line-clamp-2 mb-2">' + escapeHtml(phase.name) + '</h4>' +
@@ -1258,6 +1263,6 @@ html_code = '''<!DOCTYPE html>
 '''
 
 with open('index.html', 'w', encoding='utf-8') as f:
-    f.write(html_code)
+    f.write(html_code.strip())
 
-print('Wrote index.html, bytes:', len(html_code.encode('utf-8')))
+print('Saved clean index.html, bytes:', len(html_code.strip().encode('utf-8')))
