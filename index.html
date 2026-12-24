@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <!-- Se oculta el boton inicio en la pagina principal -->
+    <button type="button" id="headerHomeBtn" onclick="openCover()" class="hidden w-full sm:w-auto justify-center bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5 whitespace-nowrap">
+        <i class="fa-solid fa-building-columns text-blue-400"></i>
+        <span>Inicio</span>
+    </button>
     <!-- Codificación y escalado responsive para móvil, tablet y escritorio -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -482,23 +487,24 @@
             loadLocalDirectoryXML(LOCAL_XML_FILENAME);
         };
 
-        function openCover() {
-            hideProjectTooltip();
-            document.getElementById('coverPortal').classList.remove('hidden');
-            document.getElementById('portalIndexMain').classList.add('hidden');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+function openCover() {
+    hideProjectTooltip();
+    document.getElementById('headerHomeBtn').classList.add('hidden');
+    document.getElementById('coverPortal').classList.remove('hidden');
+    document.getElementById('portalIndexMain').classList.add('hidden');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
 
-        function enterIndex(viewName) {
-            document.getElementById('coverPortal').classList.add('hidden');
-            document.getElementById('portalIndexMain').classList.remove('hidden');
-            switchView(viewName || 'dashboard');
-            if (parsedTasks.length > 0 && viewName === 'gantt') {
-                renderGanttWorkspace();
-            }
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
+function enterIndex(viewName) {
+    document.getElementById('headerHomeBtn').classList.remove('hidden');
+    document.getElementById('coverPortal').classList.add('hidden');
+    document.getElementById('portalIndexMain').classList.remove('hidden');
+    switchView(viewName || 'dashboard');
+    if (parsedTasks.length > 0 && viewName === 'gantt') {
+        renderGanttWorkspace();
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
         function loadLocalDirectoryXML(fileName) {
             const sameDirUrl = new URL(fileName, window.location.href).href;
 
