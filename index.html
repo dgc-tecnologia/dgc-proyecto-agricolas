@@ -229,11 +229,21 @@
             </div>
 
             <section id="view-dashboard" class="space-y-6">
+                <div class="bg-slate-800/50 border border-slate-700/80 rounded-xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-2 text-xs text-slate-300">
+                        <i class="fa-solid fa-filter text-blue-400"></i>
+                        <span class="font-semibold" data-i18n="dash_filter_label">Alcance de indicadores KPI:</span>
+                        <span id="dashFilterBadge" class="hidden sm:inline-flex items-center bg-blue-500/10 text-blue-400 border border-blue-500/20 text-[11px] font-medium px-2 py-0.5 rounded">Global</span>
+                    </div>
+                    <select id="dashboardPhaseFilter" onchange="buildExecutiveDashboard()" class="bg-slate-900 border border-slate-700 text-xs text-white rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none w-full sm:w-auto sm:min-w-[300px]">
+                        <option value="all" data-i18n="dash_filter_all">Todas las fases (Global)</option>
+                    </select>
+                </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     <div onclick="drillDownToGantt('all')" class="bg-slate-800/60 hover:bg-slate-800 border border-slate-700/80 rounded-xl p-5 cursor-pointer transition group">
                         <div class="flex justify-between items-start">
                             <div>
-                                <p class="text-xs text-slate-400 font-medium uppercase" data-i18n="kpi_overall">Avance Global Proyecto</p>
+                                <p id="kpiOverallLabel" class="text-xs text-slate-400 font-medium uppercase" data-i18n="kpi_overall">Avance Global Proyecto</p>
                                 <h3 id="kpiOverallPct" class="text-2xl sm:text-3xl font-bold text-emerald-400 mt-1">0%</h3>
                             </div>
                             <div class="p-2.5 bg-emerald-500/10 rounded-lg text-emerald-400 group-hover:scale-110 transition"><i class="fa-solid fa-chart-line"></i></div>
@@ -244,7 +254,7 @@
                     <div onclick="drillDownToGantt('all')" class="bg-slate-800/60 hover:bg-slate-800 border border-slate-700/80 rounded-xl p-5 cursor-pointer transition group">
                         <div class="flex justify-between items-start">
                             <div>
-                                <p class="text-xs text-slate-400 font-medium uppercase" data-i18n="kpi_structure">Total Fases / Requerimientos</p>
+                                <p id="kpiStructureLabel" class="text-xs text-slate-400 font-medium uppercase" data-i18n="kpi_structure">Total Fases / Requerimientos</p>
                                 <h3 id="kpiStructureCount" class="text-2xl sm:text-3xl font-bold text-white mt-1">0 / 0</h3>
                             </div>
                             <div class="p-2.5 bg-blue-500/10 rounded-lg text-blue-400 group-hover:scale-110 transition"><i class="fa-solid fa-sitemap"></i></div>
@@ -276,7 +286,7 @@
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
                         <div>
                             <h3 class="text-lg font-bold text-white" data-i18n="exec_phases_title">Resumen Ejecutivo por Fases Macro</h3>
-                            <p class="text-xs text-slate-400" data-i18n="exec_phases_sub">Haga clic sobre cualquier fase para profundizar directamente en sus requerimientos y tareas en el Diagrama de Gantt.</p>
+                            <p class="text-xs text-slate-400" data-i18n-html="exec_phases_sub">Haga clic sobre cualquier fase para profundizar directamente en sus requerimientos y tareas en el Diagrama de Gantt (<strong class="text-slate-200">E</strong><strong class="text-slate-200">D</strong><strong class="text-slate-200">T</strong>: <strong class="text-slate-200">E</strong>structura de <strong class="text-slate-200">D</strong>esglose del <strong class="text-slate-200">T</strong>rabajo).</p>
                         </div>
                     </div>
                     <div id="executivePhasesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
@@ -431,7 +441,13 @@
                 kpi_active_pending: 'En Ejecución / Pendientes',
                 kpi_inspect_active: 'Clic para inspeccionar activas',
                 exec_phases_title: 'Resumen Ejecutivo por Fases Macro',
-                exec_phases_sub: 'Haga clic sobre cualquier fase para profundizar directamente en sus requerimientos y tareas en el Diagrama de Gantt.',
+                exec_phases_sub: 'Haga clic sobre cualquier fase para profundizar directamente en sus requerimientos y tareas en el Diagrama de Gantt (<strong class="text-slate-200">EDT</strong>: <strong class="text-slate-200">E</strong>structura de <strong class="text-slate-200">D</strong>esglose del <strong class="text-slate-200">T</strong>rabajo).',
+                dash_filter_label: 'Alcance de indicadores KPI:',
+                dash_filter_all: 'Todas las fases (Global)',
+                kpi_overall_phase: 'Avance de la Fase',
+                kpi_structure_phase: 'Fase Seleccionada / Requerimientos',
+                structure_phase_fmt: '1 Fase / {r} Reqs',
+                badge_global: 'Global',
                 gantt_expand_all: 'Expandir Todo',
                 gantt_only_phases: 'Solo Fases',
                 gantt_phases_reqs: 'Fases y Requerimientos',
@@ -518,7 +534,13 @@
                 kpi_active_pending: 'In Progress / Not Started',
                 kpi_inspect_active: 'Click to inspect active work',
                 exec_phases_title: 'Executive Summary by Workstream',
-                exec_phases_sub: 'Click any workstream to drill down directly into its requirements and tasks in the Gantt chart.',
+                exec_phases_sub: 'Click any workstream to drill down directly into its requirements and tasks in the Gantt chart (<strong class="text-slate-200">WBS</strong>: <strong class="text-slate-200">W</strong>ork <strong class="text-slate-200">B</strong>reakdown <strong class="text-slate-200">S</strong>tructure).',
+                dash_filter_label: 'KPI Scope:',
+                dash_filter_all: 'All phases (Global)',
+                kpi_overall_phase: 'Phase Progress',
+                kpi_structure_phase: 'Selected Phase / Requirements',
+                structure_phase_fmt: '1 Phase / {r} Reqs',
+                badge_global: 'Global',
                 gantt_expand_all: 'Expand All',
                 gantt_only_phases: 'Workstreams Only',
                 gantt_phases_reqs: 'Workstreams & Requirements',
@@ -615,6 +637,10 @@
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const k = el.getAttribute('data-i18n');
                 if (I18N[currentLang][k] !== undefined) el.textContent = I18N[currentLang][k];
+            });
+            document.querySelectorAll('[data-i18n-html]').forEach(el => {
+                const k = el.getAttribute('data-i18n-html');
+                if (I18N[currentLang][k] !== undefined) el.innerHTML = I18N[currentLang][k];
             });
             document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
                 const k = el.getAttribute('data-i18n-placeholder');
@@ -826,19 +852,62 @@
 
         function buildExecutiveDashboard() {
             const phases = parsedTasks.filter(item => item.outlineLevel === 1);
-            const reqs = parsedTasks.filter(item => item.outlineLevel === 2);
-            const leafTasks = parsedTasks.filter(item => !item.summary);
+            const filterSelect = document.getElementById('dashboardPhaseFilter');
+            const currentSelection = filterSelect ? filterSelect.value : 'all';
+
+            if (filterSelect) {
+                const wbsTag = t('wbs_full');
+                filterSelect.innerHTML = '<option value="all">' + escapeHtml(t('dash_filter_all')) + '</option>';
+                phases.forEach(p => {
+                    const opt = document.createElement('option');
+                    opt.value = p.uid;
+                    opt.textContent = '[' + wbsTag + ' ' + p.outlineNumber + '] ' + translateProjectTitle(p.name);
+                    filterSelect.appendChild(opt);
+                });
+                if (currentSelection !== 'all' && phases.some(p => p.uid === currentSelection)) {
+                    filterSelect.value = currentSelection;
+                } else {
+                    filterSelect.value = 'all';
+                }
+            }
+
+            const selectedUid = filterSelect ? filterSelect.value : 'all';
+            const selectedPhase = selectedUid !== 'all' ? phases.find(p => p.uid === selectedUid) : null;
+
+            const badgeEl = document.getElementById('dashFilterBadge');
+            const overallLabelEl = document.getElementById('kpiOverallLabel');
+            const structureLabelEl = document.getElementById('kpiStructureLabel');
+
+            let reqs, leafTasks, overallPct;
+            if (selectedPhase) {
+                const prefix = selectedPhase.outlineNumber + '.';
+                reqs = parsedTasks.filter(item => item.outlineLevel === 2 && item.outlineNumber.indexOf(prefix) === 0);
+                leafTasks = parsedTasks.filter(item => !item.summary && (item.outlineNumber === selectedPhase.outlineNumber || item.outlineNumber.indexOf(prefix) === 0));
+                overallPct = selectedPhase.percentComplete;
+
+                if (badgeEl) badgeEl.textContent = t('wbs_full') + ' ' + selectedPhase.outlineNumber;
+                if (overallLabelEl) overallLabelEl.textContent = t('kpi_overall_phase');
+                if (structureLabelEl) structureLabelEl.textContent = t('kpi_structure_phase');
+                document.getElementById('kpiStructureCount').textContent = t('structure_phase_fmt').replace('{r}', reqs.length);
+            } else {
+                reqs = parsedTasks.filter(item => item.outlineLevel === 2);
+                leafTasks = parsedTasks.filter(item => !item.summary);
+                overallPct = 0;
+                if (phases.length > 0) overallPct = Math.round(phases.reduce((acc, p) => acc + p.percentComplete, 0) / phases.length);
+                else if (leafTasks.length > 0) overallPct = Math.round(leafTasks.reduce((acc, item) => acc + item.percentComplete, 0) / leafTasks.length);
+
+                if (badgeEl) badgeEl.textContent = t('badge_global');
+                if (overallLabelEl) overallLabelEl.textContent = t('kpi_overall');
+                if (structureLabelEl) structureLabelEl.textContent = t('kpi_structure');
+                document.getElementById('kpiStructureCount').textContent = t('structure_fmt').replace('{p}', phases.length).replace('{r}', reqs.length);
+            }
+
             const completedCount = leafTasks.filter(item => item.percentComplete === 100).length;
             const inProgressCount = leafTasks.filter(item => item.percentComplete > 0 && item.percentComplete < 100).length;
             const pendingCount = leafTasks.filter(item => item.percentComplete === 0).length;
 
-            let overallPct = 0;
-            if (phases.length > 0) overallPct = Math.round(phases.reduce((acc, p) => acc + p.percentComplete, 0) / phases.length);
-            else if (leafTasks.length > 0) overallPct = Math.round(leafTasks.reduce((acc, item) => acc + item.percentComplete, 0) / leafTasks.length);
-
             document.getElementById('kpiOverallPct').textContent = overallPct + '%';
             document.getElementById('kpiOverallBar').style.width = overallPct + '%';
-            document.getElementById('kpiStructureCount').textContent = t('structure_fmt').replace('{p}', phases.length).replace('{r}', reqs.length);
             document.getElementById('kpiTotalTasksSub').textContent = t('tasks_registered_fmt').replace('{n}', leafTasks.length);
             document.getElementById('kpiCompletedTasks').textContent = String(completedCount);
             document.getElementById('kpiPendingTasks').textContent = inProgressCount + ' / ' + pendingCount;
