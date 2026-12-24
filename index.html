@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+html_code = '''<!DOCTYPE html>
 <html lang="es">
 <head>
     <!-- Codificación y escalado responsive para móvil, tablet y escritorio -->
@@ -65,7 +65,7 @@
         <div class="flex items-center justify-between gap-2 border-b border-slate-700 pb-1.5 mb-2">
             <div class="flex items-center gap-2 min-w-0">
                 <span id="ttMode" class="text-[10px] font-semibold uppercase tracking-wider text-blue-400 truncate">Programada automáticamente</span>
-                <span id="ttWbs" class="text-[10px] font-mono bg-slate-800 px-1.5 py-0.5 rounded text-slate-300 shrink-0">EDT 1.1</span>
+                <span id="ttWbs" class="text-[10px] font-mono bg-slate-800 px-1.5 py-0.5 rounded text-slate-300 shrink-0">EDT (Estructura de Desglose del Trabajo) 1.1</span>
             </div>
             <button type="button" onclick="hideProjectTooltip()" aria-label="Cerrar ventana" title="Cerrar"
                 class="text-slate-400 hover:text-white hover:bg-slate-800 rounded px-1.5 py-0.5 text-sm leading-none transition shrink-0">
@@ -75,30 +75,30 @@
         <p id="ttTitle" class="font-bold text-white text-sm mb-2 leading-snug">Nombre de la Tarea</p>
         <div class="space-y-1 text-[11px]">
             <div class="flex justify-between gap-4">
-                <span class="text-slate-400">Comienzo de tarea:</span>
+                <span class="text-slate-400" data-i18n="tt_start">Comienzo de tarea:</span>
                 <span id="ttStart" class="font-medium text-slate-200">--/--/----</span>
             </div>
             <div class="flex justify-between gap-4">
-                <span class="text-slate-400">Fin de tarea:</span>
+                <span class="text-slate-400" data-i18n="tt_finish">Fin de tarea:</span>
                 <span id="ttFinish" class="font-medium text-slate-200">--/--/----</span>
             </div>
             <div class="flex justify-between gap-4">
-                <span class="text-slate-400">Duración:</span>
+                <span class="text-slate-400" data-i18n="tt_duration">Duración:</span>
                 <span id="ttDuration" class="font-medium text-slate-200">0d</span>
             </div>
             <div class="flex justify-between gap-4">
-                <span class="text-slate-400">Avance completado:</span>
+                <span class="text-slate-400" data-i18n="tt_percent">Avance completado:</span>
                 <span id="ttPercent" class="font-bold text-emerald-400">0%</span>
             </div>
             <div id="ttResourceRow" class="pt-1.5 mt-1.5 border-t border-slate-800 flex flex-col">
-                <span class="text-slate-400 text-[10px] uppercase">Recursos asignados:</span>
+                <span class="text-slate-400 text-[10px] uppercase" data-i18n="tt_resources">Recursos asignados:</span>
                 <span id="ttResources" class="font-medium text-amber-300 mt-0.5">Sin asignar</span>
             </div>
         </div>
     </div>
 
     <!-- =====================================================================
-         ENCABEZADO FIJO: Logo 2 DGC, retorno a Inicio y carga XML
+         ENCABEZADO FIJO: Logo 2 DGC, retorno a Inicio, idioma y carga XML
          ===================================================================== -->
     <header class="bg-slate-900/95 backdrop-blur border-b border-slate-800 sticky top-0 z-40">
         <div class="max-w-[1600px] mx-auto px-3 sm:px-6 py-2.5">
@@ -109,24 +109,29 @@
                     </div>
                     <div class="min-w-0">
                         <span class="text-sm sm:text-lg font-bold tracking-tight text-white block leading-tight break-words">DGC Tecnología Global, C.A.</span>
-                        <span class="text-[11px] sm:text-xs text-slate-400 font-medium block mt-0.5 leading-snug">DGC Portal de Proyectos | Gestión Ejecutiva &amp; Manejo de Proyecto</span>
+                        <span class="text-[11px] sm:text-xs text-slate-400 font-medium block mt-0.5 leading-snug" data-i18n="header_tagline">DGC Portal de Proyectos | Gestión Ejecutiva &amp; Manejo de Proyecto</span>
                     </div>
                 </button>
 
-                <div class="grid grid-cols-2 sm:flex sm:items-center gap-2 shrink-0 w-full sm:w-auto">
-                    <button type="button" id="headerHomeBtn" onclick="openCover()" class="hidden w-full sm:w-auto justify-center bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5 whitespace-nowrap">
+                <div id="headerActions" class="flex items-center gap-2 shrink-0 w-full sm:w-auto">
+                    <button type="button" id="headerHomeBtn" onclick="openCover()" class="hidden flex-1 sm:flex-initial justify-center bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5 whitespace-nowrap">
                         <i class="fa-solid fa-building-columns text-blue-400"></i>
-                        <span>Inicio</span>
+                        <span data-i18n="btn_home">Inicio</span>
+                    </button>
+
+                    <button type="button" id="langToggleBtn" onclick="toggleLanguage()" title="Switch language / Cambiar idioma" class="bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 text-xs font-bold px-2.5 py-2 rounded-lg transition flex items-center gap-1.5 whitespace-nowrap shrink-0">
+                        <i class="fa-solid fa-globe text-blue-400"></i>
+                        <span id="langBadgeText">EN</span>
                     </button>
 
                     <div id="xmlStatusBadge" class="hidden xl:flex items-center bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-400">
                         <i class="fa-solid fa-circle-dot text-slate-500 mr-2"></i>
-                        <span id="syncStatusText">Esperando archivo XML</span>
+                        <span id="syncStatusText" data-i18n="status_waiting_xml">Esperando archivo XML</span>
                     </div>
 
-                    <button type="button" onclick="document.getElementById('xmlFileInput').click()" class="col-span-2 sm:col-span-1 w-full sm:w-auto justify-center bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold px-3.5 py-2 rounded-lg shadow transition flex items-center gap-1.5 whitespace-nowrap">
+                    <button type="button" id="headerUploadBtn" onclick="document.getElementById('xmlFileInput').click()" class="flex-1 sm:flex-initial justify-center bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold px-3.5 py-2 rounded-lg shadow transition flex items-center gap-1.5 whitespace-nowrap">
                         <i class="fa-solid fa-file-import"></i>
-                        <span>Cargar XML</span>
+                        <span data-i18n="btn_load_xml">Cargar XML</span>
                     </button>
                 </div>
             </div>
@@ -143,14 +148,14 @@
             <div class="lg:col-span-6 space-y-6">
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/90 border border-slate-700/80 text-[11px] font-semibold tracking-widest uppercase text-slate-300">
                     <span class="w-2 h-2 rounded-full bg-blue-400"></span>
-                    <span>Consultoría &amp; Arquitectura Empresarial</span>
+                    <span data-i18n="cover_badge">Consultoría &amp; Arquitectura Empresarial</span>
                 </div>
 
                 <div class="space-y-3">
                     <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.12]">
                         DGC Tecnología Global, C.A.
                     </h1>
-                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl">
+                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl" data-i18n="cover_desc">
                         Consultoría estratégica, ingeniería ERP y gobierno de proyectos de escala corporativa. Portal ejecutivo para seguimiento de cronogramas XML y bitácora operativa.
                     </p>
                 </div>
@@ -158,12 +163,12 @@
                 <!-- Botonera principal hacia el proyecto -->
                 <div class="flex flex-wrap items-center gap-3 pt-1">
                     <button type="button" onclick="enterIndex('dashboard')" class="group relative inline-flex items-center gap-3 bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 hover:from-blue-500 hover:to-indigo-500 text-white font-semibold text-sm px-6 py-3.5 rounded-xl shadow-xl shadow-blue-950/60 transition">
-                        <span>Ver proyecto</span>
+                        <span data-i18n="cta_view_project">Ver proyecto</span>
                         <i class="fa-solid fa-arrow-right-long group-hover:translate-x-1 transition-transform"></i>
                     </button>
                     <button type="button" onclick="enterIndex('gantt')" class="inline-flex items-center gap-2 bg-slate-900/90 hover:bg-slate-800 text-slate-100 border border-slate-700 font-medium text-sm px-5 py-3.5 rounded-xl transition">
                         <i class="fa-solid fa-chart-gantt text-blue-400"></i>
-                        <span>Cronograma Gantt</span>
+                        <span data-i18n="cta_gantt">Cronograma Gantt</span>
                     </button>
                 </div>
 
@@ -174,8 +179,8 @@
                             <i class="fa-solid fa-location-dot"></i>
                         </div>
                         <div class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-0.5">Sede Corporativa</p>
-                            Calle 39 entre carreras 19 y Avenida 20, Centro Empresarial Mariana, piso 3, oficina 15. Barquisimeto, estado Lara, Venezuela, Zona postal 3001.
+                            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-0.5" data-i18n="hq_label">Sede Corporativa</p>
+                            <span data-i18n="hq_address">Calle 39 entre carreras 19 y Avenida 20, Centro Empresarial Mariana, piso 3, oficina 15. Barquisimeto, estado Lara, Venezuela, Zona postal 3001.</span>
                         </div>
                     </div>
 
@@ -185,7 +190,7 @@
                                 <i class="fa-solid fa-phone"></i>
                             </div>
                             <div>
-                                <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Teléfono Celular</p>
+                                <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400" data-i18n="phone_label">Teléfono Celular</p>
                                 <a href="tel:+584227775919" class="text-sm font-semibold text-white hover:text-blue-400 transition">+58 422-7775919</a>
                             </div>
                         </div>
@@ -200,11 +205,11 @@
                     <img src="Letras%20Corporeas.jpg" alt="Letras Corpóreas - DGC Tecnología Global, C.A." class="w-full h-auto object-contain block">
                     <div class="bg-slate-950/95 border-t border-slate-800 px-5 py-3.5 flex items-center justify-between gap-4">
                         <div>
-                            <p class="text-[10px] uppercase tracking-widest text-blue-300 font-semibold">Identidad Corporativa</p>
+                            <p class="text-[10px] uppercase tracking-widest text-blue-300 font-semibold" data-i18n="identity_label">Identidad Corporativa</p>
                             <p class="text-sm font-semibold text-white">DGC Tecnología Global, C.A.</p>
                         </div>
                         <button type="button" onclick="enterIndex('dashboard')" class="text-xs font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/20 px-3.5 py-2 rounded-lg backdrop-blur transition shrink-0">
-                            Ver proyecto &rarr;
+                            <span data-i18n="cta_view_project_arrow">Ver proyecto &rarr;</span>
                         </button>
                     </div>
                 </div>
@@ -224,15 +229,15 @@
                 <div class="w-16 h-16 bg-slate-800 border border-slate-700 rounded-2xl flex items-center justify-center mx-auto mb-5 text-blue-400 text-2xl shadow-inner">
                     <i class="fa-solid fa-folder-open"></i>
                 </div>
-                <h2 class="text-xl sm:text-2xl font-bold text-white mb-2">No se encontró el archivo XML en el directorio</h2>
+                <h2 class="text-xl sm:text-2xl font-bold text-white mb-2" data-i18n="empty_title">No se encontró el archivo XML en el directorio</h2>
                 <p id="emptyStateMessage" class="text-sm text-slate-400 mb-6 leading-relaxed">
                     No se encontró <code class="text-blue-300 bg-slate-900 px-1.5 py-0.5 rounded">proyecto_dgc.xml</code> en la misma carpeta de este archivo HTML. Debe buscarlo y cargarlo manualmente usando el botón de carga.
                 </p>
                 <button type="button" onclick="document.getElementById('xmlFileInput').click()" class="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-semibold text-sm px-6 py-3 rounded-xl shadow-lg transition inline-flex items-center space-x-2">
                     <i class="fa-solid fa-upload"></i>
-                    <span>Buscar y cargar archivo XML de proyecto</span>
+                    <span data-i18n="empty_cta">Buscar y cargar archivo XML de proyecto</span>
                 </button>
-                <p class="text-[11px] text-slate-500 mt-4">Exportación estándar: Archivo &gt; Guardar como &gt; Formato XML (*.xml)</p>
+                <p class="text-[11px] text-slate-500 mt-4" data-i18n="empty_hint">Exportación estándar: Archivo &gt; Guardar como &gt; Formato XML (*.xml)</p>
             </div>
         </div>
 
@@ -244,7 +249,7 @@
                 <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
                     <div>
                         <div class="flex flex-wrap items-center gap-2 mb-1.5">
-                            <span class="bg-blue-500/10 text-blue-400 text-xs font-semibold px-2.5 py-0.5 rounded border border-blue-500/20">Cronograma Completo de Ingeniería ERP: Agrícola Bastián y Agrícola Pastoreña</span>
+                            <span class="bg-blue-500/10 text-blue-400 text-xs font-semibold px-2.5 py-0.5 rounded border border-blue-500/20" data-i18n="project_banner">Cronograma Completo de Ingeniería ERP: Agrícola Bastián y Agrícola Pastoreña</span>
                             <span id="projectDatesBadge" class="bg-slate-900 text-slate-300 text-xs font-medium px-2.5 py-0.5 rounded border border-slate-700">Inicio: -- | Fin: --</span>
                         </div>
                         <h2 id="projectMainTitle" class="text-xl sm:text-2xl font-bold text-white tracking-tight">Título del Proyecto</h2>
@@ -254,15 +259,15 @@
                     <div class="flex flex-wrap gap-2 bg-slate-900/90 p-1.5 rounded-xl border border-slate-700/80">
                         <button type="button" onclick="switchView('dashboard')" id="nav-dashboard" class="bg-blue-600 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition flex items-center space-x-1.5">
                             <i class="fa-solid fa-chart-pie"></i>
-                            <span>Dashboard Gerencial</span>
+                            <span data-i18n="nav_dashboard">Dashboard Gerencial</span>
                         </button>
                         <button type="button" onclick="switchView('gantt')" id="nav-gantt" class="text-slate-400 hover:text-white text-xs font-medium px-3.5 py-2 rounded-lg transition flex items-center space-x-1.5">
                             <i class="fa-solid fa-chart-gantt"></i>
-                            <span>Gantt &amp; Detalle Cronograma</span>
+                            <span data-i18n="nav_gantt">Gantt &amp; Detalle Cronograma</span>
                         </button>
                         <button type="button" onclick="switchView('feedback')" id="nav-feedback" class="text-slate-400 hover:text-white text-xs font-medium px-3.5 py-2 rounded-lg transition flex items-center space-x-1.5">
                             <i class="fa-solid fa-comments"></i>
-                            <span>Observaciones y Solicitudes</span>
+                            <span data-i18n="nav_feedback">Observaciones y Solicitudes</span>
                         </button>
                     </div>
                 </div>
@@ -274,7 +279,7 @@
                     <div onclick="drillDownToGantt('all')" class="bg-slate-800/60 hover:bg-slate-800 border border-slate-700/80 rounded-xl p-5 cursor-pointer transition group">
                         <div class="flex justify-between items-start">
                             <div>
-                                <p class="text-xs text-slate-400 font-medium uppercase">Avance Global Proyecto</p>
+                                <p class="text-xs text-slate-400 font-medium uppercase" data-i18n="kpi_overall">Avance Global Proyecto</p>
                                 <h3 id="kpiOverallPct" class="text-2xl sm:text-3xl font-bold text-emerald-400 mt-1">0%</h3>
                             </div>
                             <div class="p-2.5 bg-emerald-500/10 rounded-lg text-emerald-400 group-hover:scale-110 transition">
@@ -285,7 +290,7 @@
                             <div id="kpiOverallBar" class="bg-emerald-400 h-1.5 rounded-full" style="width: 0%"></div>
                         </div>
                         <p class="text-[11px] text-slate-400 mt-2 flex items-center justify-between">
-                            <span>Clic para ver cronograma</span>
+                            <span data-i18n="kpi_click_schedule">Clic para ver cronograma</span>
                             <i class="fa-solid fa-arrow-right text-[10px]"></i>
                         </p>
                     </div>
@@ -293,7 +298,7 @@
                     <div onclick="drillDownToGantt('all')" class="bg-slate-800/60 hover:bg-slate-800 border border-slate-700/80 rounded-xl p-5 cursor-pointer transition group">
                         <div class="flex justify-between items-start">
                             <div>
-                                <p class="text-xs text-slate-400 font-medium uppercase">Total Fases / Requerimientos</p>
+                                <p class="text-xs text-slate-400 font-medium uppercase" data-i18n="kpi_structure">Total Fases / Requerimientos</p>
                                 <h3 id="kpiStructureCount" class="text-2xl sm:text-3xl font-bold text-white mt-1">0 / 0</h3>
                             </div>
                             <div class="p-2.5 bg-blue-500/10 rounded-lg text-blue-400 group-hover:scale-110 transition">
@@ -306,72 +311,72 @@
                     <div onclick="drillDownToGantt('completed')" class="bg-slate-800/60 hover:bg-slate-800 border border-slate-700/80 rounded-xl p-5 cursor-pointer transition group">
                         <div class="flex justify-between items-start">
                             <div>
-                                <p class="text-xs text-slate-400 font-medium uppercase">Tareas Completadas (100%)</p>
+                                <p class="text-xs text-slate-400 font-medium uppercase" data-i18n="kpi_completed">Tareas Completadas (100%)</p>
                                 <h3 id="kpiCompletedTasks" class="text-2xl sm:text-3xl font-bold text-blue-400 mt-1">0</h3>
                             </div>
                             <div class="p-2.5 bg-indigo-500/10 rounded-lg text-indigo-400 group-hover:scale-110 transition">
                                 <i class="fa-solid fa-check-double"></i>
                             </div>
                         </div>
-                        <p class="text-xs text-slate-400 mt-4">Clic para filtrar entregadas</p>
+                        <p class="text-xs text-slate-400 mt-4" data-i18n="kpi_filter_done">Clic para filtrar entregadas</p>
                     </div>
 
                     <div onclick="drillDownToGantt('inprogress')" class="bg-slate-800/60 hover:bg-slate-800 border border-slate-700/80 rounded-xl p-5 cursor-pointer transition group">
                         <div class="flex justify-between items-start">
                             <div>
-                                <p class="text-xs text-slate-400 font-medium uppercase">En Ejecución / Pendientes</p>
+                                <p class="text-xs text-slate-400 font-medium uppercase" data-i18n="kpi_active_pending">En Ejecución / Pendientes</p>
                                 <h3 id="kpiPendingTasks" class="text-2xl sm:text-3xl font-bold text-amber-400 mt-1">0 / 0</h3>
                             </div>
                             <div class="p-2.5 bg-amber-500/10 rounded-lg text-amber-400 group-hover:scale-110 transition">
                                 <i class="fa-solid fa-clock-rotate-left"></i>
                             </div>
                         </div>
-                        <p class="text-xs text-slate-400 mt-4">Clic para inspeccionar activas</p>
+                        <p class="text-xs text-slate-400 mt-4" data-i18n="kpi_inspect_active">Clic para inspeccionar activas</p>
                     </div>
                 </div>
 
                 <div class="bg-slate-800/50 border border-slate-700/80 rounded-xl p-6 shadow-lg">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
                         <div>
-                            <h3 class="text-lg font-bold text-white">Resumen Ejecutivo por Fases Macro</h3>
-                            <p class="text-xs text-slate-400">Haga clic sobre cualquier fase para profundizar directamente en sus requerimientos y tareas en el Diagrama de Gantt.</p>
+                            <h3 class="text-lg font-bold text-white" data-i18n="exec_phases_title">Resumen Ejecutivo por Fases Macro</h3>
+                            <p class="text-xs text-slate-400" data-i18n="exec_phases_sub">Haga clic sobre cualquier fase para profundizar directamente en sus requerimientos y tareas en el Diagrama de Gantt.</p>
                         </div>
                     </div>
                     <div id="executivePhasesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
                 </div>
             </section>
 
-            <!-- VISTA 2: Cronograma EDT + Gantt sincronizado -->
+            <!-- VISTA 2: Cronograma EDT (Estructura de Desglose del Trabajo) + Gantt sincronizado -->
             <section id="view-gantt" class="hidden space-y-4">
                 <div class="bg-slate-800/70 border border-slate-700 rounded-xl p-3 flex flex-wrap items-center justify-between gap-3">
                     <div class="flex flex-wrap items-center gap-2">
                         <button type="button" onclick="expandAllNodes()" class="bg-slate-900 hover:bg-slate-700 text-slate-200 text-xs px-3 py-1.5 rounded-lg border border-slate-700 transition flex items-center space-x-1.5">
                             <i class="fa-solid fa-angles-down text-blue-400"></i>
-                            <span>Expandir Todo</span>
+                            <span data-i18n="gantt_expand_all">Expandir Todo</span>
                         </button>
                         <button type="button" onclick="collapseToPhases()" class="bg-slate-900 hover:bg-slate-700 text-slate-200 text-xs px-3 py-1.5 rounded-lg border border-slate-700 transition flex items-center space-x-1.5">
                             <i class="fa-solid fa-angles-up text-indigo-400"></i>
-                            <span>Solo Fases</span>
+                            <span data-i18n="gantt_only_phases">Solo Fases</span>
                         </button>
                         <button type="button" onclick="collapseToRequirements()" class="bg-slate-900 hover:bg-slate-700 text-slate-200 text-xs px-3 py-1.5 rounded-lg border border-slate-700 transition flex items-center space-x-1.5">
                             <i class="fa-solid fa-list-tree text-emerald-400"></i>
-                            <span>Fases y Requerimientos</span>
+                            <span data-i18n="gantt_phases_reqs">Fases y Requerimientos</span>
                         </button>
                     </div>
 
                     <div class="flex items-center space-x-2 bg-slate-900 border border-slate-700 px-3 py-1.5 rounded-lg">
                         <input type="checkbox" id="tooltipToggleCheck" checked onchange="onTooltipToggleChange()" class="w-4 h-4 text-blue-600 bg-slate-800 border-slate-600 rounded focus:ring-blue-500 cursor-pointer">
-                        <label for="tooltipToggleCheck" class="text-xs font-medium text-slate-300 cursor-pointer select-none">Tooltip (doble clic)</label>
+                        <label for="tooltipToggleCheck" class="text-xs font-medium text-slate-300 cursor-pointer select-none" data-i18n="gantt_tooltip_toggle">Tooltip (doble clic)</label>
                     </div>
 
                     <div class="flex flex-wrap items-center gap-2">
                         <select id="statusFilterSelect" onchange="renderGanttWorkspace()" class="bg-slate-900 border border-slate-700 text-xs text-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none">
-                            <option value="all">Todas las tareas</option>
-                            <option value="completed">Completadas (100%)</option>
-                            <option value="inprogress">En ejecución (1% - 99%)</option>
-                            <option value="pending">Pendientes (0%)</option>
+                            <option value="all" data-i18n="filter_all">Todas las tareas</option>
+                            <option value="completed" data-i18n="filter_completed">Completadas (100%)</option>
+                            <option value="inprogress" data-i18n="filter_inprogress">En ejecución (1% - 99%)</option>
+                            <option value="pending" data-i18n="filter_pending">Pendientes (0%)</option>
                         </select>
-                        <input type="text" id="ganttSearchInput" onkeyup="renderGanttWorkspace()" placeholder="Filtrar por nombre o recurso..." class="bg-slate-900 border border-slate-700 text-xs text-white px-3 py-1.5 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none w-48 sm:w-60">
+                        <input type="text" id="ganttSearchInput" onkeyup="renderGanttWorkspace()" data-i18n-placeholder="search_placeholder" placeholder="Filtrar por nombre o recurso..." class="bg-slate-900 border border-slate-700 text-xs text-white px-3 py-1.5 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none w-48 sm:w-60">
                     </div>
                 </div>
 
@@ -380,11 +385,11 @@
                         <table class="w-full text-left border-collapse text-xs">
                             <thead>
                                 <tr class="bg-slate-800 text-slate-300 border-b border-slate-700 h-12 select-none">
-                                    <th class="py-2 px-2.5 w-12 text-center border-r border-slate-700/70">EDT</th>
-                                    <th class="py-2 px-3 min-w-[240px] border-r border-slate-700/70">Nombre de Tarea</th>
-                                    <th class="py-2 px-2 w-16 text-right border-r border-slate-700/70">Dur.</th>
-                                    <th class="py-2 px-2 w-24 border-r border-slate-700/70">Comienzo</th>
-                                    <th class="py-2 px-2 w-24 border-r border-slate-700/70">Fin</th>
+                                    <th class="py-2 px-2.5 w-16 text-center border-r border-slate-700/70" data-i18n="col_wbs">EDT (Estructura de Desglose del Trabajo)</th>
+                                    <th class="py-2 px-3 min-w-[240px] border-r border-slate-700/70" data-i18n="col_task">Nombre de Tarea</th>
+                                    <th class="py-2 px-2 w-16 text-right border-r border-slate-700/70" data-i18n="col_dur">Dur.</th>
+                                    <th class="py-2 px-2 w-24 border-r border-slate-700/70" data-i18n="col_start">Comienzo</th>
+                                    <th class="py-2 px-2 w-24 border-r border-slate-700/70" data-i18n="col_finish">Fin</th>
                                     <th class="py-2 px-2 w-14 text-center">%</th>
                                 </tr>
                             </thead>
@@ -402,63 +407,63 @@
             <section id="view-feedback" class="hidden">
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                     <div class="lg:col-span-1 bg-slate-800/60 border border-slate-700/80 rounded-xl p-6 shadow-lg">
-                        <h3 class="text-lg font-bold text-white mb-1">Nueva Observación o Solicitud</h3>
-                        <p class="text-xs text-slate-400 mb-5">Registre observaciones por tarea, sugerencias o nuevos requerimientos.</p>
+                        <h3 class="text-lg font-bold text-white mb-1" data-i18n="fb_form_title">Nueva Observación o Solicitud</h3>
+                        <p class="text-xs text-slate-400 mb-5" data-i18n="fb_form_sub">Registre observaciones por tarea, sugerencias o nuevos requerimientos.</p>
 
                         <form id="feedbackForm" onsubmit="submitFeedback(event)" class="space-y-4">
                             <div>
-                                <label class="block text-xs font-medium text-slate-300 mb-1">Proyecto Activo</label>
+                                <label class="block text-xs font-medium text-slate-300 mb-1" data-i18n="fb_project_label">Proyecto Activo</label>
                                 <input type="text" id="fbProjectName" readonly class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-400 cursor-not-allowed">
                             </div>
 
                             <div>
-                                <label class="block text-xs font-medium text-slate-300 mb-1">Persona Autorizada</label>
-                                <input type="text" id="fbUser" required placeholder="Nombre y cargo de quien reporta" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                                <label class="block text-xs font-medium text-slate-300 mb-1" data-i18n="fb_user_label">Persona Autorizada</label>
+                                <input type="text" id="fbUser" required data-i18n-placeholder="fb_user_placeholder" placeholder="Nombre y cargo de quien reporta" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
                             </div>
 
                             <div>
-                                <label class="block text-xs font-medium text-slate-300 mb-1">Tarea / Requerimiento Asociado</label>
+                                <label class="block text-xs font-medium text-slate-300 mb-1" data-i18n="fb_task_label">Tarea / Requerimiento Asociado</label>
                                 <select id="fbTaskRef" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
-                                    <option value="General">Observación General del Proyecto</option>
+                                    <option value="General" data-i18n="fb_task_general">Observación General del Proyecto</option>
                                 </select>
                             </div>
 
                             <div class="grid grid-cols-2 gap-3">
                                 <div>
-                                    <label class="block text-xs font-medium text-slate-300 mb-1">Tipo</label>
+                                    <label class="block text-xs font-medium text-slate-300 mb-1" data-i18n="fb_type_label">Tipo</label>
                                     <select id="fbType" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
-                                        <option value="Observación de Tarea">Observación de Tarea</option>
-                                        <option value="Sugerencia">Sugerencia</option>
-                                        <option value="Nuevo Requerimiento">Nuevo Requerimiento</option>
-                                        <option value="Observación General">Observación General</option>
+                                        <option value="Observación de Tarea" data-i18n="fb_type_task">Observación de Tarea</option>
+                                        <option value="Sugerencia" data-i18n="fb_type_suggestion">Sugerencia</option>
+                                        <option value="Nuevo Requerimiento" data-i18n="fb_type_req">Nuevo Requerimiento</option>
+                                        <option value="Observación General" data-i18n="fb_type_general">Observación General</option>
                                     </select>
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-medium text-slate-300 mb-1">Importancia</label>
+                                    <label class="block text-xs font-medium text-slate-300 mb-1" data-i18n="fb_priority_label">Importancia</label>
                                     <select id="fbPriority" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
-                                        <option value="Baja">Baja</option>
-                                        <option value="Media" selected>Media</option>
-                                        <option value="Alta">Alta</option>
-                                        <option value="Inmediata">Inmediata</option>
+                                        <option value="Baja" data-i18n="prio_low">Baja</option>
+                                        <option value="Media" selected data-i18n="prio_med">Media</option>
+                                        <option value="Alta" data-i18n="prio_high">Alta</option>
+                                        <option value="Inmediata" data-i18n="prio_imm">Inmediata</option>
                                     </select>
                                 </div>
                             </div>
 
                             <div>
-                                <label class="block text-xs font-medium text-slate-300 mb-1">Detalle</label>
-                                <textarea id="fbDetail" rows="4" required placeholder="Describa su observación o solicitud..." class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:ring-2 focus:ring-blue-500 focus:outline-none"></textarea>
+                                <label class="block text-xs font-medium text-slate-300 mb-1" data-i18n="fb_detail_label">Detalle</label>
+                                <textarea id="fbDetail" rows="4" required data-i18n-placeholder="fb_detail_placeholder" placeholder="Describa su observación o solicitud..." class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:ring-2 focus:ring-blue-500 focus:outline-none"></textarea>
                             </div>
 
-                            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold py-2.5 px-4 rounded-lg shadow transition">
+                            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold py-2.5 px-4 rounded-lg shadow transition" data-i18n="fb_submit">
                                 Registrar en Bitácora
                             </button>
                         </form>
                     </div>
 
                     <div class="lg:col-span-2 bg-slate-800/40 border border-slate-700/80 rounded-xl p-6">
-                        <h3 class="text-lg font-bold text-white mb-1">Bitácora de Observaciones y Solicitudes</h3>
-                        <p class="text-xs text-slate-400 mb-5">Registro cronológico de observaciones ingresadas para este proyecto.</p>
-                        <div id="feedbackEmptyMsg" class="text-center py-12 border border-dashed border-slate-700 rounded-xl text-xs text-slate-500">
+                        <h3 class="text-lg font-bold text-white mb-1" data-i18n="fb_log_title">Bitácora de Observaciones y Solicitudes</h3>
+                        <p class="text-xs text-slate-400 mb-5" data-i18n="fb_log_sub">Registro cronológico de observaciones ingresadas para este proyecto.</p>
+                        <div id="feedbackEmptyMsg" class="text-center py-12 border border-dashed border-slate-700 rounded-xl text-xs text-slate-500" data-i18n="fb_empty">
                             No hay observaciones registradas aún para este proyecto.
                         </div>
                         <div id="feedbackLog" class="space-y-3 max-h-[500px] overflow-y-auto custom-scrollbar pr-1"></div>
@@ -477,8 +482,223 @@
         let assignmentMap = {};
         let projectMeta = { title: '', startDate: null, endDate: null };
         let collapsedState = {};
+        let currentLang = localStorage.getItem('dgc_portal_lang') || 'es';
+
+        const I18N = {
+            es: {
+                page_title: 'DGC Portal de Proyectos | DGC Tecnología Global, C.A.',
+                header_tagline: 'DGC Portal de Proyectos | Gestión Ejecutiva & Manejo de Proyecto',
+                btn_home: 'Inicio',
+                btn_load_xml: 'Cargar XML',
+                status_waiting_xml: 'Esperando archivo XML',
+                cover_badge: 'Consultoría & Arquitectura Empresarial',
+                cover_desc: 'Consultoría estratégica, ingeniería ERP y gobierno de proyectos de escala corporativa. Portal ejecutivo para seguimiento de cronogramas XML y bitácora operativa.',
+                cta_view_project: 'Ver proyecto',
+                cta_view_project_arrow: 'Ver proyecto →',
+                cta_gantt: 'Cronograma Gantt',
+                hq_label: 'Sede Corporativa',
+                hq_address: 'Calle 39 entre carreras 19 y Avenida 20, Centro Empresarial Mariana, piso 3, oficina 15. Barquisimeto, estado Lara, Venezuela, Zona postal 3001.',
+                phone_label: 'Teléfono Celular',
+                identity_label: 'Identidad Corporativa',
+                empty_title: 'No se encontró el archivo XML en el directorio',
+                empty_cta: 'Buscar y cargar archivo XML de proyecto',
+                empty_hint: 'Exportación estándar: Archivo > Guardar como > Formato XML (*.xml)',
+                project_banner: 'Cronograma Completo de Ingeniería ERP: Agrícola Bastián y Agrícola Pastoreña',
+                nav_dashboard: 'Dashboard Gerencial',
+                nav_gantt: 'Gantt & Detalle Cronograma',
+                nav_feedback: 'Observaciones y Solicitudes',
+                kpi_overall: 'Avance Global Proyecto',
+                kpi_click_schedule: 'Clic para ver cronograma',
+                kpi_structure: 'Total Fases / Requerimientos',
+                kpi_completed: 'Tareas Completadas (100%)',
+                kpi_filter_done: 'Clic para filtrar entregadas',
+                kpi_active_pending: 'En Ejecución / Pendientes',
+                kpi_inspect_active: 'Clic para inspeccionar activas',
+                exec_phases_title: 'Resumen Ejecutivo por Fases Macro',
+                exec_phases_sub: 'Haga clic sobre cualquier fase para profundizar directamente en sus requerimientos y tareas en el Diagrama de Gantt.',
+                gantt_expand_all: 'Expandir Todo',
+                gantt_only_phases: 'Solo Fases',
+                gantt_phases_reqs: 'Fases y Requerimientos',
+                gantt_tooltip_toggle: 'Tooltip (doble clic)',
+                filter_all: 'Todas las tareas',
+                filter_completed: 'Completadas (100%)',
+                filter_inprogress: 'En ejecución (1% - 99%)',
+                filter_pending: 'Pendientes (0%)',
+                search_placeholder: 'Filtrar por nombre o recurso...',
+                col_wbs: 'EDT (Estructura de Desglose del Trabajo)',
+                col_task: 'Nombre de Tarea',
+                col_dur: 'Dur.',
+                col_start: 'Comienzo',
+                col_finish: 'Fin',
+                tt_mode_manual: 'Resumen manual / Tarea manual',
+                tt_mode_auto: 'Programada automáticamente',
+                tt_wbs_prefix: 'EDT (Estructura de Desglose del Trabajo)',
+                tt_start: 'Comienzo de tarea:',
+                tt_finish: 'Fin de tarea:',
+                tt_duration: 'Duración:',
+                tt_percent: 'Avance completado:',
+                tt_resources: 'Recursos asignados:',
+                tt_no_resources: 'Sin asignar',
+                fb_form_title: 'Nueva Observación o Solicitud',
+                fb_form_sub: 'Registre observaciones por tarea, sugerencias o nuevos requerimientos.',
+                fb_project_label: 'Proyecto Activo',
+                fb_user_label: 'Persona Autorizada',
+                fb_user_placeholder: 'Nombre y cargo de quien reporta',
+                fb_task_label: 'Tarea / Requerimiento Asociado',
+                fb_task_general: 'Observación General del Proyecto',
+                fb_type_label: 'Tipo',
+                fb_type_task: 'Observación de Tarea',
+                fb_type_suggestion: 'Sugerencia',
+                fb_type_req: 'Nuevo Requerimiento',
+                fb_type_general: 'Observación General',
+                fb_priority_label: 'Importancia',
+                prio_low: 'Baja',
+                prio_med: 'Media',
+                prio_high: 'Alta',
+                prio_imm: 'Inmediata',
+                fb_detail_label: 'Detalle',
+                fb_detail_placeholder: 'Describa su observación o solicitud...',
+                fb_submit: 'Registrar en Bitácora',
+                fb_log_title: 'Bitácora de Observaciones y Solicitudes',
+                fb_log_sub: 'Registro cronológico de observaciones ingresadas para este proyecto.',
+                fb_empty: 'No hay observaciones registradas aún para este proyecto.',
+                date_start_short: 'Inicio',
+                date_finish_short: 'Fin',
+                tasks_registered_fmt: '{n} tareas ejecutables en total',
+                structure_fmt: '{p} Fases / {r} Reqs',
+                reqs_fmt: '{n} Requerimientos',
+                active_source_fmt: 'Activo: {src}',
+                prio_prefix: 'Importancia'
+            },
+            en: {
+                page_title: 'DGC Project Portal | DGC Tecnología Global, C.A.',
+                header_tagline: 'DGC Project Portal | Executive Governance & Project Management',
+                btn_home: 'Home',
+                btn_load_xml: 'Load XML',
+                status_waiting_xml: 'Awaiting XML file',
+                cover_badge: 'Advisory & Enterprise Architecture',
+                cover_desc: 'Strategic advisory, ERP engineering, and enterprise-scale project governance. Executive portal for XML schedule tracking and operational issue logging.',
+                cta_view_project: 'View project',
+                cta_view_project_arrow: 'View project →',
+                cta_gantt: 'Gantt Schedule',
+                hq_label: 'Corporate Headquarters',
+                hq_address: 'Calle 39 between Carreras 19 and Avenida 20, Centro Empresarial Mariana, Floor 3, Office 15. Barquisimeto, Lara State, Venezuela, Postal Code 3001.',
+                phone_label: 'Mobile Phone',
+                identity_label: 'Corporate Identity',
+                empty_title: 'XML file not found in the directory',
+                empty_cta: 'Browse and load project XML file',
+                empty_hint: 'Standard export: File > Save As > XML Format (*.xml)',
+                project_banner: 'Full ERP Engineering Schedule: Agrícola Bastián & Agrícola Pastoreña',
+                nav_dashboard: 'Executive Dashboard',
+                nav_gantt: 'Gantt & Schedule Details',
+                nav_feedback: 'Notes & Change Requests',
+                kpi_overall: 'Overall Project Progress',
+                kpi_click_schedule: 'Click to view schedule',
+                kpi_structure: 'Total Workstreams / Requirements',
+                kpi_completed: 'Completed Tasks (100%)',
+                kpi_filter_done: 'Click to filter completed',
+                kpi_active_pending: 'In Progress / Not Started',
+                kpi_inspect_active: 'Click to inspect active work',
+                exec_phases_title: 'Executive Summary by Workstream',
+                exec_phases_sub: 'Click any workstream to drill down directly into its requirements and tasks in the Gantt chart.',
+                gantt_expand_all: 'Expand All',
+                gantt_only_phases: 'Workstreams Only',
+                gantt_phases_reqs: 'Workstreams & Requirements',
+                gantt_tooltip_toggle: 'Tooltip (double-click)',
+                filter_all: 'All tasks',
+                filter_completed: 'Completed (100%)',
+                filter_inprogress: 'In progress (1% - 99%)',
+                filter_pending: 'Not started (0%)',
+                search_placeholder: 'Filter by task or assignee...',
+                col_wbs: 'WBS (Work Breakdown Structure)',
+                col_task: 'Task Name',
+                col_dur: 'Dur.',
+                col_start: 'Start',
+                col_finish: 'Finish',
+                tt_mode_manual: 'Manual summary / Manual task',
+                tt_mode_auto: 'Auto-scheduled',
+                tt_wbs_prefix: 'WBS (Work Breakdown Structure)',
+                tt_start: 'Task start:',
+                tt_finish: 'Task finish:',
+                tt_duration: 'Duration:',
+                tt_percent: 'Percent complete:',
+                tt_resources: 'Assigned resources:',
+                tt_no_resources: 'Unassigned',
+                fb_form_title: 'New Note or Change Request',
+                fb_form_sub: 'Log task-level observations, recommendations, or new scope requests.',
+                fb_project_label: 'Active Project',
+                fb_user_label: 'Authorized Stakeholder',
+                fb_user_placeholder: 'Name and title of reporter',
+                fb_task_label: 'Linked Task / Requirement',
+                fb_task_general: 'General Project Note',
+                fb_type_label: 'Type',
+                fb_type_task: 'Task Note',
+                fb_type_suggestion: 'Recommendation',
+                fb_type_req: 'Scope Request',
+                fb_type_general: 'General Note',
+                fb_priority_label: 'Severity',
+                prio_low: 'Low',
+                prio_med: 'Medium',
+                prio_high: 'High',
+                prio_imm: 'Critical',
+                fb_detail_label: 'Details',
+                fb_detail_placeholder: 'Describe your observation or request...',
+                fb_submit: 'Log Entry',
+                fb_log_title: 'Notes & Change Request Log',
+                fb_log_sub: 'Chronological record of entries submitted for this project.',
+                fb_empty: 'No entries logged for this project yet.',
+                date_start_short: 'Start',
+                date_finish_short: 'Finish',
+                tasks_registered_fmt: '{n} actionable tasks total',
+                structure_fmt: '{p} Phases / {r} Reqs',
+                reqs_fmt: '{n} Requirements',
+                active_source_fmt: 'Active: {src}',
+                prio_prefix: 'Severity'
+            }
+        };
+
+        function t(key) {
+            return (I18N[currentLang] && I18N[currentLang][key]) || I18N.es[key] || key;
+        }
+
+        function applyLanguage(lang) {
+            currentLang = (lang === 'en') ? 'en' : 'es';
+            localStorage.setItem('dgc_portal_lang', currentLang);
+            document.documentElement.lang = currentLang;
+            document.title = t('page_title');
+
+            const badge = document.getElementById('langBadgeText');
+            if (badge) badge.textContent = currentLang === 'es' ? 'EN' : 'ES';
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const k = el.getAttribute('data-i18n');
+                if (I18N[currentLang][k] !== undefined) {
+                    el.textContent = I18N[currentLang][k];
+                }
+            });
+
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const k = el.getAttribute('data-i18n-placeholder');
+                if (I18N[currentLang][k] !== undefined) {
+                    el.placeholder = I18N[currentLang][k];
+                }
+            });
+
+            if (parsedTasks.length > 0) {
+                document.getElementById('projectDatesBadge').textContent =
+                    t('date_start_short') + ': ' + formatDateShort(projectMeta.startDate) +
+                    ' | ' + t('date_finish_short') + ': ' + formatDateShort(projectMeta.endDate);
+                buildExecutiveDashboard();
+                renderGanttWorkspace();
+            }
+        }
+
+        function toggleLanguage() {
+            applyLanguage(currentLang === 'es' ? 'en' : 'es');
+        }
 
         window.onload = function () {
+            applyLanguage(currentLang);
             loadLocalDirectoryXML(LOCAL_XML_FILENAME);
         };
 
@@ -653,12 +873,13 @@
 
             const statusBadge = document.getElementById('xmlStatusBadge');
             statusBadge.className = 'hidden xl:flex items-center bg-emerald-500/10 border border-emerald-500/30 rounded-lg px-3 py-1.5 text-xs text-emerald-400';
-            document.getElementById('syncStatusText').textContent = 'Activo: ' + sourceLabel;
+            document.getElementById('syncStatusText').textContent = t('active_source_fmt').replace('{src}', sourceLabel);
 
             document.getElementById('projectMainTitle').textContent = projectMeta.title;
             document.getElementById('fbProjectName').value = projectMeta.title;
             document.getElementById('projectDatesBadge').textContent =
-                'Inicio: ' + formatDateShort(minDate) + ' | Fin: ' + formatDateShort(maxDate);
+                t('date_start_short') + ': ' + formatDateShort(minDate) +
+                ' | ' + t('date_finish_short') + ': ' + formatDateShort(maxDate);
 
             populateFeedbackTaskDropdown();
             buildExecutiveDashboard();
@@ -690,7 +911,9 @@
 
         function formatDateFull(dateObj) {
             if (!dateObj || isNaN(dateObj)) return '--/--/----';
-            const days = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+            const days = currentLang === 'en'
+                ? ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+                : ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
             return days[dateObj.getDay()] + ' ' + formatDateShort(dateObj);
         }
 
@@ -712,13 +935,17 @@
 
             document.getElementById('kpiOverallPct').textContent = overallPct + '%';
             document.getElementById('kpiOverallBar').style.width = overallPct + '%';
-            document.getElementById('kpiStructureCount').textContent = phases.length + ' Fases / ' + reqs.length + ' Reqs';
-            document.getElementById('kpiTotalTasksSub').textContent = leafTasks.length + ' tareas ejecutables en total';
+            document.getElementById('kpiStructureCount').textContent =
+                t('structure_fmt').replace('{p}', phases.length).replace('{r}', reqs.length);
+            document.getElementById('kpiTotalTasksSub').textContent =
+                t('tasks_registered_fmt').replace('{n}', leafTasks.length);
             document.getElementById('kpiCompletedTasks').textContent = String(completedCount);
             document.getElementById('kpiPendingTasks').textContent = inProgressCount + ' / ' + pendingCount;
 
             const grid = document.getElementById('executivePhasesGrid');
             grid.innerHTML = '';
+
+            const wbsTag = currentLang === 'en' ? 'WBS' : 'EDT';
 
             phases.forEach(phase => {
                 const subReqs = parsedTasks.filter(t => t.outlineLevel === 2 && t.outlineNumber.indexOf(phase.outlineNumber + '.') === 0);
@@ -727,7 +954,7 @@
                     '<div onclick="drillDownToPhase(\'' + escapeAttr(phase.uid) + '\')" class="bg-slate-900/90 hover:bg-slate-800 border border-slate-700 hover:border-blue-500/60 rounded-xl p-4 cursor-pointer transition flex flex-col justify-between">' +
                         '<div>' +
                             '<div class="flex items-center justify-between gap-2 mb-2">' +
-                                '<span class="bg-blue-600/20 text-blue-400 border border-blue-500/30 text-[11px] font-bold px-2 py-0.5 rounded">EDT ' + escapeHtml(phase.outlineNumber) + '</span>' +
+                                '<span class="bg-blue-600/20 text-blue-400 border border-blue-500/30 text-[11px] font-bold px-2 py-0.5 rounded">' + wbsTag + ' ' + escapeHtml(phase.outlineNumber) + '</span>' +
                                 '<span class="text-xs font-bold ' + pctClass + '">' + phase.percentComplete + '%</span>' +
                             '</div>' +
                             '<h4 class="text-sm font-bold text-white line-clamp-2 mb-2">' + escapeHtml(phase.name) + '</h4>' +
@@ -737,7 +964,7 @@
                                 '<div class="bg-gradient-to-r from-blue-500 to-emerald-400 h-1.5 rounded-full" style="width: ' + phase.percentComplete + '%"></div>' +
                             '</div>' +
                             '<div class="flex justify-between text-[11px] text-slate-400">' +
-                                '<span>' + subReqs.length + ' Requerimientos</span>' +
+                                '<span>' + t('reqs_fmt').replace('{n}', subReqs.length) + '</span>' +
                                 '<span>' + formatDateShort(phase.startDate) + ' - ' + formatDateShort(phase.finishDate) + '</span>' +
                             '</div>' +
                         '</div>' +
@@ -812,7 +1039,11 @@
             const dayWidthPx = 28;
             const totalWidthPx = totalDays * dayWidthPx;
 
-            const dayLetters = ['D', 'L', 'M', 'X', 'J', 'V', 'S'];
+            const dayLetters = currentLang === 'en'
+                ? ['S', 'M', 'T', 'W', 'T', 'F', 'S']
+                : ['D', 'L', 'M', 'X', 'J', 'V', 'S'];
+            const localeStr = currentLang === 'en' ? 'en-US' : 'es-ES';
+
             let weekHeadersHTML = '';
             let dayHeadersHTML = '';
 
@@ -822,7 +1053,7 @@
                 const isWeekend = (dayOfWeek === 0 || dayOfWeek === 6);
 
                 if (d % 7 === 0) {
-                    const weekLabel = curr.toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: '2-digit' });
+                    const weekLabel = curr.toLocaleDateString(localeStr, { day: '2-digit', month: 'short', year: '2-digit' });
                     weekHeadersHTML += '<div style="width: ' + (dayWidthPx * 7) + 'px" class="shrink-0 border-r border-slate-700 px-2 py-0.5 text-[10px] font-semibold text-slate-300 truncate">' + escapeHtml(weekLabel) + '</div>';
                 }
 
@@ -924,14 +1155,14 @@
             }
 
             const tt = document.getElementById('projectTooltip');
-            document.getElementById('ttMode').textContent = task.manual ? 'Resumen manual / Tarea manual' : 'Programada automáticamente';
-            document.getElementById('ttWbs').textContent = 'EDT ' + task.outlineNumber;
+            document.getElementById('ttMode').textContent = task.manual ? t('tt_mode_manual') : t('tt_mode_auto');
+            document.getElementById('ttWbs').textContent = t('tt_wbs_prefix') + ' ' + task.outlineNumber;
             document.getElementById('ttTitle').textContent = task.name;
             document.getElementById('ttStart').textContent = formatDateFull(task.startDate ? new Date(task.startDate) : null);
             document.getElementById('ttFinish').textContent = formatDateFull(task.finishDate ? new Date(task.finishDate) : null);
             document.getElementById('ttDuration').textContent = task.durationFormatted;
             document.getElementById('ttPercent').textContent = task.percentComplete + '%';
-            document.getElementById('ttResources').textContent = task.resources || 'Sin recursos asignados';
+            document.getElementById('ttResources').textContent = task.resources || t('tt_no_resources');
 
             tt.classList.remove('hidden');
 
@@ -956,11 +1187,12 @@
 
         function populateFeedbackTaskDropdown() {
             const select = document.getElementById('fbTaskRef');
-            select.innerHTML = '<option value="General">Observación General del Proyecto</option>';
-            parsedTasks.forEach(t => {
+            select.innerHTML = '<option value="General">' + escapeHtml(t('fb_task_general')) + '</option>';
+            const wbsTag = currentLang === 'en' ? 'WBS' : 'EDT';
+            parsedTasks.forEach(tTask => {
                 const opt = document.createElement('option');
-                opt.value = '[EDT ' + t.outlineNumber + '] ' + t.name;
-                opt.textContent = '[' + t.outlineNumber + '] ' + t.name.substring(0, 65);
+                opt.value = '[' + wbsTag + ' ' + tTask.outlineNumber + '] ' + tTask.name;
+                opt.textContent = '[' + tTask.outlineNumber + '] ' + tTask.name.substring(0, 65);
                 select.appendChild(opt);
             });
         }
@@ -974,7 +1206,7 @@
             const detail = document.getElementById('fbDetail').value;
 
             document.getElementById('feedbackEmptyMsg').classList.add('hidden');
-            const isHigh = priority === 'Inmediata' || priority === 'Alta';
+            const isHigh = priority === 'Inmediata' || priority === 'Alta' || priority === 'Critical' || priority === 'High';
             const badgeColor = isHigh
                 ? 'bg-amber-500/10 text-amber-400 border-amber-500/30'
                 : 'bg-blue-500/10 text-blue-400 border-blue-500/30';
@@ -986,7 +1218,7 @@
                             '<span class="text-xs font-bold text-white">' + escapeHtml(user) + '</span>' +
                             '<span class="text-[11px] text-blue-400 block">' + escapeHtml(taskRef) + '</span>' +
                         '</div>' +
-                        '<span class="' + badgeColor + ' border text-[10px] px-2 py-0.5 rounded font-semibold">Importancia: ' + escapeHtml(priority) + '</span>' +
+                        '<span class="' + badgeColor + ' border text-[10px] px-2 py-0.5 rounded font-semibold">' + escapeHtml(t('prio_prefix')) + ': ' + escapeHtml(priority) + '</span>' +
                     '</div>' +
                     '<p class="text-[11px] font-semibold text-slate-300 mb-1">' + escapeHtml(type) + '</p>' +
                     '<p class="text-xs text-slate-400">' + escapeHtml(detail) + '</p>' +
@@ -1023,3 +1255,9 @@
     </script>
 </body>
 </html>
+'''
+
+with open('index.html', 'w', encoding='utf-8') as f:
+    f.write(html_code)
+
+print('Wrote index.html, bytes:', len(html_code.encode('utf-8')))
