@@ -121,7 +121,7 @@ html_code = '''<!DOCTYPE html>
 
                     <button type="button" id="langToggleBtn" onclick="toggleLanguage()" title="Switch language / Cambiar idioma" class="bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 text-xs font-bold px-2.5 py-2 rounded-lg transition flex items-center gap-1.5 whitespace-nowrap shrink-0">
                         <i class="fa-solid fa-globe text-blue-400"></i>
-                        <span id="langBadgeText">ES | EN</span>
+                        <span id="langBadgeText">ES → EN</span>
                     </button>
 
                     <div id="xmlStatusBadge" class="hidden xl:flex items-center bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-400">
@@ -661,6 +661,44 @@ html_code = '''<!DOCTYPE html>
             }
         };
 
+        // Traducción inteligente de nombres provenientes del XML preservando nombres propios de empresas
+        function translateProjectTitle(text) {
+            if (!text || currentLang !== 'en') return text;
+            let out = String(text);
+
+            // Título principal del cronograma
+            out = out.replace(
+                /Cronograma Completo de (\d+) Fases de Ingeniería ERP\s*-\s*(Agrícola Basti[aá]n(?:\s*&\s*Agrícola Pastoreña)?)/i,
+                'Full $1-Phase ERP Engineering Schedule - $2'
+            );
+            out = out.replace(
+                /Cronograma Completo de Ingeniería ERP:\s*/i,
+                'Full ERP Engineering Schedule: '
+            );
+
+            // Prefijo FASE N:
+            out = out.replace(/\bFASE\s+(\d+)\s*:/gi, 'PHASE $1:');
+
+            // Términos de módulos y áreas (preservando nombres de empresas)
+            const termMap = [
+                [/Módulo Gerencial/gi, 'Management Module'],
+                [/Módulo Agropecuario/gi, 'Agribusiness Module'],
+                [/Sistema de Requisiciones Electrónicas Integrales/gi, 'Comprehensive Electronic Requisitions System'],
+                [/Recursos Humanos/gi, 'Human Resources'],
+                [/Maquinaria/gi, 'Machinery'],
+                [/Cierre Fiscal/gi, 'Fiscal Closing'],
+                [/Contabilidad/gi, 'Accounting'],
+                [/Compras/gi, 'Purchasing'],
+                [/Ingeniería ERP/gi, 'ERP Engineering'],
+                [/Cronograma Completo/gi, 'Full Schedule']
+            ];
+            termMap.forEach(([re, rep]) => {
+                out = out.replace(re, rep);
+            });
+
+            return out;
+        }
+
         function t(key) {
             return (I18N[currentLang] && I18N[currentLang][key]) || I18N.es[key] || key;
         }
@@ -689,6 +727,8 @@ html_code = '''<!DOCTYPE html>
             });
 
             if (parsedTasks.length > 0) {
+                document.getElementById('projectMainTitle').textContent = translateProjectTitle(projectMeta.title);
+                document.getElementById('fbProjectName').value = translateProjectTitle(projectMeta.title);
                 document.getElementById('projectDatesBadge').textContent =
                     t('date_start_short') + ': ' + formatDateShort(projectMeta.startDate) +
                     ' | ' + t('date_finish_short') + ': ' + formatDateShort(projectMeta.endDate);
@@ -880,8 +920,8 @@ html_code = '''<!DOCTYPE html>
             statusBadge.className = 'hidden xl:flex items-center bg-emerald-500/10 border border-emerald-500/30 rounded-lg px-3 py-1.5 text-xs text-emerald-400';
             document.getElementById('syncStatusText').textContent = t('active_source_fmt').replace('{src}', sourceLabel);
 
-            document.getElementById('projectMainTitle').textContent = projectMeta.title;
-            document.getElementById('fbProjectName').value = projectMeta.title;
+            document.getElementById('projectMainTitle').textContent = translateProjectTitle(projectMeta.title);
+            document.getElementById('fbProjectName').value = translateProjectTitle(projectMeta.title);
             document.getElementById('projectDatesBadge').textContent =
                 t('date_start_short') + ': ' + formatDateShort(minDate) +
                 ' | ' + t('date_finish_short') + ': ' + formatDateShort(maxDate);
@@ -955,6 +995,7 @@ html_code = '''<!DOCTYPE html>
             phases.forEach(phase => {
                 const subReqs = parsedTasks.filter(t => t.outlineLevel === 2 && t.outlineNumber.indexOf(phase.outlineNumber + '.') === 0);
                 const pctClass = phase.percentComplete === 100 ? 'text-emerald-400' : 'text-blue-400';
+                const displayPhaseName = translateProjectTitle(phase.name);
                 grid.innerHTML +=
                     '<div onclick="drillDownToPhase(\'' + escapeAttr(phase.uid) + '\')" class="bg-slate-900/90 hover:bg-slate-800 border border-slate-700 hover:border-blue-500/60 rounded-xl p-4 cursor-pointer transition flex flex-col justify-between">' +
                         '<div>' +
@@ -962,7 +1003,7 @@ html_code = '''<!DOCTYPE html>
                                 '<span class="bg-blue-600/20 text-blue-400 border border-blue-500/30 text-[11px] font-bold px-2 py-0.5 rounded">' + escapeHtml(wbsFullLabel) + ' ' + escapeHtml(phase.outlineNumber) + '</span>' +
                                 '<span class="text-xs font-bold ' + pctClass + '">' + phase.percentComplete + '%</span>' +
                             '</div>' +
-                            '<h4 class="text-sm font-bold text-white line-clamp-2 mb-2">' + escapeHtml(phase.name) + '</h4>' +
+                            '<h4 class="text-sm font-bold text-white line-clamp-2 mb-2">' + escapeHtml(displayPhaseName) + '</h4>' +
                         '</div>' +
                         '<div class="mt-3 pt-3 border-t border-slate-800">' +
                             '<div class="w-full bg-slate-800 rounded-full h-1.5 mb-2 overflow-hidden">' +
@@ -1073,11 +1114,13 @@ html_code = '''<!DOCTYPE html>
                 '</div>';
 
             parsedTasks.forEach((task, idx) => {
+                const displayName = translateProjectTitle(task.name);
                 if (!searchQuery && statusFilter === 'all') {
                     if (!isTaskVisible(task)) return;
                 } else {
                     const matchesText =
                         task.name.toLowerCase().indexOf(searchQuery) !== -1 ||
+                        displayName.toLowerCase().indexOf(searchQuery) !== -1 ||
                         task.resources.toLowerCase().indexOf(searchQuery) !== -1 ||
                         task.outlineNumber.indexOf(searchQuery) !== -1;
                     if (!matchesText) return;
@@ -1106,7 +1149,7 @@ html_code = '''<!DOCTYPE html>
 
                 tr.innerHTML =
                     '<td class="px-2 text-center font-mono text-[11px] text-slate-400 border-r border-slate-800/70">' + escapeHtml(task.outlineNumber) + '</td>' +
-                    '<td class="px-2.5 border-r border-slate-800/70 truncate max-w-[260px]" style="padding-left: ' + (indentPx + 8) + 'px">' + toggleBtn + '<span>' + escapeHtml(task.name) + '</span></td>' +
+                    '<td class="px-2.5 border-r border-slate-800/70 truncate max-w-[260px]" style="padding-left: ' + (indentPx + 8) + 'px">' + toggleBtn + '<span>' + escapeHtml(displayName) + '</span></td>' +
                     '<td class="px-2 text-right text-[11px] text-slate-400 border-r border-slate-800/70">' + escapeHtml(task.durationFormatted) + '</td>' +
                     '<td class="px-2 text-[11px] text-slate-400 border-r border-slate-800/70">' + formatDateShort(task.startDate) + '</td>' +
                     '<td class="px-2 text-[11px] text-slate-400 border-r border-slate-800/70">' + formatDateShort(task.finishDate) + '</td>' +
@@ -1162,7 +1205,7 @@ html_code = '''<!DOCTYPE html>
             const tt = document.getElementById('projectTooltip');
             document.getElementById('ttMode').textContent = task.manual ? t('tt_mode_manual') : t('tt_mode_auto');
             document.getElementById('ttWbs').textContent = t('tt_wbs_prefix') + ' ' + task.outlineNumber;
-            document.getElementById('ttTitle').textContent = task.name;
+            document.getElementById('ttTitle').textContent = translateProjectTitle(task.name);
             document.getElementById('ttStart').textContent = formatDateFull(task.startDate ? new Date(task.startDate) : null);
             document.getElementById('ttFinish').textContent = formatDateFull(task.finishDate ? new Date(task.finishDate) : null);
             document.getElementById('ttDuration').textContent = task.durationFormatted;
@@ -1195,9 +1238,10 @@ html_code = '''<!DOCTYPE html>
             select.innerHTML = '<option value="General">' + escapeHtml(t('fb_task_general')) + '</option>';
             const wbsTag = currentLang === 'en' ? 'WBS' : 'EDT';
             parsedTasks.forEach(tTask => {
+                const displayName = translateProjectTitle(tTask.name);
                 const opt = document.createElement('option');
-                opt.value = '[' + wbsTag + ' ' + tTask.outlineNumber + '] ' + tTask.name;
-                opt.textContent = '[' + tTask.outlineNumber + '] ' + tTask.name.substring(0, 65);
+                opt.value = '[' + wbsTag + ' ' + tTask.outlineNumber + '] ' + displayName;
+                opt.textContent = '[' + tTask.outlineNumber + '] ' + displayName.substring(0, 65);
                 select.appendChild(opt);
             });
         }
@@ -1232,7 +1276,7 @@ html_code = '''<!DOCTYPE html>
             const log = document.getElementById('feedbackLog');
             log.innerHTML = card + log.innerHTML;
             document.getElementById('feedbackForm').reset();
-            document.getElementById('fbProjectName').value = projectMeta.title;
+            document.getElementById('fbProjectName').value = translateProjectTitle(projectMeta.title);
         }
 
         function switchView(viewName) {
@@ -1262,7 +1306,8 @@ html_code = '''<!DOCTYPE html>
 </html>
 '''
 
-with open('index.html', 'w', encoding='utf-8') as f:
-    f.write(html_code.strip())
+clean_html = html_code.strip()
+with open('index-v2.html', 'w', encoding='utf-8') as f:
+    f.write(clean_html)
 
-print('Saved clean index.html, bytes:', len(html_code.strip().encode('utf-8')))
+print('OK', clean_html.startswith('<!DOCTYPE html>'), clean_html.endswith('</html>'), len(clean_html.encode('utf-8')))
