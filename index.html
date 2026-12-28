@@ -41,6 +41,12 @@
                 radial-gradient(circle at 15% 85%, rgba(148, 163, 184, 0.10), transparent 50%),
                 linear-gradient(180deg, #0B1220 0%, #0F172A 55%, #090E1A 100%);
         }
+        .task-highlight-review { background-color: rgba(245, 158, 11, 0.14) !important; border-left: 3px solid #F59E0B; }
+        .task-highlight-training { background-color: rgba(56, 189, 248, 0.14) !important; border-left: 3px solid #38BDF8; }
+        .task-highlight-milestone { background-color: rgba(16, 185, 129, 0.16) !important; border-left: 3px solid #10B981; }
+        .gantt-row-highlight-review { background-color: rgba(245, 158, 11, 0.10); }
+        .gantt-row-highlight-training { background-color: rgba(56, 189, 248, 0.10); }
+        .gantt-row-highlight-milestone { background-color: rgba(16, 185, 129, 0.12); }
     </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-blue-600 selection:text-white relative">
@@ -77,6 +83,10 @@
             <div id="ttResourceRow" class="pt-1.5 mt-1.5 border-t border-slate-800 flex flex-col">
                 <span class="text-slate-400 text-[10px] uppercase" data-i18n="tt_resources">Recursos asignados:</span>
                 <span id="ttResources" class="font-medium text-amber-300 mt-0.5">Sin asignar</span>
+            </div>
+            <div id="ttNotesRow" class="pt-1.5 mt-1.5 border-t border-slate-800 flex flex-col">
+                <span class="text-slate-400 text-[10px] uppercase" data-i18n="tt_notes_label">Notas:</span>
+                <span id="ttNotes" class="font-normal text-slate-200 mt-0.5 whitespace-pre-line break-words">Sin notas</span>
             </div>
         </div>
     </div>
@@ -304,6 +314,10 @@
                         <input type="checkbox" id="tooltipToggleCheck" checked onchange="onTooltipToggleChange()" class="w-4 h-4 text-blue-600 bg-slate-800 border-slate-600 rounded focus:ring-blue-500 cursor-pointer">
                         <label for="tooltipToggleCheck" class="text-xs font-medium text-slate-300 cursor-pointer select-none" data-i18n="gantt_tooltip_toggle">Tooltip (doble clic)</label>
                     </div>
+                    <div class="flex items-center space-x-2 bg-slate-900 border border-slate-700 px-3 py-1.5 rounded-lg">
+                        <input type="checkbox" id="ganttChartToggleCheck" checked onchange="onGanttChartToggleChange()" class="w-4 h-4 text-emerald-600 bg-slate-800 border-slate-600 rounded focus:ring-emerald-500 cursor-pointer">
+                        <label for="ganttChartToggleCheck" class="text-xs font-medium text-slate-300 cursor-pointer select-none" data-i18n="gantt_chart_toggle">Gráfico Gantt</label>
+                    </div>
                     <div class="flex flex-wrap items-center gap-2">
                         <select id="statusFilterSelect" onchange="renderGanttWorkspace()" class="bg-slate-900 border border-slate-700 text-xs text-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none">
                             <option value="all" data-i18n="filter_all">Todas las tareas</option>
@@ -314,8 +328,8 @@
                         <input type="text" id="ganttSearchInput" onkeyup="renderGanttWorkspace()" data-i18n-placeholder="search_placeholder" placeholder="Filtrar por nombre o recurso..." class="bg-slate-900 border border-slate-700 text-xs text-white px-3 py-1.5 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none w-48 sm:w-60">
                     </div>
                 </div>
-                <div class="bg-slate-900 border border-slate-700/90 rounded-xl shadow-2xl overflow-hidden flex flex-col lg:flex-row">
-                    <div class="w-full lg:w-[48%] border-b lg:border-b-0 lg:border-r border-slate-700 overflow-x-auto custom-scrollbar">
+                <div id="ganttSplitContainer" class="bg-slate-900 border border-slate-700/90 rounded-xl shadow-2xl overflow-hidden flex flex-col lg:flex-row">
+                    <div id="ganttTablePane" class="w-full lg:w-[48%] border-b lg:border-b-0 lg:border-r border-slate-700 overflow-x-auto custom-scrollbar">
                         <table class="w-full text-left border-collapse text-xs">
                             <thead>
                                 <tr class="bg-slate-800 text-slate-300 border-b border-slate-700 h-12 select-none">
@@ -471,6 +485,9 @@
                 tt_percent: 'Avance completado:',
                 tt_resources: 'Recursos asignados:',
                 tt_no_resources: 'Sin asignar',
+                tt_notes_label: 'Notas:',
+                tt_no_notes: 'Sin notas',
+                gantt_chart_toggle: 'Gráfico Gantt',
                 fb_form_title: 'Nueva Observación o Solicitud',
                 fb_form_sub: 'Registre observaciones por tarea, sugerencias o nuevos requerimientos.',
                 fb_project_label: 'Proyecto Activo',
@@ -564,6 +581,9 @@
                 tt_percent: 'Percent complete:',
                 tt_resources: 'Assigned resources:',
                 tt_no_resources: 'Unassigned',
+                tt_notes_label: 'Notes:',
+                tt_no_notes: 'No notes',
+                gantt_chart_toggle: 'Gantt Chart',
                 fb_form_title: 'New Note or Change Request',
                 fb_form_sub: 'Log task-level observations, recommendations, or new scope requests.',
                 fb_project_label: 'Active Project',
@@ -796,6 +816,8 @@
                 const outlineNumber = getTagVal(tNode, 'OutlineNumber') || id;
                 const summary = getTagVal(tNode, 'Summary') === '1';
                 const manual = getTagVal(tNode, 'Manual') === '1';
+                const milestone = getTagVal(tNode, 'Milestone') === '1';
+                const notes = getTagVal(tNode, 'Notes');
                 const startStr = getTagVal(tNode, 'Start');
                 const finishStr = getTagVal(tNode, 'Finish');
                 const durationStr = getTagVal(tNode, 'Duration');
@@ -810,8 +832,10 @@
                 if (finishDate && !isNaN(finishDate) && (!maxDate || finishDate > maxDate)) maxDate = finishDate;
 
                 const resourcesStr = assignmentMap[uid] ? assignmentMap[uid].join(';') : '';
+                const highlightType = detectTaskHighlight(name, notes, milestone);
                 parsedTasks.push({
-                    uid, id, name, outlineLevel, outlineNumber, summary, manual,
+                    uid, id, name, outlineLevel, outlineNumber, summary, manual, milestone, notes,
+                    highlightType,
                     startDate, finishDate,
                     durationFormatted: formatISODuration(durationStr),
                     percentComplete, resources: resourcesStr
@@ -1046,12 +1070,22 @@
                 const toggleBtn = task.summary ? '<button type="button" onclick="toggleNodeCollapse(\'' + escapeAttr(task.uid) + '\')" class="w-4 h-4 inline-flex items-center justify-center rounded hover:bg-slate-700 text-blue-400 mr-1.5 transition"><i class="fa-solid ' + (isCollapsed ? 'fa-plus-square' : 'fa-minus-square') + ' text-[11px]"></i></button>' : '<span class="inline-block w-4 mr-1.5"></span>';
                 const pctColor = task.percentComplete === 100 ? 'text-emerald-400' : (task.percentComplete > 0 ? 'text-blue-400' : 'text-slate-500');
 
+                const hlClass = task.highlightType === 'milestone' ? 'task-highlight-milestone'
+                    : (task.highlightType === 'training' ? 'task-highlight-training'
+                    : (task.highlightType === 'review' ? 'task-highlight-review' : ''));
+                const hlBadge = task.highlightType === 'milestone'
+                    ? '<span class="ml-1.5 inline-flex items-center px-1.5 py-0.2 rounded text-[9px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">HITO</span>'
+                    : (task.highlightType === 'training'
+                        ? '<span class="ml-1.5 inline-flex items-center px-1.5 py-0.2 rounded text-[9px] font-bold bg-sky-500/20 text-sky-300 border border-sky-400/40">CAP</span>'
+                        : (task.highlightType === 'review'
+                            ? '<span class="ml-1.5 inline-flex items-center px-1.5 py-0.2 rounded text-[9px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/40">REV</span>'
+                            : ''));
                 const tr = document.createElement('tr');
-                tr.className = rowBg + ' h-9 border-b border-slate-800/70 transition cursor-pointer';
+                tr.className = rowBg + ' ' + hlClass + ' h-9 border-b border-slate-800/70 transition cursor-pointer';
                 tr.ondblclick = function (e) { showProjectTooltip(e, task); };
                 tr.innerHTML =
                     '<td class="px-2 text-center font-mono text-[11px] text-slate-400 border-r border-slate-800/70">' + escapeHtml(task.outlineNumber) + '</td>' +
-                    '<td class="px-2.5 border-r border-slate-800/70 truncate max-w-[260px]" style="padding-left: ' + (indentPx + 8) + 'px">' + toggleBtn + '<span>' + escapeHtml(displayName) + '</span></td>' +
+                    '<td class="px-2.5 border-r border-slate-800/70 truncate max-w-[260px]" style="padding-left: ' + (indentPx + 8) + 'px">' + toggleBtn + '<span>' + escapeHtml(displayName) + '</span>' + hlBadge + '</td>' +
                     '<td class="px-2 text-right text-[11px] text-slate-400 border-r border-slate-800/70">' + escapeHtml(task.durationFormatted) + '</td>' +
                     '<td class="px-2 text-[11px] text-slate-400 border-r border-slate-800/70">' + formatDateShort(task.startDate) + '</td>' +
                     '<td class="px-2 text-[11px] text-slate-400 border-r border-slate-800/70">' + formatDateShort(task.finishDate) + '</td>' +
@@ -1063,16 +1097,52 @@
                     leftPx = Math.round(Math.max(0, (task.startDate - chartStart) / msPerDay) * dayWidthPx);
                     widthPx = Math.max(10, Math.round(Math.max(0.5, (task.finishDate - task.startDate) / msPerDay) * dayWidthPx));
                 }
+                const ganttRowHl = task.highlightType === 'milestone' ? 'gantt-row-highlight-milestone'
+                    : (task.highlightType === 'training' ? 'gantt-row-highlight-training'
+                    : (task.highlightType === 'review' ? 'gantt-row-highlight-review' : ''));
                 const barElementHTML = task.summary
                     ? '<div style="left: ' + leftPx + 'px; width: ' + widthPx + 'px" class="absolute top-3.5 ms-summary-bar cursor-pointer"></div>'
-                    : '<div style="left: ' + leftPx + 'px; width: ' + widthPx + 'px" class="absolute top-2 h-4 bg-blue-600/80 border border-blue-400/60 rounded-sm overflow-hidden shadow cursor-pointer"><div style="width: ' + task.percentComplete + '%" class="h-full bg-emerald-400"></div></div>';
+                    : (task.milestone
+                        ? '<div style="left: ' + leftPx + 'px" class="absolute top-2.5 w-3.5 h-3.5 rotate-45 bg-emerald-400 border-2 border-white shadow cursor-pointer"></div>'
+                        : '<div style="left: ' + leftPx + 'px; width: ' + widthPx + 'px" class="absolute top-2 h-4 bg-blue-600/80 border border-blue-400/60 rounded-sm overflow-hidden shadow cursor-pointer"><div style="width: ' + task.percentComplete + '%" class="h-full bg-emerald-400"></div></div>');
                 const resourceLabelHTML = task.resources
                     ? '<span style="left: ' + (leftPx + widthPx + 8) + 'px" class="absolute top-2 text-[11px] text-slate-300 whitespace-nowrap pointer-events-none">' + escapeHtml(task.resources) + '</span>'
                     : '';
 
-                ganttRowsHTML += '<div style="width: ' + totalWidthPx + 'px" ondblclick="showProjectTooltipByIndex(event, ' + idx + ')" class="h-9 border-b border-slate-800/70 relative hover:bg-slate-800/30 transition cursor-pointer">' + barElementHTML + resourceLabelHTML + '</div>';
+                ganttRowsHTML += '<div style="width: ' + totalWidthPx + 'px" ondblclick="showProjectTooltipByIndex(event, ' + idx + ')" class="h-9 border-b border-slate-800/70 ' + ganttRowHl + ' relative hover:bg-slate-800/30 transition cursor-pointer">' + barElementHTML + resourceLabelHTML + '</div>';
             });
             canvas.innerHTML = ganttRowsHTML;
+            onGanttChartToggleChange();
+        }
+
+        function detectTaskHighlight(name, notes, milestone) {
+            const text = (String(name || '') + ' ' + String(notes || '')).toLowerCase();
+            const hasTag = function(tag) {
+                return text.indexOf('[resaltar:' + tag + ']') !== -1 || text.indexOf('#' + tag) !== -1;
+            };
+            if (milestone || hasTag('hito') || hasTag('finiquito') || text.indexOf('acta de finiquito') !== -1 || text.indexOf('finiquito') !== -1) {
+                return 'milestone';
+            }
+            if (hasTag('entrenamiento') || text.indexOf('entrenamiento') !== -1 || text.indexOf('capacitación') !== -1 || text.indexOf('capacitacion') !== -1) {
+                return 'training';
+            }
+            if (hasTag('revision') || hasTag('revisión') || text.indexOf('revisión con los usuarios') !== -1 || text.indexOf('revision con los usuarios') !== -1 || text.indexOf('revisión usuario') !== -1 || text.indexOf('revision usuario') !== -1) {
+                return 'review';
+            }
+            return '';
+        }
+
+        function onGanttChartToggleChange() {
+            const check = document.getElementById('ganttChartToggleCheck');
+            const tablePane = document.getElementById('ganttTablePane');
+            const timelinePane = document.getElementById('ganttTimelineScroll');
+            const showChart = !check || check.checked;
+            if (timelinePane) timelinePane.classList.toggle('hidden', !showChart);
+            if (tablePane) {
+                tablePane.classList.toggle('lg:w-[48%]', showChart);
+                tablePane.classList.toggle('lg:border-r', showChart);
+                tablePane.classList.toggle('lg:w-full', !showChart);
+            }
         }
 
         function onTooltipToggleChange() {
@@ -1095,6 +1165,7 @@
             document.getElementById('ttDuration').textContent = task.durationFormatted;
             document.getElementById('ttPercent').textContent = task.percentComplete + '%';
             document.getElementById('ttResources').textContent = task.resources || t('tt_no_resources');
+            document.getElementById('ttNotes').textContent = (task.notes && task.notes.trim()) ? task.notes.trim() : t('tt_no_notes');
             tt.classList.remove('hidden');
             if (window.innerWidth < 640) {
                 tt.style.left = '50%'; tt.style.top = '50%'; tt.style.transform = 'translate(-50%, -50%)';
