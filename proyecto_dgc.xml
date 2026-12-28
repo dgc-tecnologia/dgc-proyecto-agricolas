@@ -6,7 +6,7 @@
 	<GUID>DDD6F9EA-8CDF-F111-8A82-4CBB583C5E14</GUID>
 	<Title>Cronograma Completo de 10 Fases de Ingeniería ERP - Agrícola Bastian (1,264 H/H)</Title>
 	<CreationDate>2026-11-09T13:27:00</CreationDate>
-	<LastSaved>2026-12-24T17:53:00</LastSaved>
+	<LastSaved>2026-12-28T18:37:00</LastSaved>
 	<ScheduleFromStart>1</ScheduleFromStart>
 	<StartDate>2026-11-16T08:00:00</StartDate>
 	<FinishDate>2027-03-01T08:00:00</FinishDate>
@@ -46,7 +46,7 @@
 	<MoveCompletedEndsForward>0</MoveCompletedEndsForward>
 	<BaselineForEarnedValue>0</BaselineForEarnedValue>
 	<AutoAddNewResourcesAndTasks>1</AutoAddNewResourcesAndTasks>
-	<CurrentDate>2026-12-24T08:00:00</CurrentDate>
+	<CurrentDate>2026-12-28T08:00:00</CurrentDate>
 	<MicrosoftProjectServerURL>1</MicrosoftProjectServerURL>
 	<Autolink>0</Autolink>
 	<NewTaskStartDate>0</NewTaskStartDate>
@@ -142,7 +142,6 @@
 		</Table>
 		<Table>
 			<Name>&amp;Uso</Name>
-			<IsCustomized>true</IsCustomized>
 		</Table>
 	</Tables>
 	<Maps/>
@@ -690,8 +689,8 @@
 			<RemainingWork>PT69H0M0S</RemainingWork>
 			<RemainingOvertimeCost>0</RemainingOvertimeCost>
 			<RemainingOvertimeWork>PT0H0M0S</RemainingOvertimeWork>
-			<ACWP>107300.00</ACWP>
-			<CV>-107300.00</CV>
+			<ACWP>101700.00</ACWP>
+			<CV>-101700.00</CV>
 			<ConstraintType>0</ConstraintType>
 			<CalendarUID>-1</CalendarUID>
 			<LevelAssignments>1</LevelAssignments>
@@ -775,8 +774,8 @@
 			<RemainingWork>PT69H0M0S</RemainingWork>
 			<RemainingOvertimeCost>0</RemainingOvertimeCost>
 			<RemainingOvertimeWork>PT0H0M0S</RemainingOvertimeWork>
-			<ACWP>107300.00</ACWP>
-			<CV>-107300.00</CV>
+			<ACWP>101700.00</ACWP>
+			<CV>-101700.00</CV>
 			<ConstraintType>0</ConstraintType>
 			<CalendarUID>-1</CalendarUID>
 			<LevelAssignments>1</LevelAssignments>
@@ -3086,11 +3085,11 @@ Contabilización Dinámica de Nómina: Construcción de cuentas por segmentos (p
 			<OutlineLevel>2</OutlineLevel>
 			<Priority>500</Priority>
 			<Start>2026-11-18T09:00:00</Start>
-			<Finish>2026-12-14T14:08:00</Finish>
-			<Duration>PT148H8M0S</Duration>
+			<Finish>2026-12-29T14:00:00</Finish>
+			<Duration>PT220H0M0S</Duration>
 			<ManualStart>2026-11-18T09:00:00</ManualStart>
-			<ManualFinish>2026-12-14T14:08:00</ManualFinish>
-			<ManualDuration>PT148H8M0S</ManualDuration>
+			<ManualFinish>2026-12-29T14:00:00</ManualFinish>
+			<ManualDuration>PT220H0M0S</ManualDuration>
 			<DurationFormat>53</DurationFormat>
 			<FreeformDurationFormat>53</FreeformDurationFormat>
 			<Work>PT83H0M0S</Work>
@@ -3109,9 +3108,9 @@ Contabilización Dinámica de Nómina: Construcción de cuentas por segmentos (p
 			<IsSubprojectReadOnly>0</IsSubprojectReadOnly>
 			<ExternalTask>0</ExternalTask>
 			<EarlyStart>2026-11-18T09:00:00</EarlyStart>
-			<EarlyFinish>2026-12-14T14:08:00</EarlyFinish>
+			<EarlyFinish>2026-12-29T14:00:00</EarlyFinish>
 			<LateStart>2026-11-18T09:00:00</LateStart>
-			<LateFinish>2026-12-14T14:08:00</LateFinish>
+			<LateFinish>2026-12-29T14:00:00</LateFinish>
 			<StartVariance>0</StartVariance>
 			<FinishVariance>0</FinishVariance>
 			<WorkVariance>4980000.00</WorkVariance>
@@ -3127,8 +3126,8 @@ Contabilización Dinámica de Nómina: Construcción de cuentas por segmentos (p
 			<OvertimeCost>0</OvertimeCost>
 			<OvertimeWork>PT0H0M0S</OvertimeWork>
 			<ActualStart>2026-11-18T09:00:00</ActualStart>
-			<ActualFinish>2026-12-14T14:08:00</ActualFinish>
-			<ActualDuration>PT148H8M0S</ActualDuration>
+			<ActualFinish>2026-12-29T14:00:00</ActualFinish>
+			<ActualDuration>PT220H0M0S</ActualDuration>
 			<ActualCost>30100</ActualCost>
 			<ActualOvertimeCost>0</ActualOvertimeCost>
 			<ActualWork>PT83H0M0S</ActualWork>
@@ -3139,8 +3138,8 @@ Contabilización Dinámica de Nómina: Construcción de cuentas por segmentos (p
 			<RemainingWork>PT0H0M0S</RemainingWork>
 			<RemainingOvertimeCost>0</RemainingOvertimeCost>
 			<RemainingOvertimeWork>PT0H0M0S</RemainingOvertimeWork>
-			<ACWP>30100.00</ACWP>
-			<CV>-30100.00</CV>
+			<ACWP>27300.00</ACWP>
+			<CV>-27300.00</CV>
 			<ConstraintType>0</ConstraintType>
 			<CalendarUID>-1</CalendarUID>
 			<LevelAssignments>1</LevelAssignments>
@@ -4412,17 +4411,17 @@ Contabilización Dinámica de Nómina: Construcción de cuentas por segmentos (p
 			<OutlineNumber>1.3.6</OutlineNumber>
 			<OutlineLevel>3</OutlineLevel>
 			<Priority>500</Priority>
-			<Start>2026-12-11T16:08:00</Start>
-			<Finish>2026-12-14T09:08:00</Finish>
+			<Start>2026-12-29T11:00:00</Start>
+			<Finish>2026-12-29T14:00:00</Finish>
 			<Duration>PT2H0M0S</Duration>
-			<ManualStart>2026-12-11T16:08:00</ManualStart>
-			<ManualFinish>2026-12-14T09:08:00</ManualFinish>
+			<ManualStart>2026-12-29T11:00:00</ManualStart>
+			<ManualFinish>2026-12-29T14:00:00</ManualFinish>
 			<ManualDuration>PT2H0M0S</ManualDuration>
 			<DurationFormat>7</DurationFormat>
 			<FreeformDurationFormat>7</FreeformDurationFormat>
 			<Work>PT2H0M0S</Work>
-			<Stop>2026-12-14T09:08:00</Stop>
-			<Resume>2026-12-14T09:08:00</Resume>
+			<Stop>2026-12-29T14:00:00</Stop>
+			<Resume>2026-12-29T14:00:00</Resume>
 			<ResumeValid>0</ResumeValid>
 			<EffortDriven>1</EffortDriven>
 			<Recurring>0</Recurring>
@@ -4435,10 +4434,10 @@ Contabilización Dinámica de Nómina: Construcción de cuentas por segmentos (p
 			<IsSubproject>0</IsSubproject>
 			<IsSubprojectReadOnly>0</IsSubprojectReadOnly>
 			<ExternalTask>0</ExternalTask>
-			<EarlyStart>2026-12-11T16:08:00</EarlyStart>
-			<EarlyFinish>2026-12-14T09:08:00</EarlyFinish>
-			<LateStart>2026-12-11T16:08:00</LateStart>
-			<LateFinish>2026-12-14T09:08:00</LateFinish>
+			<EarlyStart>2026-12-29T11:00:00</EarlyStart>
+			<EarlyFinish>2026-12-29T14:00:00</EarlyFinish>
+			<LateStart>2026-12-29T11:00:00</LateStart>
+			<LateFinish>2026-12-29T14:00:00</LateFinish>
 			<StartVariance>0</StartVariance>
 			<FinishVariance>0</FinishVariance>
 			<WorkVariance>120000.00</WorkVariance>
@@ -4453,8 +4452,8 @@ Contabilización Dinámica de Nómina: Construcción de cuentas por segmentos (p
 			<Cost>2800</Cost>
 			<OvertimeCost>0</OvertimeCost>
 			<OvertimeWork>PT0H0M0S</OvertimeWork>
-			<ActualStart>2026-12-11T16:08:00</ActualStart>
-			<ActualFinish>2026-12-14T09:08:00</ActualFinish>
+			<ActualStart>2026-12-29T11:00:00</ActualStart>
+			<ActualFinish>2026-12-29T14:00:00</ActualFinish>
 			<ActualDuration>PT2H0M0S</ActualDuration>
 			<ActualCost>2800</ActualCost>
 			<ActualOvertimeCost>0</ActualOvertimeCost>
@@ -4466,8 +4465,8 @@ Contabilización Dinámica de Nómina: Construcción de cuentas por segmentos (p
 			<RemainingWork>PT0H0M0S</RemainingWork>
 			<RemainingOvertimeCost>0</RemainingOvertimeCost>
 			<RemainingOvertimeWork>PT0H0M0S</RemainingOvertimeWork>
-			<ACWP>2800.00</ACWP>
-			<CV>-2800.00</CV>
+			<ACWP>0.00</ACWP>
+			<CV>0.00</CV>
 			<ConstraintType>0</ConstraintType>
 			<CalendarUID>-1</CalendarUID>
 			<LevelAssignments>1</LevelAssignments>
@@ -4475,6 +4474,7 @@ Contabilización Dinámica de Nómina: Construcción de cuentas por segmentos (p
 			<LevelingDelay>0</LevelingDelay>
 			<LevelingDelayFormat>8</LevelingDelayFormat>
 			<IgnoreResourceCalendar>0</IgnoreResourceCalendar>
+			<Notes>Estamos a la espera que los usuarios nos confirmen disponibilidad de tiempo para revisar varios requerimientos ya terminados, incluido este.De igual forma seguimos en el avance de los requerimientos pendientes.</Notes>
 			<HideBar>0</HideBar>
 			<Rollup>0</Rollup>
 			<BCWS>0.00</BCWS>
@@ -4493,154 +4493,10 @@ Contabilización Dinámica de Nómina: Construcción de cuentas por segmentos (p
 			<TimephasedData>
 				<Type>11</Type>
 				<UID>8</UID>
-				<Start>2026-12-11T16:08:00</Start>
-				<Finish>2026-12-12T16:08:00</Finish>
+				<Start>2026-12-29T11:00:00</Start>
+				<Finish>2026-12-29T14:00:00</Finish>
 				<Unit>2</Unit>
-				<Value>43.33</Value>
-			</TimephasedData>
-			<TimephasedData>
-				<Type>11</Type>
-				<UID>8</UID>
-				<Start>2026-12-12T16:08:00</Start>
-				<Finish>2026-12-13T16:08:00</Finish>
-				<Unit>2</Unit>
-				<Value>32768</Value>
-			</TimephasedData>
-			<TimephasedData>
-				<Type>11</Type>
-				<UID>8</UID>
-				<Start>2026-12-13T16:08:00</Start>
-				<Finish>2026-12-13T17:08:00</Finish>
-				<Unit>1</Unit>
-				<Value>32768</Value>
-			</TimephasedData>
-			<TimephasedData>
-				<Type>11</Type>
-				<UID>8</UID>
-				<Start>2026-12-13T17:08:00</Start>
-				<Finish>2026-12-13T18:08:00</Finish>
-				<Unit>1</Unit>
-				<Value>32768</Value>
-			</TimephasedData>
-			<TimephasedData>
-				<Type>11</Type>
-				<UID>8</UID>
-				<Start>2026-12-13T18:08:00</Start>
-				<Finish>2026-12-13T19:08:00</Finish>
-				<Unit>1</Unit>
-				<Value>32768</Value>
-			</TimephasedData>
-			<TimephasedData>
-				<Type>11</Type>
-				<UID>8</UID>
-				<Start>2026-12-13T19:08:00</Start>
-				<Finish>2026-12-13T20:08:00</Finish>
-				<Unit>1</Unit>
-				<Value>32768</Value>
-			</TimephasedData>
-			<TimephasedData>
-				<Type>11</Type>
-				<UID>8</UID>
-				<Start>2026-12-13T20:08:00</Start>
-				<Finish>2026-12-13T21:08:00</Finish>
-				<Unit>1</Unit>
-				<Value>32768</Value>
-			</TimephasedData>
-			<TimephasedData>
-				<Type>11</Type>
-				<UID>8</UID>
-				<Start>2026-12-13T21:08:00</Start>
-				<Finish>2026-12-13T22:08:00</Finish>
-				<Unit>1</Unit>
-				<Value>32768</Value>
-			</TimephasedData>
-			<TimephasedData>
-				<Type>11</Type>
-				<UID>8</UID>
-				<Start>2026-12-13T22:08:00</Start>
-				<Finish>2026-12-13T23:08:00</Finish>
-				<Unit>1</Unit>
-				<Value>32768</Value>
-			</TimephasedData>
-			<TimephasedData>
-				<Type>11</Type>
-				<UID>8</UID>
-				<Start>2026-12-13T23:08:00</Start>
-				<Finish>2026-12-14T00:08:00</Finish>
-				<Unit>1</Unit>
-				<Value>32768</Value>
-			</TimephasedData>
-			<TimephasedData>
-				<Type>11</Type>
-				<UID>8</UID>
-				<Start>2026-12-14T00:08:00</Start>
-				<Finish>2026-12-14T01:08:00</Finish>
-				<Unit>1</Unit>
-				<Value>32768</Value>
-			</TimephasedData>
-			<TimephasedData>
-				<Type>11</Type>
-				<UID>8</UID>
-				<Start>2026-12-14T01:08:00</Start>
-				<Finish>2026-12-14T02:08:00</Finish>
-				<Unit>1</Unit>
-				<Value>32768</Value>
-			</TimephasedData>
-			<TimephasedData>
-				<Type>11</Type>
-				<UID>8</UID>
-				<Start>2026-12-14T02:08:00</Start>
-				<Finish>2026-12-14T03:08:00</Finish>
-				<Unit>1</Unit>
-				<Value>32768</Value>
-			</TimephasedData>
-			<TimephasedData>
-				<Type>11</Type>
-				<UID>8</UID>
-				<Start>2026-12-14T03:08:00</Start>
-				<Finish>2026-12-14T04:08:00</Finish>
-				<Unit>1</Unit>
-				<Value>32768</Value>
-			</TimephasedData>
-			<TimephasedData>
-				<Type>11</Type>
-				<UID>8</UID>
-				<Start>2026-12-14T04:08:00</Start>
-				<Finish>2026-12-14T05:08:00</Finish>
-				<Unit>1</Unit>
-				<Value>32768</Value>
-			</TimephasedData>
-			<TimephasedData>
-				<Type>11</Type>
-				<UID>8</UID>
-				<Start>2026-12-14T05:08:00</Start>
-				<Finish>2026-12-14T06:08:00</Finish>
-				<Unit>1</Unit>
-				<Value>32768</Value>
-			</TimephasedData>
-			<TimephasedData>
-				<Type>11</Type>
-				<UID>8</UID>
-				<Start>2026-12-14T06:08:00</Start>
-				<Finish>2026-12-14T07:08:00</Finish>
-				<Unit>1</Unit>
-				<Value>32768</Value>
-			</TimephasedData>
-			<TimephasedData>
-				<Type>11</Type>
-				<UID>8</UID>
-				<Start>2026-12-14T07:08:00</Start>
-				<Finish>2026-12-14T08:08:00</Finish>
-				<Unit>1</Unit>
-				<Value>6.67</Value>
-			</TimephasedData>
-			<TimephasedData>
-				<Type>11</Type>
-				<UID>8</UID>
-				<Start>2026-12-14T08:08:00</Start>
-				<Finish>2026-12-14T09:08:00</Finish>
-				<Unit>1</Unit>
-				<Value>50</Value>
+				<Value>100</Value>
 			</TimephasedData>
 		</Task>
 		<Task>
@@ -9050,8 +8906,8 @@ Contabilización Dinámica de Nómina: Construcción de cuentas por segmentos (p
 			<RemainingWork>PT0H0M0S</RemainingWork>
 			<RemainingOvertimeCost>0</RemainingOvertimeCost>
 			<RemainingOvertimeWork>PT0H0M0S</RemainingOvertimeWork>
-			<ACWP>14000.00</ACWP>
-			<CV>-14000.00</CV>
+			<ACWP>11200.00</ACWP>
+			<CV>-11200.00</CV>
 			<ConstraintType>0</ConstraintType>
 			<CalendarUID>-1</CalendarUID>
 			<LevelAssignments>1</LevelAssignments>
@@ -9221,8 +9077,8 @@ Contabilización Dinámica de Nómina: Construcción de cuentas por segmentos (p
 			<RemainingWork>PT0H0M0S</RemainingWork>
 			<RemainingOvertimeCost>0</RemainingOvertimeCost>
 			<RemainingOvertimeWork>PT0H0M0S</RemainingOvertimeWork>
-			<ACWP>2800.00</ACWP>
-			<CV>-2800.00</CV>
+			<ACWP>0.00</ACWP>
+			<CV>0.00</CV>
 			<ConstraintType>0</ConstraintType>
 			<CalendarUID>-1</CalendarUID>
 			<LevelAssignments>1</LevelAssignments>
@@ -37145,8 +37001,8 @@ Contabilización Dinámica de Nómina: Construcción de cuentas por segmentos (p
 			<WorkVariance>5760000.00</WorkVariance>
 			<CostVariance>68100</CostVariance>
 			<SV>0.00</SV>
-			<CV>-51300.00</CV>
-			<ACWP>51300.00</ACWP>
+			<CV>-45700.00</CV>
+			<ACWP>45700.00</ACWP>
 			<CalendarUID>5</CalendarUID>
 			<BCWS>0.00</BCWS>
 			<BCWP>0.00</BCWP>
@@ -39466,7 +39322,7 @@ Contabilización Dinámica de Nómina: Construcción de cuentas por segmentos (p
 			<CostRateTable>0</CostRateTable>
 			<RateScale>0</RateScale>
 			<CostVariance>0</CostVariance>
-			<CV>-0.00</CV>
+			<CV>0.00</CV>
 			<Delay>0</Delay>
 			<Finish>2026-12-28T10:00:00</Finish>
 			<FinishVariance>0</FinishVariance>
@@ -39496,7 +39352,7 @@ Contabilización Dinámica de Nómina: Construcción de cuentas por segmentos (p
 			<Work>PT1H30M0S</Work>
 			<WorkContour>0</WorkContour>
 			<BCWS>0.00</BCWS>
-			<BCWP>-0.00</BCWP>
+			<BCWP>0.00</BCWP>
 			<BookingType>0</BookingType>
 			<CreationDate>2026-11-09T13:27:00</CreationDate>
 			<BudgetCost>0</BudgetCost>
@@ -39528,7 +39384,7 @@ Contabilización Dinámica de Nómina: Construcción de cuentas por segmentos (p
 			<CostRateTable>0</CostRateTable>
 			<RateScale>0</RateScale>
 			<CostVariance>0</CostVariance>
-			<CV>-0.00</CV>
+			<CV>0.00</CV>
 			<Delay>0</Delay>
 			<Finish>2026-12-28T11:00:00</Finish>
 			<FinishVariance>0</FinishVariance>
@@ -39558,7 +39414,7 @@ Contabilización Dinámica de Nómina: Construcción de cuentas por segmentos (p
 			<Work>PT2H0M0S</Work>
 			<WorkContour>0</WorkContour>
 			<BCWS>0.00</BCWS>
-			<BCWP>-0.00</BCWP>
+			<BCWP>0.00</BCWP>
 			<BookingType>0</BookingType>
 			<CreationDate>2026-11-09T13:27:00</CreationDate>
 			<BudgetCost>0</BudgetCost>
@@ -39589,7 +39445,7 @@ Contabilización Dinámica de Nómina: Construcción de cuentas por segmentos (p
 			<CostRateTable>0</CostRateTable>
 			<RateScale>0</RateScale>
 			<CostVariance>0</CostVariance>
-			<CV>-0.00</CV>
+			<CV>0.00</CV>
 			<Delay>0</Delay>
 			<Finish>2026-12-28T12:00:00</Finish>
 			<FinishVariance>0</FinishVariance>
@@ -39619,7 +39475,7 @@ Contabilización Dinámica de Nómina: Construcción de cuentas por segmentos (p
 			<Work>PT10H0M0S</Work>
 			<WorkContour>0</WorkContour>
 			<BCWS>0.00</BCWS>
-			<BCWP>-0.00</BCWP>
+			<BCWP>0.00</BCWP>
 			<BookingType>0</BookingType>
 			<CreationDate>2026-11-09T13:27:00</CreationDate>
 			<BudgetCost>0</BudgetCost>
@@ -54197,20 +54053,20 @@ Contabilización Dinámica de Nómina: Construcción de cuentas por segmentos (p
 			<ResourceUID>2</ResourceUID>
 			<PercentWorkComplete>100</PercentWorkComplete>
 			<ActualCost>2800</ActualCost>
-			<ActualFinish>2026-12-14T09:08:00</ActualFinish>
+			<ActualFinish>2026-12-29T14:00:00</ActualFinish>
 			<ActualOvertimeCost>0</ActualOvertimeCost>
 			<ActualOvertimeWork>PT0H0M0S</ActualOvertimeWork>
-			<ActualStart>2026-12-11T16:08:00</ActualStart>
+			<ActualStart>2026-12-29T11:00:00</ActualStart>
 			<ActualWork>PT2H0M0S</ActualWork>
-			<ACWP>2800.00</ACWP>
+			<ACWP>0.00</ACWP>
 			<Confirmed>0</Confirmed>
 			<Cost>2800</Cost>
 			<CostRateTable>0</CostRateTable>
 			<RateScale>0</RateScale>
 			<CostVariance>2800</CostVariance>
-			<CV>-2800.00</CV>
+			<CV>-0.00</CV>
 			<Delay>0</Delay>
-			<Finish>2026-12-14T09:08:00</Finish>
+			<Finish>2026-12-29T14:00:00</Finish>
 			<FinishVariance>0</FinishVariance>
 			<WorkVariance>120000.00</WorkVariance>
 			<HasFixedRateUnits>1</HasFixedRateUnits>
@@ -54228,9 +54084,9 @@ Contabilización Dinámica de Nómina: Construcción de cuentas por segmentos (p
 			<RemainingOvertimeWork>PT0H0M0S</RemainingOvertimeWork>
 			<RemainingWork>PT0H0M0S</RemainingWork>
 			<ResponsePending>0</ResponsePending>
-			<Start>2026-12-11T16:08:00</Start>
-			<Stop>2026-12-14T09:08:00</Stop>
-			<Resume>2026-12-14T09:08:00</Resume>
+			<Start>2026-12-29T11:00:00</Start>
+			<Stop>2026-12-29T14:00:00</Stop>
+			<Resume>2026-12-29T14:00:00</Resume>
 			<StartVariance>0</StartVariance>
 			<Units>1</Units>
 			<UpdateNeeded>0</UpdateNeeded>
@@ -54238,7 +54094,7 @@ Contabilización Dinámica de Nómina: Construcción de cuentas por segmentos (p
 			<Work>PT2H0M0S</Work>
 			<WorkContour>0</WorkContour>
 			<BCWS>0.00</BCWS>
-			<BCWP>0.00</BCWP>
+			<BCWP>-0.00</BCWP>
 			<BookingType>0</BookingType>
 			<CreationDate>2026-11-16T14:11:00</CreationDate>
 			<BudgetCost>0</BudgetCost>
@@ -54246,26 +54102,10 @@ Contabilización Dinámica de Nómina: Construcción de cuentas por segmentos (p
 			<TimephasedData>
 				<Type>2</Type>
 				<UID>422</UID>
-				<Start>2026-12-11T16:08:00</Start>
-				<Finish>2026-12-12T16:08:00</Finish>
+				<Start>2026-12-29T11:00:00</Start>
+				<Finish>2026-12-29T14:00:00</Finish>
 				<Unit>1</Unit>
-				<Value>PT0H52M0S</Value>
-			</TimephasedData>
-			<TimephasedData>
-				<Type>2</Type>
-				<UID>422</UID>
-				<Start>2026-12-12T16:08:00</Start>
-				<Finish>2026-12-14T08:00:00</Finish>
-				<Unit>1</Unit>
-				<Value>PT0H0M0S</Value>
-			</TimephasedData>
-			<TimephasedData>
-				<Type>2</Type>
-				<UID>422</UID>
-				<Start>2026-12-14T08:00:00</Start>
-				<Finish>2026-12-14T09:08:00</Finish>
-				<Unit>1</Unit>
-				<Value>PT1H8M0S</Value>
+				<Value>PT2H0M0S</Value>
 			</TimephasedData>
 		</Assignment>
 		<Assignment>
@@ -56094,13 +55934,13 @@ Contabilización Dinámica de Nómina: Construcción de cuentas por segmentos (p
 			<ActualOvertimeWork>PT0H0M0S</ActualOvertimeWork>
 			<ActualStart>2026-11-24T08:00:00</ActualStart>
 			<ActualWork>PT0H0M0S</ActualWork>
-			<ACWP>2800.00</ACWP>
+			<ACWP>0.00</ACWP>
 			<Confirmed>0</Confirmed>
 			<Cost>2800</Cost>
 			<CostRateTable>0</CostRateTable>
 			<RateScale>0</RateScale>
 			<CostVariance>2800</CostVariance>
-			<CV>-2800.00</CV>
+			<CV>0.00</CV>
 			<Delay>0</Delay>
 			<Finish>2026-11-24T08:00:00</Finish>
 			<FinishVariance>0</FinishVariance>
