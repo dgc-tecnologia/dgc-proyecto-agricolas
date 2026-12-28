@@ -42,18 +42,30 @@
                 linear-gradient(180deg, #0B1220 0%, #0F172A 55%, #090E1A 100%);
         }
         .task-highlight-milestone {
-            background-color: rgba(20, 184, 166, 0.16) !important;
-            border-left: 3px solid #2DD4BF;
+            background-color: rgba(20, 184, 166, 0.30) !important;
+            border-left: 4px solid #14B8A6 !important;
+            box-shadow: inset 0 0 0 1px rgba(45, 212, 191, 0.25);
+        }
+        .task-highlight-milestone td {
+            background-color: rgba(20, 184, 166, 0.28) !important;
+            color: #F0FDFA !important;
         }
         .task-highlight-callout {
-            background-color: rgba(217, 179, 95, 0.16) !important;
-            border-left: 3px solid #D9B35F;
+            background-color: rgba(234, 179, 8, 0.28) !important;
+            border-left: 4px solid #FACC15 !important;
+            box-shadow: inset 0 0 0 1px rgba(250, 204, 21, 0.28);
+        }
+        .task-highlight-callout td {
+            background-color: rgba(234, 179, 8, 0.26) !important;
+            color: #FEFCE8 !important;
         }
         .gantt-row-highlight-milestone {
-            background-color: rgba(20, 184, 166, 0.11);
+            background-color: rgba(20, 184, 166, 0.24) !important;
+            box-shadow: inset 0 1px 0 rgba(45, 212, 191, 0.20), inset 0 -1px 0 rgba(45, 212, 191, 0.20);
         }
         .gantt-row-highlight-callout {
-            background-color: rgba(217, 179, 95, 0.11);
+            background-color: rgba(234, 179, 8, 0.24) !important;
+            box-shadow: inset 0 1px 0 rgba(250, 204, 21, 0.22), inset 0 -1px 0 rgba(250, 204, 21, 0.22);
         }
         .gantt-bar-label {
             position: absolute;
@@ -1112,9 +1124,9 @@
                 const hlClass = task.highlightType === 'milestone' ? 'task-highlight-milestone'
                     : (task.highlightType === 'callout' ? 'task-highlight-callout' : '');
                 const hlBadge = task.highlightType === 'milestone'
-                    ? '<span class="ml-1.5 inline-flex items-center px-1.5 py-0.2 rounded text-[9px] font-bold bg-teal-500/20 text-teal-200 border border-teal-400/40">HITO</span>'
+                    ? '<span class="ml-1.5 inline-flex items-center px-1.5 py-0.2 rounded text-[9px] font-bold bg-teal-400/35 text-teal-50 border border-teal-300/80">HITO</span>'
                     : (task.highlightType === 'callout'
-                        ? '<span class="ml-1.5 inline-flex items-center px-1.5 py-0.2 rounded text-[9px] font-bold bg-amber-400/20 text-amber-200 border border-amber-300/40">DESTACADO</span>'
+                        ? '<span class="ml-1.5 inline-flex items-center px-1.5 py-0.2 rounded text-[9px] font-bold bg-yellow-400/30 text-yellow-100 border border-yellow-300/70">DESTACADO</span>'
                         : '');
                 const tr = document.createElement('tr');
                 tr.className = rowBg + ' ' + hlClass + ' h-10 border-b border-slate-800/70 transition cursor-pointer';
@@ -1142,7 +1154,7 @@
                     ? barDatesOverlay + '<div style="left: ' + leftPx + 'px; width: ' + widthPx + 'px" class="absolute top-4 ms-summary-bar cursor-pointer"></div>'
                     : (task.milestone
                         ? barDatesOverlay + '<div style="left: ' + leftPx + 'px" class="absolute top-3 w-3.5 h-3.5 rotate-45 bg-teal-400 border-2 border-slate-100 shadow cursor-pointer"></div>'
-                        : barDatesOverlay + '<div style="left: ' + leftPx + 'px; width: ' + widthPx + 'px" class="absolute top-3 h-4 ' + (task.highlightType === 'callout' ? 'bg-amber-600/80 border border-amber-300/60' : 'bg-blue-600/80 border border-blue-400/60') + ' rounded-sm overflow-hidden shadow cursor-pointer"><div style="width: ' + task.percentComplete + '%" class="h-full ' + (task.highlightType === 'callout' ? 'bg-amber-300' : 'bg-emerald-400') + '"></div></div>');
+                        : barDatesOverlay + '<div style="left: ' + leftPx + 'px; width: ' + widthPx + 'px" class="absolute top-3 h-4 ' + (task.highlightType === 'callout' ? 'bg-yellow-500/85 border border-yellow-200/80' : 'bg-blue-600/80 border border-blue-400/60') + ' rounded-sm overflow-hidden shadow cursor-pointer"><div style="width: ' + task.percentComplete + '%" class="h-full ' + (task.highlightType === 'callout' ? 'bg-yellow-200' : 'bg-emerald-400') + '"></div></div>');
                 const resourceLabelHTML = task.resources
                     ? '<span style="left: ' + (leftPx + widthPx + 8) + 'px" class="absolute top-3 text-[11px] text-slate-300 whitespace-nowrap pointer-events-none">' + escapeHtml(task.resources) + '</span>'
                     : '';
