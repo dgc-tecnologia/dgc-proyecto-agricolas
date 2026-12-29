@@ -6,7 +6,7 @@
 	<GUID>DDD6F9EA-8CDF-F111-8A82-4CBB583C5E14</GUID>
 	<Title>Cronograma Completo de 10 Fases de Ingeniería ERP - Agrícola Bastian (1,264 H/H)</Title>
 	<CreationDate>2026-11-09T13:27:00</CreationDate>
-	<LastSaved>2026-12-28T20:00:00</LastSaved>
+	<LastSaved>2026-12-29T00:30:00</LastSaved>
 	<ScheduleFromStart>1</ScheduleFromStart>
 	<StartDate>2026-11-16T08:00:00</StartDate>
 	<FinishDate>2027-03-01T08:00:00</FinishDate>
@@ -46,7 +46,7 @@
 	<MoveCompletedEndsForward>0</MoveCompletedEndsForward>
 	<BaselineForEarnedValue>0</BaselineForEarnedValue>
 	<AutoAddNewResourcesAndTasks>1</AutoAddNewResourcesAndTasks>
-	<CurrentDate>2026-12-28T08:00:00</CurrentDate>
+	<CurrentDate>2026-12-29T08:00:00</CurrentDate>
 	<MicrosoftProjectServerURL>1</MicrosoftProjectServerURL>
 	<Autolink>0</Autolink>
 	<NewTaskStartDate>0</NewTaskStartDate>
@@ -690,8 +690,8 @@
 			<RemainingWork>PT69H0M0S</RemainingWork>
 			<RemainingOvertimeCost>0</RemainingOvertimeCost>
 			<RemainingOvertimeWork>PT0H0M0S</RemainingOvertimeWork>
-			<ACWP>101700.00</ACWP>
-			<CV>-101700.00</CV>
+			<ACWP>104500.00</ACWP>
+			<CV>-104500.00</CV>
 			<ConstraintType>0</ConstraintType>
 			<CalendarUID>-1</CalendarUID>
 			<LevelAssignments>1</LevelAssignments>
@@ -775,8 +775,8 @@
 			<RemainingWork>PT69H0M0S</RemainingWork>
 			<RemainingOvertimeCost>0</RemainingOvertimeCost>
 			<RemainingOvertimeWork>PT0H0M0S</RemainingOvertimeWork>
-			<ACWP>101700.00</ACWP>
-			<CV>-101700.00</CV>
+			<ACWP>104500.00</ACWP>
+			<CV>-104500.00</CV>
 			<ConstraintType>0</ConstraintType>
 			<CalendarUID>-1</CalendarUID>
 			<LevelAssignments>1</LevelAssignments>
@@ -3139,8 +3139,8 @@ Contabilización Dinámica de Nómina: Construcción de cuentas por segmentos (p
 			<RemainingWork>PT0H0M0S</RemainingWork>
 			<RemainingOvertimeCost>0</RemainingOvertimeCost>
 			<RemainingOvertimeWork>PT0H0M0S</RemainingOvertimeWork>
-			<ACWP>27300.00</ACWP>
-			<CV>-27300.00</CV>
+			<ACWP>30100.00</ACWP>
+			<CV>-30100.00</CV>
 			<ConstraintType>0</ConstraintType>
 			<CalendarUID>-1</CalendarUID>
 			<LevelAssignments>1</LevelAssignments>
@@ -3898,6 +3898,7 @@ Contabilización Dinámica de Nómina: Construcción de cuentas por segmentos (p
 			<PreLeveledStart>2026-11-23T11:00:00</PreLeveledStart>
 			<PreLeveledFinish>2026-11-30T14:47:00</PreLeveledFinish>
 			<IgnoreResourceCalendar>0</IgnoreResourceCalendar>
+			<Notes>Resaltar. Revisar si el doccumento a aprobar es la Orden de compra o la Nota de Entrega del proveedor.Una vez chequeado con el usuario, dejar defino el tipo de documento seleccionado en la base de datos de producción.</Notes>
 			<HideBar>0</HideBar>
 			<Rollup>0</Rollup>
 			<BCWS>0.00</BCWS>
@@ -4466,8 +4467,8 @@ Contabilización Dinámica de Nómina: Construcción de cuentas por segmentos (p
 			<RemainingWork>PT0H0M0S</RemainingWork>
 			<RemainingOvertimeCost>0</RemainingOvertimeCost>
 			<RemainingOvertimeWork>PT0H0M0S</RemainingOvertimeWork>
-			<ACWP>0.00</ACWP>
-			<CV>0.00</CV>
+			<ACWP>2800.00</ACWP>
+			<CV>-2800.00</CV>
 			<ConstraintType>0</ConstraintType>
 			<CalendarUID>-1</CalendarUID>
 			<LevelAssignments>1</LevelAssignments>
@@ -37004,8 +37005,8 @@ De igual forma seguimos en el avance de los requerimientos pendientes.</Notes>
 			<WorkVariance>5760000.00</WorkVariance>
 			<CostVariance>68100</CostVariance>
 			<SV>0.00</SV>
-			<CV>-45700.00</CV>
-			<ACWP>45700.00</ACWP>
+			<CV>-48500.00</CV>
+			<ACWP>48500.00</ACWP>
 			<CalendarUID>5</CalendarUID>
 			<BCWS>0.00</BCWS>
 			<BCWP>0.00</BCWP>
@@ -54061,13 +54062,13 @@ De igual forma seguimos en el avance de los requerimientos pendientes.</Notes>
 			<ActualOvertimeWork>PT0H0M0S</ActualOvertimeWork>
 			<ActualStart>2026-12-29T11:00:00</ActualStart>
 			<ActualWork>PT2H0M0S</ActualWork>
-			<ACWP>0.00</ACWP>
+			<ACWP>2800.00</ACWP>
 			<Confirmed>0</Confirmed>
 			<Cost>2800</Cost>
 			<CostRateTable>0</CostRateTable>
 			<RateScale>0</RateScale>
 			<CostVariance>2800</CostVariance>
-			<CV>-0.00</CV>
+			<CV>-2800.00</CV>
 			<Delay>0</Delay>
 			<Finish>2026-12-29T14:00:00</Finish>
 			<FinishVariance>0</FinishVariance>
@@ -54097,7 +54098,7 @@ De igual forma seguimos en el avance de los requerimientos pendientes.</Notes>
 			<Work>PT2H0M0S</Work>
 			<WorkContour>0</WorkContour>
 			<BCWS>0.00</BCWS>
-			<BCWP>-0.00</BCWP>
+			<BCWP>0.00</BCWP>
 			<BookingType>0</BookingType>
 			<CreationDate>2026-11-16T14:11:00</CreationDate>
 			<BudgetCost>0</BudgetCost>
