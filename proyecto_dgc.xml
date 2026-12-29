@@ -6,7 +6,7 @@
 	<GUID>DDD6F9EA-8CDF-F111-8A82-4CBB583C5E14</GUID>
 	<Title>Cronograma Completo de 10 Fases de Ingeniería ERP - Agrícola Bastian (1,264 H/H)</Title>
 	<CreationDate>2026-11-09T13:27:00</CreationDate>
-	<LastSaved>2026-12-28T18:48:00</LastSaved>
+	<LastSaved>2026-12-28T20:00:00</LastSaved>
 	<ScheduleFromStart>1</ScheduleFromStart>
 	<StartDate>2026-11-16T08:00:00</StartDate>
 	<FinishDate>2027-03-01T08:00:00</FinishDate>
@@ -4475,7 +4475,9 @@ Contabilización Dinámica de Nómina: Construcción de cuentas por segmentos (p
 			<LevelingDelay>0</LevelingDelay>
 			<LevelingDelayFormat>8</LevelingDelayFormat>
 			<IgnoreResourceCalendar>0</IgnoreResourceCalendar>
-			<Notes>Estamos a la espera que los usuarios nos confirmen disponibilidad de tiempo para revisar varios requerimientos ya terminados, incluido este. De igual forma seguimos en el avance de los requerimientos pendientes.</Notes>
+			<Notes>Resaltar. Estamos a la espera que los usuarios nos confirmen disponibilidad de tiempo para revisar varios requerimientos ya terminados, incluido este. 
+
+De igual forma seguimos en el avance de los requerimientos pendientes.</Notes>
 			<HideBar>0</HideBar>
 			<Rollup>0</Rollup>
 			<BCWS>0.00</BCWS>
