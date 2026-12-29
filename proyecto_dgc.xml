@@ -6,7 +6,7 @@
 	<GUID>DDD6F9EA-8CDF-F111-8A82-4CBB583C5E14</GUID>
 	<Title>Cronograma Completo de 10 Fases de Ingeniería ERP - Agrícola Bastian (1,264 H/H)</Title>
 	<CreationDate>2026-11-09T13:27:00</CreationDate>
-	<LastSaved>2026-12-29T01:23:00</LastSaved>
+	<LastSaved>2026-12-29T01:32:00</LastSaved>
 	<ScheduleFromStart>1</ScheduleFromStart>
 	<StartDate>2026-11-16T08:00:00</StartDate>
 	<FinishDate>2027-03-01T08:00:00</FinishDate>
@@ -3898,7 +3898,7 @@ Contabilización Dinámica de Nómina: Construcción de cuentas por segmentos (p
 			<PreLeveledStart>2026-11-23T11:00:00</PreLeveledStart>
 			<PreLeveledFinish>2026-11-30T14:47:00</PreLeveledFinish>
 			<IgnoreResourceCalendar>0</IgnoreResourceCalendar>
-			<Notes>Resaltar. Revisar si el doccumento a aprobar es la Orden de compra o la Nota de Entrega del proveedor.Una vez chequeado con el usuario, dejar definido el tipo de documento seleccionado en la base de datos de produccion.</Notes>
+			<Notes>Resaltar. Revisar si el doccumento a aprobar es la Orden de compra o la Nota de Entrega del proveedor.Una vez chequeado con el usuario, dejar definido el tipo de documento seleccionado en la base de datos de produccion.</Notes>
 			<HideBar>0</HideBar>
 			<Rollup>0</Rollup>
 			<BCWS>0.00</BCWS>
