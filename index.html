@@ -67,6 +67,12 @@
             background-color: rgba(234, 179, 8, 0.24) !important;
             box-shadow: inset 0 1px 0 rgba(250, 204, 21, 0.22), inset 0 -1px 0 rgba(250, 204, 21, 0.22);
         }
+        .edt-has-callout {
+            background-color: rgba(234, 179, 8, 0.34) !important;
+            color: #FEF08A !important;
+            font-weight: 700 !important;
+            box-shadow: inset 3px 0 0 #FACC15, inset 0 0 0 1px rgba(250, 204, 21, 0.35);
+        }
         .gantt-bar-label {
             position: absolute;
             top: -14px;
@@ -885,6 +891,20 @@
                 return;
             }
 
+            // Marcar columna EDT en todos los niveles anteriores cuando una tarea interna tiene "RESALTAR."
+            const ancestorCalloutOutlines = new Set();
+            parsedTasks.forEach(item => {
+                if (item.hasResaltarPrefix && item.outlineNumber) {
+                    const parts = item.outlineNumber.split('.');
+                    for (let len = 1; len < parts.length; len++) {
+                        ancestorCalloutOutlines.add(parts.slice(0, len).join('.'));
+                    }
+                }
+            });
+            parsedTasks.forEach(item => {
+                item.hasDescendantCallout = ancestorCalloutOutlines.has(item.outlineNumber);
+            });
+
             projectMeta.startDate = minDate;
             projectMeta.endDate = maxDate;
             document.getElementById('emptyStateContainer').classList.add('hidden');
@@ -1143,7 +1163,7 @@
                 tr.className = rowBg + ' ' + hlClass + ' h-10 border-b border-slate-800/70 transition cursor-pointer';
                 tr.ondblclick = function (e) { showProjectTooltip(e, task); };
                 tr.innerHTML =
-                    '<td class="px-2 text-center font-mono text-[11px] text-slate-400 border-r border-slate-800/70">' + escapeHtml(task.outlineNumber) + '</td>' +
+                    '<td class="px-2 text-center font-mono text-[11px] ' + (task.hasDescendantCallout && task.highlightType !== 'callout' ? 'edt-has-callout' : 'text-slate-400') + ' border-r border-slate-800/70">' + escapeHtml(task.outlineNumber) + '</td>' +
                     '<td class="px-2.5 border-r border-slate-800/70 truncate max-w-[260px]" style="padding-left: ' + (indentPx + 8) + 'px">' + toggleBtn + '<span>' + escapeHtml(displayName) + '</span>' + hlBadge + '</td>' +
                     '<td class="px-2 text-right text-[11px] text-slate-400 border-r border-slate-800/70">' + escapeHtml(task.durationFormatted) + '</td>' +
                     '<td class="px-2 text-[10px] text-slate-300 whitespace-nowrap border-r border-slate-800/70">' + formatDateTimeShortAMPM(task.startDate) + '</td>' +
